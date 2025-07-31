@@ -134,9 +134,9 @@ export const projectsData = [
       { name: "Eslint", icon: Eslinticon },
     ],
     image: DevSphere,
-    deploymenturl: "https://silentmoon-grpw.onrender.com/",
+    deploymenturl: "https://creative-portfolio-bay.vercel.app/",
     githuburl:
-      "https://github.com/AlpayC/Fullstack_Abschlussprojekt_SilentMoon",
+      "",
     githubicon: FiGithub,
     deploymenticon: FiLink,
     colors: {
@@ -164,8 +164,8 @@ export const projectsData = [
       { name: "Git", icon: giticon },
     ],
     image: learninglabsimage,
-    deploymenturl: "https://neurodetect.devopsjourney.tech/",
-    githuburl: "https://github.com/Aryansin1234/Brain-Tumor-Detection-Application",
+    deploymenturl: "",
+    githuburl: "",
     githubicon: FiGithub,
     deploymenticon: FiLink,
     colors: {
