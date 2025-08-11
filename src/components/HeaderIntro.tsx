@@ -58,7 +58,7 @@ const HeaderIntro: React.FC = () => {
                 buttoncolor={button.color}
                 onClick={() => {
                   // Open resume in a new tab without affecting current page
-                  const newWindow = window.open("src/assets/img/AryanSinghResume.pdf", "_blank");
+                  const newWindow = window.open("src/assets/img/Aryan Singh Resume.pdf", "_blank");
                   newWindow?.focus(); // Focus on the new window
                   return false; // Prevent default behavior
                 }}
