@@ -54,13 +54,11 @@ const HeaderIntro: React.FC = () => {
                 key={index}
                 label={language === "DE" ? button.label.de : button.label.en}
                 iconSVG={button.icon}
-                // Remove the link prop to prevent React Router navigation
+                // Use a public URL so it works after build/deploy
                 buttoncolor={button.color}
+                link="/Aryan%20Singh%20Resume.pdf"
                 onClick={() => {
-                  // Open resume in a new tab without affecting current page
-                  const newWindow = window.open("src/assets/img/Aryan Singh Resume.pdf", "_blank");
-                  newWindow?.focus(); // Focus on the new window
-                  return false; // Prevent default behavior
+                  // no-op; navigation handled by anchor
                 }}
               />
             );
