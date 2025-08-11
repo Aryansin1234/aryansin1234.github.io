@@ -6,6 +6,7 @@ import { useSectionInView } from "../assets/lib/hooks";
 import { useActiveSectionContext } from "../context/active-section-context";
 import { useLanguage } from "../context/language-context";
 import { BsMouse } from "react-icons/bs";
+import resumePdf from "../assets/img/Aryan Singh Resume.pdf";
 
 const HeaderIntro: React.FC = () => {
   const { language } = useLanguage();
@@ -54,11 +55,12 @@ const HeaderIntro: React.FC = () => {
                 key={index}
                 label={language === "DE" ? button.label.de : button.label.en}
                 iconSVG={button.icon}
-                // Use a public URL so it works after build/deploy
+                // Open the PDF (bundled or served from public) in a new tab
                 buttoncolor={button.color}
-                link="/Aryan%20Singh%20Resume.pdf"
                 onClick={() => {
-                  // no-op; navigation handled by anchor
+                  // Prefer imported asset; fallback to public path
+                  const url = resumePdf || "/Aryan%20Singh%20Resume.pdf";
+                  window.open(url, "_blank", "noopener,noreferrer");
                 }}
               />
             );
