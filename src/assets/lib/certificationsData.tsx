@@ -2,8 +2,8 @@
 export const certificationsInfo = {
   title: "Zertifikate",
   title_EN: "Certifications",
-  description: "Professionelle Zertifizierungen, die meine technischen Fähigkeiten und Expertise bestätigen.",
-  description_EN: "Professional certifications validating my technical skills and expertise."
+  description: "Die Bereiche Erfahrung und Zertifizierungen verwenden derzeit Beispieldaten, um das UI zu demonstrieren. Die echten Inhalte folgen bald ✨ Bleib dran!",
+  description_EN: "The experience and certification sections currently use sample data just to show how the UI works. Manifesting the real ones soon ✨ Stay tuned!"
 };
 
 export const certificationsData = [
