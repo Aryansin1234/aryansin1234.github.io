@@ -245,6 +245,20 @@ a {
   background-color: var(--darkblue);
 }
 
+.dark .cert-continuous-label {
+  color: var(--white);
+}
+.dark .cert-continuous-line {
+  background-color: var(--white);
+}
+
+.cert-desc {
+  color: var(--orange);
+}
+.dark .cert-desc {
+  color: #9ca3af;
+}
+
 .shortcut-btn {
   background-color: var(--icewhite);
 }
@@ -545,4 +559,13 @@ a {
 .popup-content {
   animation: anvil 0.3s cubic-bezier(0.38, 0.1, 0.36, 0.9) forwards;
   -webkit-animation: anvil 0.3s cubic-bezier(0.38, 0.1, 0.36, 0.9) forwards;
+}
+
+/* Scrollbar Hide Utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

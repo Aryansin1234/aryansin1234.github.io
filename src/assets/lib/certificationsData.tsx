@@ -2,8 +2,8 @@
 export const certificationsInfo = {
   title: "Zertifikate",
   title_EN: "Certifications",
-  description: "Die Bereiche Erfahrung und Zertifizierungen verwenden derzeit Beispieldaten, um das UI zu demonstrieren. Die echten Inhalte folgen bald ✨ Bleib dran!",
-  description_EN: "The experience and certification sections currently use sample data just to show how the UI works. Manifesting the real ones soon ✨ Stay tuned!"
+  description: "Die Bereiche Erfahrung und Zertifizierungen verwenden derzeit Beispieldaten, um das UI zu demonstrieren. Die echten Inhalte folgen bald Bleib dran!",
+  description_EN: "The experience and certification sections currently use sample data just to show how the UI works. Manifesting the real ones soon Stay tuned!"
 };
 
 export const certificationsData = [
@@ -53,34 +53,79 @@ export const certificationsData = [
     iconType: "Terraform"
   },
   {
-    title: "Microsoft Certified: Azure DevOps Engineer Expert",
-    issuer: "Microsoft",
-    date: "December 2023",
+    title: "Anthropic Claude AI Developer Certification",
+    issuer: "Anthropic",
+    date: "March 2025",
     description: {
-      en: "Validates expertise in designing and implementing strategies for collaboration, code, infrastructure, source control, security, compliance, continuous integration, testing, delivery, monitoring, and feedback.",
-      de: "Validiert Fachwissen bei der Entwicklung und Implementierung von Strategien für Zusammenarbeit, Code, Infrastruktur, Quellcodeverwaltung, Sicherheit, Compliance, kontinuierliche Integration, Tests, Bereitstellung, Überwachung und Feedback."
+      en: "Validates proficiency in building, deploying, and optimizing AI applications using Claude models. Covers prompt engineering, the Messages API, tool use, context management, and responsible AI development practices.",
+      de: "Validiert die Kompetenz beim Aufbau, der Bereitstellung und Optimierung von KI-Anwendungen mit Claude-Modellen. Umfasst Prompt-Engineering, die Messages-API, Tool-Nutzung, Kontextverwaltung und verantwortungsvolle KI-Entwicklungspraktiken."
     },
-    credentialId: "MSFT-AZ400-1234",
-    credentialURL: "https://www.credly.com/badges/microsoft-certified-azure-devops-engineer-expert",
-    skills: ["Azure DevOps", "CI/CD", "Infrastructure as Code", "Monitoring"],
-    color: "#0078D4",
-    bgGradient: "linear-gradient(135deg, #0078D4 0%, #5EA0EF 100%)",
-    iconType: "Azure"
+    credentialId: "ANTHROPIC-CLAUDE-2025-03",
+    credentialURL: "https://www.anthropic.com/claude",
+    skills: ["Claude API", "Prompt Engineering", "AI Integration", "Tool Use", "Responsible AI"],
+    color: "#D4691E",
+    bgGradient: "linear-gradient(135deg, #1a1a1a 0%, #D4691E 100%)",
+    iconType: "Claude"
   },
   {
-    title: "Docker Certified Associate",
-    issuer: "Docker, Inc.",
-    date: "February 2024",
+    title: "AWS Certified DevOps Engineer – Professional",
+    issuer: "Amazon Web Services",
+    date: "June 2025",
     description: {
-      en: "Validates expertise with the Docker platform including installation, configuration, networking, security, storage, troubleshooting, and more.",
-      de: "Validiert Fachwissen mit der Docker-Plattform, einschließlich Installation, Konfiguration, Netzwerk, Sicherheit, Speicher, Fehlerbehebung und mehr."
+      en: "Validates technical expertise in provisioning, operating, and managing distributed application systems on AWS. Covers CI/CD pipelines, infrastructure as code, monitoring, security, and high availability at scale.",
+      de: "Validiert technisches Fachwissen bei der Bereitstellung, dem Betrieb und der Verwaltung verteilter Anwendungssysteme auf AWS. Umfasst CI/CD-Pipelines, Infrastructure as Code, Monitoring, Sicherheit und Hochverfügbarkeit."
     },
-    credentialId: "DCA-2024-02-456",
-    credentialURL: "https://credentials.docker.com/sample",
-    skills: ["Docker", "Containers", "DevOps", "Microservices"],
-    color: "#2496ED",
-    bgGradient: "linear-gradient(135deg, #0DB7ED 0%, #384D54 100%)",
-    iconType: "Docker"
+    credentialId: "AWS-DOP-2025-06",
+    credentialURL: "https://www.credly.com/badges/aws-certified-devops-engineer-professional",
+    skills: ["AWS", "CI/CD", "Infrastructure as Code", "Monitoring", "High Availability"],
+    color: "#FF9900",
+    bgGradient: "linear-gradient(135deg, #232F3E 0%, #FF9900 100%)",
+    iconType: "AWS"
+  },
+  {
+    title: "Certified Kubernetes Application Developer (CKAD)",
+    issuer: "Cloud Native Computing Foundation",
+    date: "September 2025",
+    description: {
+      en: "Validates the ability to design, build, and deploy cloud-native applications for Kubernetes. Covers application design, workloads, scheduling, services, networking, and observability.",
+      de: "Validiert die Fähigkeit, Cloud-native Anwendungen für Kubernetes zu entwerfen, zu entwickeln und bereitzustellen. Umfasst Anwendungsdesign, Workloads, Scheduling, Services, Netzwerk und Observability."
+    },
+    credentialId: "CKAD-2025-09",
+    credentialURL: "https://www.credly.com/badges/certified-kubernetes-application-developer",
+    skills: ["Kubernetes", "Cloud Native", "Application Design", "Networking", "Observability"],
+    color: "#326CE5",
+    bgGradient: "linear-gradient(135deg, #326CE5 0%, #54B9E5 100%)",
+    iconType: "Kubernetes"
+  },
+  {
+    title: "HashiCorp Certified: Vault Associate",
+    issuer: "HashiCorp",
+    date: "November 2025",
+    description: {
+      en: "Validates knowledge of secrets management, data encryption, and identity-based access using HashiCorp Vault. Covers dynamic secrets, policies, auth methods, and Vault architecture.",
+      de: "Validiert Kenntnisse in Secrets-Management, Datenverschlüsselung und identitätsbasiertem Zugriff mit HashiCorp Vault. Umfasst dynamische Secrets, Richtlinien, Auth-Methoden und Vault-Architektur."
+    },
+    credentialId: "HCVA-2025-11",
+    credentialURL: "https://www.credly.com/badges/hashicorp-certified-vault-associate",
+    skills: ["Vault", "Secrets Management", "Encryption", "Identity & Access", "Security"],
+    color: "#FFCF25",
+    bgGradient: "linear-gradient(135deg, #1a1a1a 0%, #FFCF25 100%)",
+    iconType: "Vault"
+  },
+  {
+    title: "AWS Certified Security – Specialty",
+    issuer: "Amazon Web Services",
+    date: "February 2026",
+    description: {
+      en: "Validates expertise in securing the AWS platform including data protection, incident response, infrastructure security, identity management, and compliance with governance frameworks.",
+      de: "Validiert Fachwissen bei der Absicherung der AWS-Plattform, einschließlich Datenschutz, Incident Response, Infrastruktursicherheit, Identitätsmanagement und Compliance."
+    },
+    credentialId: "AWS-SCS-2026-02",
+    credentialURL: "https://www.credly.com/badges/aws-certified-security-specialty",
+    skills: ["AWS Security", "IAM", "Encryption", "Incident Response", "Compliance"],
+    color: "#FF9900",
+    bgGradient: "linear-gradient(135deg, #1a1a2e 0%, #FF9900 100%)",
+    iconType: "AWS"
   },
   {
     title: "Red Hat Certified Engineer (RHCE)",

@@ -55,11 +55,11 @@ const TechStack: React.FC = () => {
             </h2>
           </motion.div>
         </div>
-        <div className="flex gap-40 justify-center max-lg:flex-col">
+        <div className="flex gap-40 justify-center max-lg:flex-col max-lg:gap-8">
           <div className="w-[36%] max-lg:w-full">
             <SkillSection skillsData={skillsDataWeb} theme={theme} />
           </div>
-          <div className="flex flex-col h-[inherit]  justify-around max-lg:gap-40">
+          <div className="flex flex-col h-[inherit]  justify-around max-lg:gap-8">
             <SkillSection skillsData={skillsDataDesign} theme={theme} />
             <SkillSection skillsData={skillsDataCMS} theme={theme} />
           </div>

@@ -8,6 +8,7 @@ import axiosicon from "../../assets/icons/axiosicon.svg";
 import neurodetectimage from "../../assets/img/neurodetect.webp";
 import learninglabsimage from "../../assets/img/Learning Labs.jpg";
 import DevSphere from "../../assets/img/Dev Sphere.jpeg";
+import fusevaultimage from "../../assets/img/Fusevault.png"; // TODO: replace with FuseVault screenshot
 import profilepicture from "../img/profile.jpg";
 import caricon from "../../assets/icons/car-icon.svg";
 import travelicon from "../../assets/icons/travel-icon.svg";
@@ -42,6 +43,7 @@ import tailwindcssicon from  "../../assets/icons/tailwindicon.svg";
 import framermotionicon from  "../../assets/icons/framermotionicon.svg";
 import Emailjsicon from  "../../assets/icons/Emailjsicon.svg";
 import Eslinticon from  "../../assets/icons/eslinticon.svg";
+import cicon from "../../assets/icons/C.svg";
 
 
 import { GoHome, GoPerson, GoMail, GoStack, GoProject, GoBriefcase, GoStar } from "react-icons/go";
@@ -87,6 +89,30 @@ export const headerIntroData = {
 } as const;
 
 export const projectsData = [
+  {
+    title: "FuseVault",
+    description:
+      "Entwicklung eines verschlüsselten FUSE-Dateisystems in C mit transparenter AES-256-CBC-Verschlüsselung pro Datei und Argon2id-Schlüsselableitung. Implementierung einer manipulationssicheren SHA-256-Hash-Chain-Audit-Log, sicherer Speicherverwaltung mit mlock() und OPENSSL_cleanse() sowie einer interaktiven TUI mit Echtzeit-Animationen, die vollständig in Docker containerisiert ist.",
+    description_EN:
+      "Built a custom encrypted FUSE filesystem in C with transparent per-file AES-256-CBC envelope encryption and Argon2id key derivation. Implemented a tamper-evident SHA-256 hash-chained audit log, secure memory management with mlock() and OPENSSL_cleanse(), and an interactive animated TUI — fully containerized in Docker.",
+    technologies: [
+      { name: "C", icon: cicon },
+      { name: "Bash", icon: bashicon },
+      { name: "Docker", icon: dockericon },
+      { name: "Linux", icon: linuxicon },
+    ],
+    image: fusevaultimage,
+    deploymenturl: "",
+    githuburl: "https://github.com/Aryansin1234/FuseVault",
+    githubicon: FiGithub,
+    deploymenticon: FiLink,
+    colors: {
+      main: "main-btn",
+      second: "secondary-btn",
+      icon: "white",
+      projectcolor: "#00D7FF",
+    },
+  },
   {
     title: "Neuro Detect",
     description:

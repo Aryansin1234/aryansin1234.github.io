@@ -56,7 +56,7 @@ const Certifications = () => {
               ? "Meine Zertifizierungen"
               : "My Certifications"}
           </h2>
-          <p className="text-2xl mt-6 text-gray-400 max-w-3xl">
+          <p className="text-2xl mt-6 max-w-3xl cert-desc">
             {language === "DE"
               ? certificationsInfo.description
               : certificationsInfo.description_EN}
@@ -203,11 +203,11 @@ const Certifications = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="flex items-center gap-4 text-[--orange] font-semibold"
+          className="flex items-center gap-4 text-[--orange] font-semibold cert-continuous-label"
         >
-          <span className="w-24 h-[2px] bg-[--orange]"></span>
+          <span className="w-24 h-[2px] bg-[--orange] cert-continuous-line"></span>
           <span className="text-xl">{language === "DE" ? "Kontinuierliches Lernen" : "Continuous Learning"}</span>
-          <span className="w-24 h-[2px] bg-[--orange]"></span>
+          <span className="w-24 h-[2px] bg-[--orange] cert-continuous-line"></span>
         </motion.div>
       </div>
     </section>
