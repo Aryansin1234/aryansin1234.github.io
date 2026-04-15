@@ -9,6 +9,7 @@ import neurodetectimage from "../../assets/img/neurodetect.webp";
 import learninglabsimage from "../../assets/img/Learning Labs.jpg";
 import DevSphere from "../../assets/img/Dev Sphere.jpeg";
 import fusevaultimage from "../../assets/img/Fusevault.png"; // TODO: replace with FuseVault screenshot
+import inkdownimage from "../../assets/img/InkDown.png"; // TODO: replace with InkDown screenshot
 import profilepicture from "../img/profile.jpg";
 import caricon from "../../assets/icons/car-icon.svg";
 import travelicon from "../../assets/icons/travel-icon.svg";
@@ -44,6 +45,8 @@ import framermotionicon from  "../../assets/icons/framermotionicon.svg";
 import Emailjsicon from  "../../assets/icons/Emailjsicon.svg";
 import Eslinticon from  "../../assets/icons/eslinticon.svg";
 import cicon from "../../assets/icons/C.svg";
+import expressiconwhite from "../../assets/icons/expressiconwhite.svg";
+import puppeteericon from "../../assets/icons/puppeteericon.svg";
 
 
 import { GoHome, GoPerson, GoMail, GoStack, GoProject, GoBriefcase, GoStar } from "react-icons/go";
@@ -89,6 +92,30 @@ export const headerIntroData = {
 } as const;
 
 export const projectsData = [
+  {
+    title: "InkDown",
+    description:
+      "Entwicklung eines selbst gehosteten Markdown-zu-Dokument-Konverters mit einer zweistufigen Pipeline: ein remark-AST-basierter Smart Analyzer normalisiert Überschriftenhierarchien, erkennt ASCII-Art und fügt Seitenumbrüche ein — anschließend rendert Puppeteer pixel-perfekte PDFs via Headless Chrome und Pandoc generiert native Word-Dokumente mit echten Überschrift-Stilen. Vollständig lokale Ausführung mit REST-API, CLI und Live-Preview-Web-UI.",
+    description_EN:
+      "Built a self-hosted Markdown-to-document converter with a two-stage pipeline: a remark AST-based Smart Analyzer normalizes heading hierarchy, detects ASCII art, and inserts page breaks — then Puppeteer renders pixel-perfect PDFs via headless Chrome while Pandoc generates native Word documents with real heading styles. Fully local execution with a REST API, CLI, and live-preview web UI.",
+    technologies: [
+      { name: "Node.js", icon: nodejsicon },
+      { name: "Express", icon: expressiconwhite },
+      { name: "JavaScript", icon: javascripticon },
+      { name: "Puppeteer", icon: puppeteericon },
+    ],
+    image: inkdownimage,
+    deploymenturl: "",
+    githuburl: "https://github.com/Aryansin1234/InkDown",
+    githubicon: FiGithub,
+    deploymenticon: FiLink,
+    colors: {
+      main: "main-btn",
+      second: "secondary-btn",
+      icon: "white",
+      projectcolor: "#FF4757",
+    },
+  },
   {
     title: "FuseVault",
     description:
