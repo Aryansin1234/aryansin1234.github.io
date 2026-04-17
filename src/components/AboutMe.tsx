@@ -60,8 +60,12 @@ const AboutMe: React.FC = () => {
           </motion.div>
         </div>
         <div className="flex flex-row justify-center gap-6 items-center pl-32 pr-32 mb-16  max-lg:flex-col max-lg:p-16 min-[1921px]:px-[45rem] min-[1921px]:mb-48">
-          <article className="pl-60 max-lg:p-0">
-            <img src={mycharacter} alt={mycharacter} />
+          <article className="flex justify-center items-center pl-20 max-lg:p-0">
+            <img
+              src={mycharacter}
+              alt={mycharacter}
+              className="w-[68rem] max-lg:w-[40rem] max-sm:w-[28rem] object-contain"
+            />
           </article>
           <Swiper
             spaceBetween={100}

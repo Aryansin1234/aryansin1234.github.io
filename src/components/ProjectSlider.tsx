@@ -157,61 +157,78 @@ const ProjectSlider: React.FC = () => {
                 </SwiperSlide>
               ))}
             </Swiper>
-            {projectsData.map((project, index: number) => (
-              <article
-                key={index}
-                className="bg-darkblue flex flex-col gap-10 w-[80%] h-full  border-lightblue border-[0.4rem] p-8 rounded-xl mb-10 min-[1024px]:hidden max-lg:w-[90%]"
-              >
-                <h2 className="text-white">{project.title}</h2>
-                <img
-                  src={project.image}
-                  alt={project.image}
-                  className="h-[35vh] w-full object-cover object-top rounded-3xl"
-                />
-                <div className="buttons flex gap-10 max-lg:flex-col">
-                  <Button
-                    label="Live Demo"
-                    link={project.deploymenturl}
-                    iconSVG={project.deploymenticon}
-                    buttoncolor={project.colors.main}
-                    iconcolor={project.colors.icon}
-                    onClick={notifyServerRequest}
-                  />
-                  <Button
-                    label="Github Repository"
-                    link={project.githuburl}
-                    iconSVG={project.githubicon}
-                    buttoncolor={project.colors.main}
-                    iconcolor={project.colors.icon}
-                  />
-                </div>
-                <p className="text-white  max-lg:text-4xl">
-                  {language === "DE"
-                    ? project.description
-                    : project.description_EN}
-                </p>
-
-                <div className="technologies">
-                  <h3 className="text-white">
-                    {language === "DE" ? "Technologien" : "Technologies"}
-                  </h3>
-                  <div className="grid grid-cols-3 gap-10 p-4">
-                    {project.technologies.map(
-                      (technology, innerIndex: number) => (
-                        <img
-                          key={innerIndex}
-                          src={technology.icon}
-                          alt={`${project.title}-icon`}
-                          className="h-[5rem] w-[60%] "
-                          data-tooltip-id="my-tooltip"
-                          data-tooltip-content={technology.name}
-                        />
-                      )
-                    )}
+            <Swiper
+              direction="horizontal"
+              grabCursor={true}
+              slidesPerView={1}
+              spaceBetween={30}
+              pagination={{ clickable: true }}
+              modules={[Autoplay, Pagination]}
+              loop={true}
+              autoplay={{
+                delay: 4000,
+                disableOnInteraction: true,
+                pauseOnMouseEnter: true,
+              }}
+              className="min-[1024px]:hidden w-[90vw] pb-16"
+            >
+              {projectsData.map((project, index: number) => (
+                <SwiperSlide
+                  key={index}
+                  className="bg-darkblue flex flex-col gap-10 border-lightblue border-[0.4rem] p-8 rounded-xl"
+                >
+                  <h2 className="text-white">{project.title}</h2>
+                  <div className="relative h-[35vh] overflow-hidden rounded-3xl">
+                    <img
+                      src={project.image}
+                      alt={project.image}
+                      className="w-full h-auto mobile-img-scroll"
+                    />
                   </div>
-                </div>
-              </article>
-            ))}
+                  <div className="buttons flex flex-row gap-4 [&_button]:!text-xl [&_button]:!py-3 [&_button]:!px-5 [&_button]:!rounded-lg [&>*]:flex-1 [&_button]:w-full">
+                    <Button
+                      label="Live Demo"
+                      link={project.deploymenturl}
+                      iconSVG={project.deploymenticon}
+                      buttoncolor={project.colors.main}
+                      iconcolor={project.colors.icon}
+                      onClick={notifyServerRequest}
+                    />
+                    <Button
+                      label="Github"
+                      link={project.githuburl}
+                      iconSVG={project.githubicon}
+                      buttoncolor={project.colors.main}
+                      iconcolor={project.colors.icon}
+                    />
+                  </div>
+                  <p className="text-white text-2xl">
+                    {language === "DE"
+                      ? project.description
+                      : project.description_EN}
+                  </p>
+                  <div className="technologies">
+                    <h3 className="text-white">
+                      {language === "DE" ? "Technologien" : "Technologies"}
+                    </h3>
+                    <div className="grid grid-cols-4 gap-10 p-4">
+                      {project.technologies.map(
+                        (technology, innerIndex: number) => (
+                          <img
+                            key={innerIndex}
+                            src={technology.icon}
+                            alt={`${project.title}-icon`}
+                            className="h-[5rem] w-[60%]"
+                            data-tooltip-id="my-tooltip"
+                            data-tooltip-content={technology.name}
+                          />
+                        )
+                      )}
+                    </div>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
           </div>
         </div>
         <LiveTicker />

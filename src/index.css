@@ -259,6 +259,16 @@ a {
   color: #9ca3af;
 }
 
+@keyframes imgScroll {
+  0%, 10%   { transform: translateY(0); }
+  80%, 90%  { transform: translateY(-70%); }
+  100%      { transform: translateY(0); }
+}
+
+.mobile-img-scroll {
+  animation: imgScroll 8s ease-in-out infinite;
+}
+
 .shortcut-btn {
   background-color: var(--icewhite);
 }
