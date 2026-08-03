@@ -38,7 +38,7 @@ const Home: React.FC = () => {
         </div>
 
 <ThemeSwitch />
-        <header className="h-screen">
+        <header className="h-screen max-lg:h-auto max-lg:min-h-screen">
           <ScrollProgress
             position={"left"}
             color={"orange"}

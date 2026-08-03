@@ -135,7 +135,13 @@ const NavBar: React.FC = () => {
       {isMobileMenuActive && (
         <>
           {/* Floating controls top-left — mobile only */}
-          <div className="fixed top-4 left-4 z-50 flex items-center gap-2">
+          <div
+            className="fixed z-50 flex items-center gap-2"
+            style={{
+              top: "calc(1.2rem + env(safe-area-inset-top, 0px))",
+              left: "calc(1.2rem + env(safe-area-inset-left, 0px))",
+            }}
+          >
             <LanguageSwitch />
             <RegionSwitch />
           </div>

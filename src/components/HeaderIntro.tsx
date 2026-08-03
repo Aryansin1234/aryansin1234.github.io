@@ -58,7 +58,7 @@ const HeaderIntro: React.FC = () => {
 
   return (
     <section
-      className="hero flex flex-col justify-center gap-10 items-center h-full max-lg:h-full max-lg:gap-6"
+      className="hero flex flex-col justify-center gap-10 items-center h-full max-lg:h-auto max-lg:min-h-screen max-lg:pt-[calc(5.5rem+env(safe-area-inset-top,0px))] max-lg:pb-12 max-lg:gap-6"
       ref={ref}
       id="home"
     >

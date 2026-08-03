@@ -20,7 +20,14 @@ export default function ThemeSwitch() {
   return (
     <button
       className={`fixed z-50 ${btnBase}`}
-      style={isMobile ? { top: "1rem", right: "1rem" } : { bottom: "1rem", right: "1rem" }}
+      style={
+        isMobile
+          ? {
+              top: "calc(1.2rem + env(safe-area-inset-top, 0px))",
+              right: "calc(1.2rem + env(safe-area-inset-right, 0px))",
+            }
+          : { bottom: "1rem", right: "1rem" }
+      }
       onClick={toggleTheme}
       aria-label="Switch Dark and Light"
     >

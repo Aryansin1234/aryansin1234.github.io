@@ -54,7 +54,7 @@ const RegionSwitch: React.FC = () => {
 
       {open && (
         <div
-          className="absolute flex flex-col gap-1 rounded-2xl p-3 shadow-2xl min-w-[16rem] z-[9999] border border-[--glass-border] right-0"
+          className="absolute flex flex-col gap-1 rounded-2xl p-3 shadow-2xl min-w-[16rem] z-[9999] border border-[--glass-border] left-0 sm:right-0 sm:left-auto"
           style={{
             ...(openUpward
               ? { bottom: "calc(100% + 0.8rem)" }
