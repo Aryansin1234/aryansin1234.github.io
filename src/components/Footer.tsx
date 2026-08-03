@@ -18,77 +18,31 @@ interface SocialLink {
 }
 
 const Footer: React.FC = () => {
-  const { language } = useLanguage();
+  const { t } = useLanguage();
   const { theme } = useTheme();
 
   return (
-    <footer className="bg-darkblue flex justify-around items-center gap-10 p-10 max-lg:flex-col max-lg:pb-48 relative z-[1] mt-auto">
-      <div className="flex gap-10">
-        {FooterLinks.map((link, index) => (
-          <Popup
-            trigger={
-              <Link
-                to="#"
-                className="text-white text-2xl font-bold hover:text-orange"
-              >
-                {language === "DE" ? link.de : link.en}
-              </Link>
-            }
-            modal
-            key={index}
-          >
-            {(close: () => void) =>
-              (
-                <>
-                  <div
-                    className={`p-32 max-lg:p-16  rounded-3xl dark-shadow relative max-h-[80vh] overflow-y-auto ${
-                      theme === "dark" ? "bg-darkblue" : "bg-white"
-                    }`}
-                  >
-                    <button
-                      className="fixed top-0 right-0 bg-orange p-4 z-10 rounded-2xl m-4 hover:bg-lightblue transition-all duration-500 dark-shadow text-white"
-                      onClick={() => {
-                        close();
-                      }}
-                    >
-                      <VscChromeClose />
-                    </button>
-                    {link.data}
-                  </div>
-                </>
-              ) as React.ReactNode
-            }
-          </Popup>
-        ))}
-      </div>
-      <div className="socials flex gap-10 ">
+    <footer className="bg-darkblue flex justify-around items-center gap-10 p-10 max-lg:flex-col max-lg:pb-36 max-sm:flex-row max-sm:justify-between max-sm:items-center max-sm:gap-3 max-sm:p-5 max-sm:pb-28 relative z-[1] mt-auto">
+      <div className="socials flex gap-10 max-sm:gap-4 max-sm:items-center">
         {sideBarLeftSocials.map((social: SocialLink, index: number) => (
           <Link
             to={social.link}
-            className="block mb-2 "
+            className="block max-sm:[&_img]:w-6 max-sm:[&_svg]:w-6 max-sm:[&_svg]:h-6"
             key={index}
             target="_blank"
             rel="noopener noreferrer"
-            aria-current={
-              social.altimgname === "true"
-                ? social.altimgname + " button"
-                : social.altimgname + " button"
-            }
+            aria-current={social.altimgname + " button"}
           >
             {typeof social.icon === "function" ? (
-              <social.icon className={`stroke-orange`} />
+              <social.icon className="stroke-orange" />
             ) : (
-              <img
-                src={social.icon}
-                alt={social.altimgname}
-                style={{ stroke: social.iconcolor || "" }}
-              />
+              <img src={social.icon} alt={social.altimgname} style={{ stroke: social.iconcolor || "" }} />
             )}
           </Link>
         ))}
       </div>
-      <div>
-        <Suspense fallback={<div>Loading...</div>}>
+      <div className="max-sm:flex max-sm:items-center max-sm:justify-end">
+        <Suspense fallback={null}>
           <LazyServiceStatus />
         </Suspense>
       </div>

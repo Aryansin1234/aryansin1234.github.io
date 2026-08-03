@@ -5,6 +5,7 @@ import {
   skillsDataCMS,
   skillsDataDesign,
   skillsDataWeb,
+  skillsDataAI,
   techStackData
 } from "../assets/lib/data";
 import { useTheme } from "../context/theme-context";
@@ -16,7 +17,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 const TechStack: React.FC = () => {
   const { ref } = useSectionInView("Skills");
   const { theme } = useTheme();
-  const { language } = useLanguage();
+  const { t } = useLanguage();
   const animationReference = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: animationReference,
@@ -27,7 +28,7 @@ const TechStack: React.FC = () => {
   return (
     <React.Fragment>
       <section
-        className="relative tech-stack max-lg:p-16 "
+        className="relative tech-stack py-16"
         id="skills"
         ref={ref}
       >
@@ -36,7 +37,7 @@ const TechStack: React.FC = () => {
           opacity={theme === "light" ? "opacity-30" : "opacity-30"}
           position="top-[55rem]"
         />
-        <div className="title-container flex flex-col justify-center items-center p-32 w-1/2   gap-6 min-[1921px]:px-[55rem] max-lg:p-0  max-lg:w-full max-lg:items-start max-lg:py-16 ">
+        <div className="title-container flex flex-col justify-center items-center p-32 w-1/2 gap-6 min-[1921px]:px-[55rem] max-lg:p-0 max-lg:w-full max-lg:items-start max-lg:py-16 max-lg:px-8">
           <motion.div
             ref={animationReference}
             style={{
@@ -46,22 +47,26 @@ const TechStack: React.FC = () => {
           >
             <p className="font-black mb-6">
               <span className="text-[--orange]">&lt;</span>
-              {language === "DE" ? techStackData.title : techStackData.title_EN}
+              {t({ de: techStackData.title, en: techStackData.title_EN, ja: techStackData.title_JA })}
               <span className="text-[--orange]">/&gt;</span>
             </p>
             <h2>
-              {language === "DE" ? techStackData.description : techStackData.description_EN}
+              {t({ de: techStackData.description, en: techStackData.description_EN, ja: techStackData.description_JA })}
  
             </h2>
           </motion.div>
         </div>
-        <div className="flex gap-40 justify-center max-lg:flex-col max-lg:gap-8">
-          <div className="w-[36%] max-lg:w-full">
-            <SkillSection skillsData={skillsDataWeb} theme={theme} />
+        <div className="bento-skills-grid">
+          <div className="bento-cell-devops">
+            <SkillSection skillsData={skillsDataWeb} theme={theme} cols={4} compact />
           </div>
-          <div className="flex flex-col h-[inherit]  justify-around max-lg:gap-8">
-            <SkillSection skillsData={skillsDataDesign} theme={theme} />
-            <SkillSection skillsData={skillsDataCMS} theme={theme} />
+          <div className="bento-right-stack">
+            <div className="bento-cell-ai">
+              <SkillSection skillsData={skillsDataAI} theme={theme} cols={6} />
+            </div>
+            <div className="bento-cell-db">
+              <SkillSection skillsData={skillsDataDesign} theme={theme} cols={6} />
+            </div>
           </div>
         </div>
       </section>

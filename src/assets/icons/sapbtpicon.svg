@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="22" fill="#0A0A1A"/>
+  <!-- SAP blue circle -->
+  <circle cx="60" cy="60" r="38" fill="#0070F2"/>
+  <!-- SAP wordmark -->
+  <text x="60" y="67" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="white" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1">SAP</text>
+  <!-- BTP tag -->
+  <rect x="36" y="80" width="48" height="16" rx="4" fill="rgba(0,0,0,0.35)"/>
+  <text x="60" y="88" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.5">BTP</text>
+</svg>

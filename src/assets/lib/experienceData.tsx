@@ -1,97 +1,39 @@
 export const companies = [
-  "SAP labs",
-  "Deepmind",
-  "BMW",
-  "Samsung",
-  "Nvidia"
+  "SAP Labs India",
 ];
 
 export const companiesInfo = [
   {
-    title: "Lead Frontend Engineer",
-    title_DE: "Lead Frontend Ingenieur",
-    company: "SAP labs",
-    location: "Uk(remote)",
-    location_DE: "UK(remote)",
-    duration: "February 2023 - September 2024",
-    duration_DE: "Februar 2023 - September 2024",
+    title: "STAR Scholar",
+    title_DE: "STAR Scholar",
+    title_JA: "STARスカラー",
+    company: "SAP Labs India",
+    location: "Bengaluru, India",
+    location_DE: "Bengaluru, Indien",
+    location_JA: "ベンガルール、インド",
+    duration: "Sept 2025 – Present",
+    duration_DE: "Sept 2025 – Heute",
+    duration_JA: "2025年9月 – 現在",
     roles: [
-      "Implemented real-time tracking features for users to locate nearby commuters and accurately estimate arrival times, leveraging React tools and Tailwind CSS for enhanced styling",
-      "Developed a ridesharing progressive web application using TypeScript and React, with seamless backend integration of geocoordinate data",
-      "Designed a user-friendly and accessible frontend, prioritizing smooth navigation and efficient API consumption",
+      "Designed and built Vibeathon, an enterprise hackathon hosting platform on SAP BTP Kyma Runtime with Istio service mesh, supporting 5 user roles, dual SSO (SAP XSUAA + Google OAuth), and a real-time queue system; implemented 4-phase security hardening covering GDPR-compliant consent flows, structured audit logging, hardened token storage, and pod-level network segmentation.",
+      "Built Techingo, a real-time bingo-style learning game supporting 1,000+ concurrent players over WebSockets, using Redis pub/sub to synchronize state across horizontally-scaled Kubernetes pods, with AI-generated game content via Google Gemini (Firebase Genkit).",
+      "Designed AgentX, an intent-driven API testing service built on LangGraph-based agent orchestration with SAP Business Accelerator Hub integration, for the InVent for Scholars 2026 hackathon.",
+      "Architected an AI-powered FAQ bot for Microsoft Teams using Power Automate and Azure OpenAI, with confidence-score-based routing and a self-improvement feedback loop, for the SAP AI Learning team.",
+      "Delivered the Champions Circle achievements dashboard and contributed to SAP Blue platform adoption initiatives, alongside the SAP Startup Studio Dashboard and an AI-powered Crossword product.",
     ],
     roles_DE: [
-      "Implementierte Echtzeit-Tracking-Funktionen für Benutzer zur Lokalisierung nahegelegener Pendler und zur genauen Schätzung der Ankunftszeiten, unter Verwendung von React-Tools und Tailwind CSS für verbessertes Styling",
-      "Entwickelte eine progressive Ridesharing-Webanwendung mit TypeScript und React, mit nahtloser Backend-Integration von Geokoordinatendaten",
-      "Gestaltete eine benutzerfreundliche und zugängliche Frontend-Oberfläche mit Fokus auf reibungslose Navigation und effiziente API-Nutzung",
+      "Entwarf und baute Vibeathon, eine Enterprise-Hackathon-Hosting-Plattform auf SAP BTP Kyma Runtime mit Istio-Service-Mesh, unterstützt 5 Benutzerrollen, duales SSO (SAP XSUAA + Google OAuth) und ein Echtzeit-Warteschlangensystem; implementierte 4-phasige Sicherheitshärtung mit DSGVO-konformen Einwilligungsflows, strukturiertem Audit-Logging, gehärtetem Token-Speicher und pod-leveliger Netzwerksegmentierung.",
+      "Baute Techingo, ein Echtzeit-Bingo-Lernspiel für 1.000+ gleichzeitige Spieler über WebSockets, mit Redis pub/sub zur Zustandssynchronisierung über horizontal skalierte Kubernetes-Pods, mit KI-generierten Spielinhalten via Google Gemini (Firebase Genkit).",
+      "Entwarf AgentX, einen absichtsgesteuerten API-Testdienst auf Basis von LangGraph-Agenten-Orchestrierung mit SAP Business Accelerator Hub-Integration, für den InVent for Scholars 2026 Hackathon.",
+      "Entwickelte einen KI-gestützten FAQ-Bot für Microsoft Teams mit Power Automate und Azure OpenAI, mit konfidenzbasiertem Routing und einer Selbstverbesserungs-Feedback-Schleife, für das SAP AI Learning-Team.",
+      "Lieferte das Champions Circle Achievements Dashboard und trug zu SAP Blue-Plattform-Adoptionsinitiativen bei, gemeinsam mit dem SAP Startup Studio Dashboard und einem KI-gestützten Kreuzworträtsel-Produkt.",
     ],
-  },
-  {
-    title: "Frontend Engineer",
-    title_DE: "Frontend Ingenieur",
-    company: "Deepmind",
-    location: "Lagos, Nigeria",
-    location_DE: "Lagos, Nigeria",
-    duration: "October 2023 - February 2024",
-    duration_DE: "Oktober 2023 - Februar 2024",
-    roles: [
-      "Contributed significantly to the progress of the startup tech company aiming to decentralize the print-on-demand space(Berrystamp)",
-      "Specialized in API integration for the admin dashboard, collaborating with Backend developers, DevOps, and UI/UX designers",
-      "Proficiently utilized TypeScript and React to enhance the functionality and user experience of the project",
-    ],
-    roles_DE: [
-      "Trug maßgeblich zum Fortschritt des Startup-Technologieunternehmens bei, das darauf abzielt, den Print-on-Demand-Bereich zu dezentralisieren (Berrystamp)",
-      "Spezialisiert auf API-Integration für das Admin-Dashboard, in Zusammenarbeit mit Backend-Entwicklern, DevOps und UI/UX-Designern",
-      "Nutzte TypeScript und React kompetent, um die Funktionalität und Benutzererfahrung des Projekts zu verbessern",
-    ],
-  },
-  {
-    title: "Frontend Engineer",
-    title_DE: "Frontend Ingenieur",
-    company: "BMW",
-    location: "Remote",
-    location_DE: "Remote",
-    duration: " November 2023 - December 2023",
-    duration_DE: "November 2023 - Dezember 2023",
-    roles: [
-      "Utilized and collaborated closely with a partner proficient in SOFTR.IO and Airtable to create a user-friendly front-end interface for data entry and retrieval and also enabling external users to seamlessly search the Airtable database",
-      "Engineered an intuitive data entry interface within Airtable for fetching the options for each data field and posting data upon form submission",
-    ],
-    roles_DE: [
-      "Nutzte und arbeitete eng mit einem Partner zusammen, der in SOFTR.IO und Airtable versiert ist, um eine benutzerfreundliche Frontend-Schnittstelle für die Dateneingabe und -abruf zu erstellen und externen Benutzern die nahtlose Suche in der Airtable-Datenbank zu ermöglichen",
-      "Entwickelte eine intuitive Dateneingabeschnittstelle innerhalb von Airtable zum Abrufen der Optionen für jedes Datenfeld und zum Posten von Daten bei Formularübermittlung",
-    ],
-  },
-  {
-    title: "Frontend Developer",
-    title_DE: "Frontend Entwickler",
-    company: "Samsung",
-    location: "Remote",
-    location_DE: "Remote",
-    duration: "September 2023",
-    duration_DE: "September 2023",
-    roles: [
-      "Enhanced DeepFocus Wix Website by integrating design elements with code, focusing on the \"our team\" section and implementing a captivating logo animation with the use of JavaScript",
-      "Contributed to the visual appeal and functionality, collaborating closely with the team to elevate the brand's online presence",
-    ],
-    roles_DE: [
-      "Verbesserte die DeepFocus Wix-Website durch Integration von Designelementen mit Code, mit Fokus auf den Bereich „unser Team\" und Implementierung einer fesselnden Logo-Animation mit JavaScript",
-      "Trug zur visuellen Attraktivität und Funktionalität bei, in enger Zusammenarbeit mit dem Team, um die Online-Präsenz der Marke zu verbessern"
-    ],
-  },
-  {
-    title: "Frontend Developer",
-    title_DE: "Frontend Entwickler",
-    company: "Nvidia",
-    location: "Lagos Nigeria",
-    location_DE: "Lagos, Nigeria",
-    duration: "February 2023 – July 2023",
-    duration_DE: "Februar 2023 – Juli 2023",
-    roles: [
-      "Contributed to a community of developers and product designers, in developing a webApp(E-vent). The (E-vent) webApp is designed and developed with React, JavaScript, Vite, and cutting edge React 18 features to provide a centralized platform for event planners, organizers and attendees, to coordinate and manage various aspects of events such as scheduling, ticketing, registration, marketing and communication"
-    ],
-    roles_DE: [
-      "Trug zu einer Gemeinschaft von Entwicklern und Produktdesignern bei der Entwicklung einer WebApp (E-vent) bei. Die (E-vent) WebApp wurde mit React, JavaScript, Vite und modernsten React 18-Funktionen entwickelt, um eine zentralisierte Plattform für Eventplaner, Organisatoren und Teilnehmer bereitzustellen, um verschiedene Aspekte von Veranstaltungen wie Terminplanung, Ticketing, Registrierung, Marketing und Kommunikation zu koordinieren und zu verwalten"
+    roles_JA: [
+      "SAP BTP KymaランタイムとIstioサービスメッシュを使用したエンタープライズハッカソンホスティングプラットフォーム「Vibeathon」を設計・構築。5つのユーザーロール、デュアルSSO（SAP XSUAA + Google OAuth）、リアルタイムキューシステムをサポートし、GDPRに準拠した同意フロー、構造化監査ログ、強化トークンストレージ、ポッドレベルのネットワークセグメンテーションを含む4フェーズのセキュリティ強化を実装。",
+      "WebSocket経由で1,000人以上の同時プレイヤーをサポートするリアルタイムビンゴ式学習ゲーム「Techingo」を構築。Redis pub/subで水平スケールKubernetesポッド間の状態を同期し、Google Gemini（Firebase Genkit）によるAI生成ゲームコンテンツを実装。",
+      "InVent for Scholars 2026ハッカソン向けに、LangGraphベースのエージェントオーケストレーションとSAP Business Accelerator Hub統合を組み合わせた意図駆動型APIテストサービス「AgentX」を設計。",
+      "SAP AIラーニングチーム向けに、Power AutomateとAzure OpenAIを使用し、信頼スコアベースのルーティングと自己改善フィードバックループを備えたMicrosoft Teams用AI FAQボットを構築。",
+      "Champions Circle実績ダッシュボードを提供し、SAP Startup Studio DashboardおよびAI活用クロスワード製品とともに、SAP Blueプラットフォーム普及取り組みに貢献。",
     ],
   },
 ];

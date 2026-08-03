@@ -123,7 +123,7 @@ function ParallaxText({ children, baseVelocity = 100 }: ParallaxProps) {
 }
 
 export default function LiveTicker() {
-  const { language } = useLanguage();
+  const { t } = useLanguage();
   return (
     <>
       <div className="bg-[--lightblue] h-[4.8vh] -rotate-3 flex justify-center items-center scale-110 relative z-[1] w-full min-[1921px]:h-[3.3vh]">
@@ -134,9 +134,7 @@ export default function LiveTicker() {
             rel="noopener noreferrer"
           >
             <span className="text-[--orange]">&lt;</span>
-            {language === "DE"
-              ? liveTickerData.content.de
-              : liveTickerData.content.en}
+            {t({ de: liveTickerData.content.de, en: liveTickerData.content.en, ja: liveTickerData.content.ja })}
             <span className="text-[--orange]">/&gt;</span>
           </Link>
         </ParallaxText>

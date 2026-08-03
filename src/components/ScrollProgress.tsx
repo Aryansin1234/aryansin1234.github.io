@@ -10,7 +10,6 @@ interface ScrollProgressProps {
 
 export const ScrollProgress: React.FC<ScrollProgressProps> = ({
   position,
-  color,
   height,
   smoothness,
 }) => {
@@ -28,22 +27,20 @@ export const ScrollProgress: React.FC<ScrollProgressProps> = ({
       setBarPosition("0%");
     } else if (position === "center") {
       setBarPosition("50%");
-    } else if (position === "right") {
+    } else {
       setBarPosition("100%");
     }
   }, [position]);
 
-  const barAnimation = smoothness
-    ? { scaleX: scaleX }
-    : { scaleX: scrollYProgress };
+  const barAnimation = smoothness ? { scaleX } : { scaleX: scrollYProgress };
 
   return (
     <motion.div
-      className={`fixed top-0 left-0 right-0 z-50 `}
+      className="fixed top-0 left-0 right-0 z-40"
       style={{
         ...barAnimation,
-        height: height,
-        backgroundColor: `var(--${color})`,
+        height,
+        backgroundColor: "var(--accent)",
         originX: barPosition,
       }}
     />

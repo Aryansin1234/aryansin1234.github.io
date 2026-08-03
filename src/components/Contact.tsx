@@ -10,6 +10,31 @@ import { useTheme } from "../context/theme-context";
 import { motion, useScroll, useTransform } from "framer-motion";
 import "react-toastify/dist/ReactToastify.css";
 
+// Confetti burst — pure CSS/JS, no deps
+function spawnConfetti(x: number, y: number) {
+  const colors = ["var(--accent)", "var(--primary)", "#fff", "#ffd700"];
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement("div");
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 60 + Math.random() * 120;
+    const size = 6 + Math.random() * 8;
+    el.style.cssText = `
+      position:fixed;left:${x}px;top:${y}px;width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius:${Math.random() > 0.5 ? "50%" : "2px"};
+      pointer-events:none;z-index:99999;
+      transform:translate(-50%,-50%);
+      transition:transform 0.8s ease-out,opacity 0.8s ease-out;
+    `;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(${Math.cos(angle) * dist - size / 2}px, ${Math.sin(angle) * dist - size / 2}px) rotate(${Math.random() * 720}deg)`;
+      el.style.opacity = "0";
+    });
+    setTimeout(() => el.remove(), 900);
+  }
+}
+
 // Initialize EmailJS with environment variable
 (function() {
   // Get public key from environment variables
@@ -68,7 +93,7 @@ const Contact: React.FC = () => {
   
   // Hooks
   const { ref } = useSectionInView("Contact");
-  const { language } = useLanguage();
+  const { t } = useLanguage();
   const { theme } = useTheme();
   
   // Animation
@@ -208,19 +233,17 @@ const Contact: React.FC = () => {
    * Show success message based on language
    */
   const showSuccessMessage = () => {
-    const successMessage = language === "DE" 
-      ? toastMessages.successEmailSent.de 
-      : toastMessages.successEmailSent.en;
+    const successMessage = t({ de: toastMessages.successEmailSent.de, en: toastMessages.successEmailSent.en, ja: toastMessages.successEmailSent.ja });
     toast.success(successMessage);
+    // Confetti from submit button area (bottom-center of viewport)
+    spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.8);
   };
 
   /**
    * Show error message based on language
    */
   const showErrorMessage = () => {
-    const errorMessage = language === "DE" 
-      ? toastMessages.failedEmailSent.de 
-      : toastMessages.failedEmailSent.en;
+    const errorMessage = t({ de: toastMessages.failedEmailSent.de, en: toastMessages.failedEmailSent.en, ja: toastMessages.failedEmailSent.ja });
     toast.error(errorMessage);
 
   };
@@ -446,7 +469,7 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
       >
         {/* Section Title */}
         <div
-          className="title-container flex flex-col gap-6 justify-center items-center py-16 max-lg:p-16"
+          className="title-container flex flex-col gap-6 justify-center items-center py-16 max-lg:p-16 max-sm:px-6 max-sm:py-8"
           ref={ref}
         >
           <motion.div
@@ -459,20 +482,18 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
           >
             <p className="text-[--black] dark:text-white mb-6 font-black">
               <span className="text-[--orange]">&lt;</span>
-              {language === "DE" ? contactData.title.de : contactData.title.en}
+              {t({ de: contactData.title.de, en: contactData.title.en, ja: contactData.title.ja })}
               <span className="text-[--orange]">/&gt;</span>
             </p>
 
             <h2 className="text-[--black] dark:text-white text-center">
-              {language === "DE"
-                ? contactData.description.de
-                : contactData.description.en}
+              {t({ de: contactData.description.de, en: contactData.description.en, ja: contactData.description.ja })}
             </h2>
           </motion.div>
         </div>
 
         {/* Contact Form and Code Display */}
-        <div className="flex flex-row justify-center items-start px-32 pt-32 mb-32 max-lg:flex-col max-lg:p-10">
+        <div className="flex flex-row justify-center items-start px-32 pt-32 mb-16 max-lg:flex-col max-lg:p-10 max-sm:px-4 max-sm:pt-4 max-sm:pb-2">
           {/* Code Display */}
           <div className="w-1/2 bg-[--darkblue] text-[--white] flex flex-col justify-center items-start gap-24 rounded-2xl p-10 border-solid border-[0.4rem] border-[--lightblue] hover:border-orange duration-500 transition-all quote-outer-container text-left max-lg:hidden cursor-progress overflow-hidden">
             <div className="w-full overflow-x-auto">
@@ -499,7 +520,7 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
           {/* Contact Form */}
           <form
             ref={formRef}
-            className="flex flex-col gap-6 justify-center items-center px-32 w-1/2 max-lg:w-full max-lg:p-10"
+            className="flex flex-col gap-6 justify-center items-center px-32 w-1/2 max-lg:w-full max-lg:p-10 max-sm:px-0 max-sm:gap-3"
             onSubmit={handleSubmit}
             autoComplete="off"
           >
@@ -512,7 +533,7 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
             {/* Input Fields - Using standard names */}
             <input
               type="text"
-              placeholder={language === "DE" ? "Dein Name" : "Your Name"}
+              placeholder={t({ de: "Dein Name", en: "Your Name", ja: "お名前" })}
               name="from_name"
               value={name}
               required
@@ -528,7 +549,7 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
             
             <input
               type="email"
-              placeholder={language === "DE" ? "Deine E-Mail Adresse" : "Your E-Mail"}
+              placeholder={t({ de: "Deine E-Mail Adresse", en: "Your E-Mail", ja: "メールアドレス" })}
               name="from_email"
               value={email}
               required
@@ -544,7 +565,7 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
             
             <input
               type="text"
-              placeholder={language === "DE" ? "Deine Betreff" : "Your Subject"}
+              placeholder={t({ de: "Deine Betreff", en: "Your Subject", ja: "件名" })}
               name="subject"
               value={subject}
               required
@@ -562,9 +583,7 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
             <textarea
               rows={contactData.textarea.rows}
               placeholder={
-                language === "DE"
-                  ? contactData.textarea.placeholder.de
-                  : contactData.textarea.placeholder.en
+                t({ de: contactData.textarea.placeholder.de, en: contactData.textarea.placeholder.en, ja: contactData.textarea.placeholder.ja })
               }
               name="message"
               value={message}
@@ -579,40 +598,23 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
               }`}
             />
 
-            {/* Privacy Checkbox */}
-            <div className="privacy-checkbox flex gap-16">
-              <label
-                className="block w-2 h-2 cursor-pointer"
-                htmlFor="checkbox-label"
-              >
-                <input
-                  type="checkbox"
-                  required
-                  name="checkbox-label"
-                  id="checkbox-label"
-                />
+            <div className="privacy-checkbox flex gap-16 max-sm:gap-6">
+              <label className="block w-2 h-2 cursor-pointer" htmlFor="checkbox-label">
+                <input type="checkbox" required name="checkbox-label" id="checkbox-label" />
                 <span className="checkbox"></span>
               </label>
-              <p>
-                {language === "DE"
-                  ? `${contactData.privacyOptIn.checkbox.de}`
-                  : `${contactData.privacyOptIn.checkbox.en}`}
+              <p className="max-sm:text-lg">
+                {t({ de: contactData.privacyOptIn.checkbox.de, en: contactData.privacyOptIn.checkbox.en, ja: contactData.privacyOptIn.checkbox.ja })}
               </p>
             </div>
-
-            {/* Privacy Description */}
-            <p>
-              {language === "DE"
-                ? `${contactData.privacyOptIn.description.de}`
-                : `${contactData.privacyOptIn.description.en}`}
+            <p className="max-sm:text-lg max-sm:leading-snug">
+              {t({ de: contactData.privacyOptIn.description.de, en: contactData.privacyOptIn.description.en, ja: contactData.privacyOptIn.description.ja })}
             </p>
 
             {/* Submit Button */}
             <Button
               value={
-                language === "DE"
-                  ? `${isSubmitting ? "Wird gesendet..." : contactData.button.value.de}`
-                  : `${isSubmitting ? "Sending..." : contactData.button.value.en}`
+                t({ de: isSubmitting ? "Wird gesendet..." : contactData.button.value.de, en: isSubmitting ? "Sending..." : contactData.button.value.en, ja: isSubmitting ? "送信中..." : contactData.button.value.ja })
               }
               iconSVG={contactData.icon}
               buttoncolor={contactData.colors.main}
@@ -624,7 +626,7 @@ ${name ? name : ""}${lastUpdatedField === "user_name" ? (cursorBlink ? "|" : " "
 
             {/* Toast Notifications */}
             <ToastContainer
-              className="w-max text-3xl block p-3 max-lg:w-full"
+              className="w-max text-3xl block p-3 max-lg:w-full max-sm:text-base"
               position="bottom-center"
               autoClose={5000}
               hideProgressBar={false}

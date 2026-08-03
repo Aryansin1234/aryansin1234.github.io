@@ -21,6 +21,7 @@ const Button: React.FC<ButtonProps> = ({
   label,
   link,
   value,
+  className,
   iconSVG: IconSVGComponent,
   buttoncolor,
   buttonhovercolor,
@@ -32,8 +33,8 @@ const Button: React.FC<ButtonProps> = ({
     onClick,
     type,
     disabled,
-    className: `text-white drop-shadow-2xl border-none py-4 px-8 rounded-lg text-[1.6rem] transition-all duration-200 flex flex-row gap-4 justify-center items-center cursor-pointer ${buttoncolor} ${buttonhovercolor} max-lg:text-3xl max-lg:py-8 max-lg:px-16 max-lg:rounded-xl
-    shadow-xl hover:scale-100 hover:-translate-y-2 hover:drop-shadow-xl transition-all duration-200 w-max ${disabled ? 'opacity-70 cursor-not-allowed hover:scale-100 hover:translate-y-0' : ''}`,
+    className: `text-white drop-shadow-2xl border-none py-4 px-8 rounded-lg text-[1.6rem] transition-all duration-200 flex flex-row gap-4 justify-center items-center cursor-pointer ${buttoncolor} ${buttonhovercolor} max-lg:text-3xl max-lg:py-8 max-lg:px-16 max-lg:rounded-xl max-sm:text-[1.3rem] max-sm:py-3 max-sm:px-6 max-sm:rounded-lg
+    shadow-xl hover:scale-100 hover:-translate-y-2 hover:drop-shadow-xl transition-all duration-200 ${className?.includes('!w-full') ? '' : 'w-max'} ${disabled ? 'opacity-70 cursor-not-allowed hover:scale-100 hover:translate-y-0' : ''} ${className || ''}`,
   };
 
   if (elementType === "input") {

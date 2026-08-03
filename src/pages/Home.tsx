@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from "react";
 import Layout from "../layout/layout";
 import Footer from "../components/Footer";
 import ThemeSwitch from "../components/theme-switch";
+import ChatWidget from "../components/ChatWidget";
 import { useTheme } from "../context/theme-context";
 import { ScrollProgress } from "../components/ScrollProgress";
 import Divider from "../components/Divider";
@@ -10,14 +11,13 @@ import Experience from "../components/Experience";
 import Feedback from "../components/Feedback";
 import Certifications from "../components/Certifications";
 
-const LazyBannerQuote = lazy(() => import("../components/BannerQuote"));
-const LazySiteBarRight = lazy(() => import("../components/SideBarRight"));
-const LazySiteBarLeft = lazy(() => import("../components/SiteBarLeft"));
-const LazyTechStack = lazy(() => import("../components/TechStack"));
-const LazyAboutMe = lazy(() => import("../components/AboutMe"));
-const LazyContact = lazy(() => import("../components/Contact"));
-const LazyHeaderIntro = lazy(() => import("../components/HeaderIntro"));
-const LazyRadialGradient = lazy(() => import("../components/RadialGradient"));
+const LazyBannerQuote   = lazy(() => import("../components/BannerQuote"));
+const LazySiteBarLeft   = lazy(() => import("../components/SiteBarLeft"));
+const LazyTechStack     = lazy(() => import("../components/TechStack"));
+const LazyAboutMe       = lazy(() => import("../components/AboutMe"));
+const LazyContact       = lazy(() => import("../components/Contact"));
+const LazyHeaderIntro   = lazy(() => import("../components/HeaderIntro"));
+const LazyRadialGradient= lazy(() => import("../components/RadialGradient"));
 
 const Home: React.FC = () => {
   const { theme } = useTheme();
@@ -48,10 +48,9 @@ const Home: React.FC = () => {
           <Suspense fallback={<div>Loading...</div>}>
             <LazySiteBarLeft />
             <LazyHeaderIntro />
-            <LazySiteBarRight />
           </Suspense>
         </header>
-        <main className="relative">
+        <main className="relative overflow-x-clip lg:pb-0" style={{ paddingBottom: "calc(5rem + env(safe-area-inset-bottom))" }}>
           {/* Single RadialGradient for the entire main section */}
           <Suspense fallback={<div>Loading...</div>}>
             <LazyBannerQuote
@@ -89,7 +88,7 @@ const Home: React.FC = () => {
               dividerStyle="solid"
             />
             <ProjectSlider />
-            <div className="relative -mb-24 pb-32 -mt-10">
+            <div className="relative overflow-hidden">
             <LazyRadialGradient
                 opacity={theme === "light" ? "opacity-30" : "opacity-30"}
                 scale="scale-y-100"
@@ -142,7 +141,7 @@ const Home: React.FC = () => {
           </Suspense>
         </main>
         <Footer />
-
+        <ChatWidget />
       </Layout>
     </>
   );

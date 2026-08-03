@@ -1,5 +1,5 @@
 import bannerBg from "../assets/img/bannerbg.webp";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Button from "./Button";
 import LiveTicker from "./ParallaxText";
 import { projectsData, toastMessages } from "../assets/lib/data";
@@ -17,7 +17,7 @@ import "swiper/css/pagination";
 
 const ProjectSlider: React.FC = () => {
   const { ref } = useSectionInView("Projects");
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const animationReference = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: animationReference,
@@ -25,13 +25,26 @@ const ProjectSlider: React.FC = () => {
   });
   const scaleProgess = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
   const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
-  const notifyServerRequest = () => {
-    if (language === "DE") {
-      toast.info(toastMessages.loadingProject.de);
-    } else {
-      toast.info(toastMessages.loadingProject.en);
-    }
+
+  // 3D tilt state per card
+  const [tilts, setTilts] = useState<Record<number, { x: number; y: number }>>({});
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>, index: number) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const x = ((e.clientY - cy) / (rect.height / 2)) * 6;
+    const y = -((e.clientX - cx) / (rect.width / 2)) * 6;
+    setTilts((t) => ({ ...t, [index]: { x, y } }));
   };
+  const resetTilt = (index: number) => setTilts((t) => ({ ...t, [index]: { x: 0, y: 0 } }));
+
+  const notifyServerRequest = () => {
+      toast.info(t({ de: toastMessages.loadingProject.de, en: toastMessages.loadingProject.en, ja: toastMessages.loadingProject.ja }));
+  };
+
+  const sharedAutoplay = { delay: 4000, disableOnInteraction: true, pauseOnMouseEnter: true };
+  const sharedPagination = { clickable: true };
 
   return (
     <React.Fragment>
@@ -73,11 +86,11 @@ const ProjectSlider: React.FC = () => {
             >
               <p className="text-[--white] mt-16 mb-6">
                 <span className="text-[--orange]">&lt;</span>
-                {language === "DE" ? "Projekte" : "Projects"}
+                {t({ de: "Projekte", en: "Projects", ja: "プロジェクト" })}
                 <span className="text-[--orange]">/&gt;</span>
               </p>
               <h2 className="text-[--white] mb-16">
-                {language === "DE" ? "Meine Projekte" : "My Projects"}
+                {t({ de: "Meine Projekte", en: "My Projects", ja: "私のプロジェクト" })}
               </h2>
             </motion.div>
             <Swiper
@@ -86,32 +99,33 @@ const ProjectSlider: React.FC = () => {
               modules={[EffectCards, Autoplay, Pagination]}
               className=" w-[60vw] max-lg:hidden min-[1921px]:px-96"
               loop={true}
-              autoplay={{
-                delay: 4000,
-                disableOnInteraction: true,
-                pauseOnMouseEnter: true,
-              }}
-              pagination={{
-                clickable: true,
-              }}
+              autoplay={sharedAutoplay}
+              pagination={sharedPagination}
             >
               {projectsData.map((project, index: number) => (
                 <SwiperSlide
                   key={index}
-                  className="quote-outer-container bg-[--darkblue] text-[--white] flex flex-row justify-between  rounded-2xl p-20 text-left max-lg:hidden "
+                  className="glass-card text-[--white] flex flex-row justify-between rounded-2xl p-20 text-left max-lg:hidden"
+                  style={{ perspective: "1000px" }}
+                  onMouseMove={(e) => handleMouseMove(e, index)}
+                  onMouseLeave={() => resetTilt(index)}
                 >
+                  <div
+                    className="w-full flex flex-row justify-between"
+                    style={{
+                      transform: `rotateX(${tilts[index]?.x ?? 0}deg) rotateY(${tilts[index]?.y ?? 0}deg)`,
+                      transition: "transform 0.15s ease-out",
+                      willChange: "transform",
+                    }}
+                  >
                   <div className=" w-[55%] flex flex-col gap-12 justify-between ">
                     <h2>{project.title}</h2>
 
-                    <p className="text-white">
-                      {language === "DE"
-                        ? project.description
-                        : project.description_EN}
+                    <p className="text-[--text-primary]">
+                      {language === "JA" ? (project as any).description_JA ?? project.description_EN : language === "DE" ? project.description : project.description_EN}
                     </p>
                     <div className="technologies">
-                      <h3>
-                        {language === "DE" ? "Technologien" : "Technologies"}
-                      </h3>
+                      <h3>{t({ de: "Technologien", en: "Technologies", ja: "技術" })}</h3>
                       <div className="grid grid-cols-6 gap-10 p-4">
                         {project.technologies.map(
                           (technology, innerIndex: number) => (
@@ -150,9 +164,10 @@ const ProjectSlider: React.FC = () => {
                     <img
                       src={project.image}
                       alt={`${project.title}-project-mockup`}
-                      className={`w-full h-auto transition-all duration-[6000ms] transform opacity-100 hover:translate-y-[-50%] 
+                      className={`w-full h-auto transition-all duration-[6000ms] transform opacity-100 hover:translate-y-[-50%]
                       `}
                     />
+                  </div>
                   </div>
                 </SwiperSlide>
               ))}
@@ -162,53 +177,55 @@ const ProjectSlider: React.FC = () => {
               grabCursor={true}
               slidesPerView={1}
               spaceBetween={30}
-              pagination={{ clickable: true }}
+              pagination={sharedPagination}
               modules={[Autoplay, Pagination]}
               loop={true}
-              autoplay={{
-                delay: 4000,
-                disableOnInteraction: true,
-                pauseOnMouseEnter: true,
-              }}
+              autoplay={sharedAutoplay}
               className="min-[1024px]:hidden w-[90vw] pb-16"
             >
               {projectsData.map((project, index: number) => (
                 <SwiperSlide
                   key={index}
-                  className="bg-darkblue flex flex-col gap-10 border-lightblue border-[0.4rem] p-8 rounded-xl"
+                  className="glass-card flex flex-col gap-10 p-8 rounded-xl"
                 >
-                  <h2 className="text-white">{project.title}</h2>
+                  <h2 className="text-[--text-primary]">{project.title}</h2>
                   <div className="relative h-[35vh] overflow-hidden rounded-3xl">
                     <img
                       src={project.image}
                       alt={project.image}
-                      className="w-full h-auto mobile-img-scroll"
+                      className="w-full h-full object-cover mobile-img-scroll"
                     />
                   </div>
-                  <div className="buttons flex flex-row gap-4 [&_button]:!text-xl [&_button]:!py-3 [&_button]:!px-5 [&_button]:!rounded-lg [&>*]:flex-1 [&_button]:w-full">
-                    <Button
-                      label="Live Demo"
-                      link={project.deploymenturl}
-                      iconSVG={project.deploymenticon}
-                      buttoncolor={project.colors.main}
-                      iconcolor={project.colors.icon}
-                      onClick={notifyServerRequest}
-                    />
-                    <Button
-                      label="Github"
-                      link={project.githuburl}
-                      iconSVG={project.githubicon}
-                      buttoncolor={project.colors.main}
-                      iconcolor={project.colors.icon}
-                    />
+                  <div className="buttons flex flex-row gap-4">
+                    <div className="flex-1">
+                      <Button
+                        label="Live Demo"
+                        link={project.deploymenturl}
+                        iconSVG={project.deploymenticon}
+                        buttoncolor={project.colors.main}
+                        iconcolor={project.colors.icon}
+                        className="!text-xl !py-3 !px-5 !rounded-lg !w-full"
+                        onClick={notifyServerRequest}
+                      />
+                    </div>
+                    <div className="flex-1">
+                      <Button
+                        label="Github"
+                        link={project.githuburl}
+                        iconSVG={project.githubicon}
+                        buttoncolor={project.colors.main}
+                        iconcolor={project.colors.icon}
+                        className="!text-xl !py-3 !px-5 !rounded-lg !w-full"
+                      />
+                    </div>
                   </div>
-                  <p className="text-white text-2xl">
+                  <p className="text-[--text-primary] text-2xl">
                     {language === "DE"
                       ? project.description
                       : project.description_EN}
                   </p>
                   <div className="technologies">
-                    <h3 className="text-white">
+                    <h3 className="text-[--text-primary]">
                       {language === "DE" ? "Technologien" : "Technologies"}
                     </h3>
                     <div className="grid grid-cols-4 gap-10 p-4">

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- GCP multi-color cloud shape -->
+  <rect width="120" height="120" rx="22" fill="#1A1A2E"/>
+  <!-- Cloud arc -->
+  <path d="M38 72 C38 72 30 70 30 62 C30 54 37 48 45 49 C47 42 54 37 63 37 C76 37 85 47 85 59 C91 60 96 65 96 72 C96 79 90 84 83 84 L40 84 C33 84 28 79 28 72 C28 72 33 72 38 72Z" fill="none"/>
+  <!-- Red segment -->
+  <path d="M60 44 L72 64 L60 64 Z" fill="#EA4335" opacity="0.9"/>
+  <!-- Blue segment -->
+  <path d="M60 44 L48 64 L60 64 Z" fill="#4285F4" opacity="0.9"/>
+  <!-- Yellow segment -->
+  <path d="M48 64 L72 64 L78 76 L42 76 Z" fill="#FBBC05" opacity="0.9"/>
+  <!-- Green dots -->
+  <circle cx="42" cy="76" r="5" fill="#34A853"/>
+  <circle cx="78" cy="76" r="5" fill="#34A853"/>
+  <circle cx="60" cy="44" r="5" fill="#EA4335"/>
+</svg>

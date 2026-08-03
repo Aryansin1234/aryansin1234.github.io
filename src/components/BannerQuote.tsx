@@ -16,10 +16,8 @@ const BannerQuote: React.FC<BannerProps> = ({
   quoteIndex,
   containerType,
 }) => {
-  const { language } = useLanguage();
-
-  const quoteTranslation =
-    language === "DE" ? quotesData[quoteIndex].de : quotesData[quoteIndex].en;
+  const { t } = useLanguage();
+  const quoteTranslation = t({ de: quotesData[quoteIndex].de, en: quotesData[quoteIndex].en, ja: (quotesData[quoteIndex] as any).ja });
 
   useQuoteAnimation(`.${containerType}-container h2`);
 

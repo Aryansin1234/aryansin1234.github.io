@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="24" fill="#1B2E25"/>
+  <!-- Graph nodes -->
+  <circle cx="60" cy="28" r="10" fill="#2D6A4F" stroke="#52B788" stroke-width="2.5"/>
+  <circle cx="28" cy="82" r="10" fill="#2D6A4F" stroke="#52B788" stroke-width="2.5"/>
+  <circle cx="92" cy="82" r="10" fill="#2D6A4F" stroke="#52B788" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="8" fill="#40916C" stroke="#74C69D" stroke-width="2"/>
+  <!-- Edges -->
+  <line x1="60" y1="38" x2="60" y2="52" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="53" y1="65" x2="35" y2="75" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="67" y1="65" x2="85" y2="75" stroke="#52B788" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Arrows -->
+  <polygon points="60,52 56,44 64,44" fill="#74C69D"/>
+  <polygon points="35,75 38,66 44,72" fill="#74C69D"/>
+  <polygon points="85,75 79,71 82,79" fill="#74C69D"/>
+  <!-- LG text -->
+  <text x="60" y="62" font-family="monospace" font-size="9" font-weight="bold" fill="#D8F3DC" text-anchor="middle" dominant-baseline="middle">LG</text>
+</svg>
