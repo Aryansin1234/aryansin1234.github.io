@@ -60,8 +60,6 @@ import Prometheusicon from "../../assets/icons/Prometheusicon.svg";
 import { GoHome, GoPerson, GoMail, GoStack, GoProject, GoBriefcase, GoStar } from "react-icons/go";
 import { FiAward } from "react-icons/fi";
 import { FiGithub, FiLink, FiLinkedin, FiMail, FiFileText } from "react-icons/fi";
-import Imprint from "../../components/Imprint";
-import Privacy from "../../components/Privacy";
 
 export const headerIntroData = {
   title: {

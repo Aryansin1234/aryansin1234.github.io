@@ -9,7 +9,7 @@ import { companies, companiesInfo } from "../assets/lib/experienceData";
 import { experienceData } from "../assets/lib/data";
 
 // Collapsible role item for mobile
-function RoleItem({ role, index }: { role: string; index: number }) {
+function RoleItem({ role }: { role: string }) {
   const [expanded, setExpanded] = useState(false);
   return (
     <li className="flex items-start gap-1">
@@ -180,7 +180,7 @@ const Experience = () => {
               <ul className="mt-8 max-sm:mt-4 space-y-6 max-sm:space-y-2 max-sm:pl-0">
                 {roles.map((role, index) => (
                   isMobile
-                    ? <RoleItem key={index} role={role} index={index} />
+                    ? <RoleItem key={index} role={role} />
                     : (
                       <li key={index} className="flex items-start gap-3">
                         <RiArrowDropRightFill size={32} className="text-[--orange] flex-shrink-0 mt-1" />

@@ -815,6 +815,7 @@ const AmbientEffect: React.FC = () => {
           <Lanterns />
           <ToriiGate />
           <Pagoda />
+          <BlossomTrees />
           <Fireflies />
           {petals.map((p, i) => (
             <Petal key={i} variant={p.variant} style={{

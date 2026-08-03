@@ -36,7 +36,7 @@ const Certifications = () => {
     setActiveSlide(index);
   };
 
-  const CardContent = ({ certification, index, isExpanded }: { certification: typeof certificationsData[0], index: number, isExpanded: boolean }) => {
+  const CardContent = ({ certification, isExpanded }: { certification: typeof certificationsData[0], isExpanded: boolean }) => {
     const IconComponent = certification.iconType
       ? CertificationIcons[certification.iconType as keyof typeof CertificationIcons]
       : getCertificationIcon(certification.issuer);
@@ -194,7 +194,7 @@ const Certifications = () => {
               className={`certification-card bg-[--darkblue] p-10 rounded-2xl border-solid border-[0.4rem] ${isExpanded ? "" : "hover:border-[--orange]"} duration-500 transition-all shadow-lg flex flex-col h-full cursor-pointer relative overflow-hidden ${isExpanded ? "z-10 scale-[1.02]" : ""}`}
               style={{ borderColor: isExpanded ? certification.color : "" }}
             >
-              <CardContent certification={certification} index={index} isExpanded={isExpanded} />
+              <CardContent certification={certification} isExpanded={isExpanded} />
             </motion.div>
           );
         })}
@@ -217,7 +217,7 @@ const Certifications = () => {
                 className={`flex-shrink-0 w-[82vw] bg-[--darkblue] p-6 rounded-2xl border-solid border-[0.4rem] snap-center duration-500 transition-all shadow-lg flex flex-col cursor-pointer relative overflow-hidden ${isExpanded ? "scale-[1.02]" : ""}`}
                 style={{ borderColor: isExpanded ? certification.color : "transparent" }}
               >
-                <CardContent certification={certification} index={index} isExpanded={isExpanded} />
+                <CardContent certification={certification} isExpanded={isExpanded} />
               </div>
             );
           })}
