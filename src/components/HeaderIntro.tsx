@@ -80,7 +80,7 @@ const HeaderIntro: React.FC = () => {
       </h1>
 
       <h2
-        className="shimmer-text font-bold tracking-wider text-4xl md:text-5xl transition-all duration-300 hover:scale-105"
+        className="shimmer-text font-bold tracking-wider text-2xl sm:text-3xl md:text-5xl text-center transition-all duration-300 hover:scale-105"
         style={{ paddingBottom: "0.2em" }}
         data-text={t({ de: headerIntroData.subtitle.de, en: headerIntroData.subtitle.en, ja: headerIntroData.subtitle.ja })}
       >
