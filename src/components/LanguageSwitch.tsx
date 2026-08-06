@@ -19,7 +19,7 @@ const LanguageSwitch: React.FC = () => {
   return (
     <button
       onClick={handleClick}
-      className="flex items-center justify-center min-w-[4.4rem] h-10 rounded-full border border-[--glass-border] bg-[--glass-bg] backdrop-blur-sm hover:border-[--accent] transition-all duration-300 cursor-pointer text-[1.4rem] font-semibold text-white px-3 gap-1"
+      className="flex items-center justify-center min-w-[4.4rem] h-10 rounded-full border border-[--glass-border] bg-[--glass-bg] backdrop-blur-sm hover:border-[--accent] transition-all duration-300 cursor-pointer text-[1.4rem] font-semibold text-[--text-primary] px-3 gap-1"
       aria-label={`Switch language to ${NEXT[language]}`}
     >
       <span className="text-[--accent]">{LABELS[language]}</span>

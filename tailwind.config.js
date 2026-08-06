@@ -9,7 +9,7 @@ export default {
         white: "#ffffff",
         icewhite: "#ebebeb",
         grey: "#5d5d5d",
-        lightblue: "#9daaf2",
+        lightblue: "#7c3aed",
         darkblue: "#1a2238",
         blackblue: "#0c1220",
         orange: "#ff6a3d",
