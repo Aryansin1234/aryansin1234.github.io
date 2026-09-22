@@ -1,0 +1,422 @@
+{
+  "communities": {
+    "0": [
+      "assets_lib_data_footerlinks",
+      "assets_lib_data_sidebarleftsocials",
+      "components_chatwidget",
+      "components_chatwidget_chatwidget",
+      "components_chatwidget_mdbubble",
+      "components_chatwidget_message",
+      "components_chatwidget_suggestions",
+      "components_chatwidget_usetypewriter",
+      "components_customcursor",
+      "components_customcursor_customcursor",
+      "components_footer",
+      "components_footer_footer",
+      "components_footer_lazyservicestatus",
+      "components_footer_sociallink",
+      "components_headerintro",
+      "components_headerintro_greetings",
+      "components_headerintro_lang_map",
+      "components_navbar_navbar",
+      "components_radialgradient",
+      "components_radialgradient_fixed",
+      "components_radialgradient_fixed_radialgradient",
+      "components_radialgradient_fixed_radialgradientprops",
+      "components_radialgradient_radialgradient",
+      "components_radialgradient_radialgradientprops",
+      "components_scrollprogress",
+      "components_scrollprogress_scrollprogress",
+      "components_scrollprogress_scrollprogressprops",
+      "components_servicestatus",
+      "components_servicestatus_servicestatus",
+      "components_sitebarleft",
+      "components_sitebarleft_sitebarleft",
+      "components_sitebarleft_sociallink",
+      "components_theme_switch",
+      "components_theme_switch_themeswitch",
+      "context_theme_context",
+      "context_theme_context_theme",
+      "context_theme_context_themecontext",
+      "context_theme_context_themecontextproviderprops",
+      "context_theme_context_themecontexttype",
+      "context_theme_context_usetheme",
+      "layout_layout",
+      "layout_layout_dark_bg",
+      "layout_layout_layout",
+      "layout_layout_layoutprops",
+      "layout_layout_light_bg",
+      "pages_home",
+      "pages_home_lazyheaderintro",
+      "pages_home_lazyradialgradient",
+      "pages_home_lazysitebarleft"
+    ],
+    "1": [
+      "app",
+      "app_app",
+      "components_languageswitch",
+      "components_languageswitch_labels",
+      "components_languageswitch_lang_region",
+      "components_languageswitch_languageswitch",
+      "components_languageswitch_next",
+      "components_listener",
+      "components_listener_scrolltoanchor",
+      "components_navbar",
+      "components_navbar_customnavlinkprops",
+      "components_regionswitch",
+      "components_regionswitch_regions",
+      "components_regionswitch_regionswitch",
+      "context_language_context",
+      "context_language_context_language",
+      "context_language_context_languagecontext",
+      "context_language_context_languagecontextprovider",
+      "context_language_context_languagecontextproviderprops",
+      "context_language_context_languagecontexttype",
+      "context_region_context",
+      "context_region_context_detectregion",
+      "context_region_context_locale_map",
+      "context_region_context_region",
+      "context_region_context_regioncontext",
+      "context_region_context_regioncontextprovider",
+      "context_region_context_regioncontexttype",
+      "context_region_context_useregion",
+      "context_theme_context_themecontextprovider",
+      "main",
+      "main_lenis",
+      "pages_home_home"
+    ],
+    "2": [
+      "components_ambienteffect",
+      "components_ambienteffect_alpinecirrus",
+      "components_ambienteffect_alpinecloudsea",
+      "components_ambienteffect_alpinepeaks",
+      "components_ambienteffect_alpinesky",
+      "components_ambienteffect_alpinesunrise",
+      "components_ambienteffect_ambienteffect",
+      "components_ambienteffect_blossomtrees",
+      "components_ambienteffect_fireflies",
+      "components_ambienteffect_frac",
+      "components_ambienteffect_lanterns",
+      "components_ambienteffect_nordicaurora",
+      "components_ambienteffect_nordicmist",
+      "components_ambienteffect_nordicmoon",
+      "components_ambienteffect_nordicmountains",
+      "components_ambienteffect_pagoda",
+      "components_ambienteffect_petal",
+      "components_ambienteffect_sakuraclouds",
+      "components_ambienteffect_sakuramoon",
+      "components_ambienteffect_sakurasky",
+      "components_ambienteffect_sakuravignette",
+      "components_ambienteffect_starfield",
+      "components_ambienteffect_toriigate",
+      "components_ambienteffect_usefireflies",
+      "components_ambienteffect_usepetals",
+      "components_ambienteffect_usestars"
+    ],
+    "3": [
+      "assets_lib_data_aboutmedata",
+      "assets_lib_data_experiencedata",
+      "assets_lib_data_navlinks",
+      "assets_lib_experiencedata",
+      "assets_lib_experiencedata_companies",
+      "assets_lib_experiencedata_companiesinfo",
+      "assets_lib_hooks",
+      "assets_lib_hooks_usemouseposition",
+      "assets_lib_hooks_usesectioninview",
+      "assets_lib_types",
+      "assets_lib_types_sectionname",
+      "components_aboutme",
+      "components_aboutme_aboutme",
+      "components_experience",
+      "components_experience_experience",
+      "components_experience_roleitem",
+      "components_headerintro_headerintro",
+      "components_techstack_techstack",
+      "context_active_section_context",
+      "context_active_section_context_activesectioncontext",
+      "context_active_section_context_activesectioncontextprovider",
+      "context_active_section_context_activesectioncontextproviderprops",
+      "context_active_section_context_activesectioncontexttype",
+      "context_active_section_context_useactivesectioncontext",
+      "pages_home_lazyaboutme"
+    ],
+    "4": [
+      "assets_lib_data",
+      "assets_lib_data_buttonlabels",
+      "assets_lib_data_directionstyles",
+      "assets_lib_data_headerintrodata",
+      "assets_lib_data_heightstyles",
+      "assets_lib_data_sidebarrightmail",
+      "assets_lib_data_skillsdataai",
+      "assets_lib_data_skillsdatacms",
+      "assets_lib_data_skillsdatadesign",
+      "assets_lib_data_skillsdataweb",
+      "assets_lib_data_spacestyles",
+      "assets_lib_data_techstackdata",
+      "assets_lib_data_widthstyles",
+      "components_divider",
+      "components_divider_divider",
+      "components_divider_dividerprops",
+      "components_sidebarright",
+      "components_sidebarright_sidebarright",
+      "components_techstack",
+      "pages_home_lazytechstack"
+    ],
+    "5": [
+      "assets_lib_data_quotesdata",
+      "assets_lib_feedbackdata",
+      "assets_lib_feedbackdata_feedbackdata",
+      "components_bannerquote",
+      "components_bannerquote_bannerprops",
+      "components_bannerquote_bannerquote",
+      "components_feedback",
+      "components_feedback_feedback",
+      "components_feedback_testimonialcard",
+      "components_imprint",
+      "components_imprint_imprint",
+      "components_privacy",
+      "components_privacy_privacy",
+      "components_whycountries",
+      "components_whycountries_countries",
+      "components_whycountries_whycountries",
+      "context_language_context_uselanguage",
+      "hooks_usequoteanimation",
+      "hooks_usequoteanimation_usequoteanimation",
+      "pages_home_lazybannerquote"
+    ],
+    "6": [
+      "assets_lib_data_contactdata",
+      "assets_lib_data_livetickerdata",
+      "assets_lib_data_projectsdata",
+      "assets_lib_data_toastmessages",
+      "components_button",
+      "components_button_button",
+      "components_button_buttonprops",
+      "components_contact",
+      "components_contact_contact",
+      "components_contact_spawnconfetti",
+      "components_parallaxtext",
+      "components_parallaxtext_liveticker",
+      "components_parallaxtext_parallaxprops",
+      "components_parallaxtext_parallaxtext",
+      "components_projectslider",
+      "components_projectslider_projectslider",
+      "pages_home_lazycontact"
+    ],
+    "7": [
+      "components_skillsection",
+      "components_skillsection_getskillcolor",
+      "components_skillsection_getskilliconsrc",
+      "components_skillsection_iconcard",
+      "components_skillsection_skill",
+      "components_skillsection_skillcategory",
+      "components_skillsection_skillsection",
+      "components_skillsection_skillsectionprops",
+      "components_skillsection_textcard",
+      "components_skillsection_themed_skills"
+    ],
+    "8": [
+      "assets_icons_certificationicons",
+      "assets_icons_certificationicons_certificationicons",
+      "assets_icons_certificationicons_getcertificationicon",
+      "assets_lib_certificationsdata",
+      "assets_lib_certificationsdata_certificationsdata",
+      "assets_lib_certificationsdata_certificationsinfo",
+      "components_certifications",
+      "components_certifications_certifications"
+    ],
+    "9": [
+      "components_hero3d",
+      "components_hero3d_coresphere",
+      "components_hero3d_hero3d",
+      "components_hero3d_iconorb",
+      "components_hero3d_icons",
+      "components_hero3d_orbitring",
+      "components_hero3d_scene"
+    ],
+    "10": [
+      "components_workglobe",
+      "components_workglobe_globe",
+      "components_workglobe_pin",
+      "components_workglobe_pins",
+      "components_workglobe_workglobe",
+      "react_globe_gl"
+    ],
+    "11": [
+      "components_timezonewidget",
+      "components_timezonewidget_cities",
+      "components_timezonewidget_fmt",
+      "components_timezonewidget_timezonewidget"
+    ],
+    "12": [
+      "assets_lib_chatcontext",
+      "assets_lib_chatcontext_buildaryancontext"
+    ],
+    "13": [
+      "vite_env_d",
+      "vite_env_d_pdf"
+    ]
+  },
+  "cohesion": {
+    "0": 0.06972789115646258,
+    "1": 0.09879032258064516,
+    "2": 0.09538461538461539,
+    "3": 0.12,
+    "4": 0.14736842105263157,
+    "5": 0.15789473684210525,
+    "6": 0.15441176470588236,
+    "7": 0.24444444444444444,
+    "8": 0.42857142857142855,
+    "9": 0.2857142857142857,
+    "10": 0.3333333333333333,
+    "11": 0.6666666666666666,
+    "12": 1.0,
+    "13": 1.0
+  },
+  "gods": [
+    {
+      "id": "context_language_context_uselanguage",
+      "label": "useLanguage()",
+      "degree": 40
+    },
+    {
+      "id": "context_theme_context_usetheme",
+      "label": "useTheme()",
+      "degree": 21
+    },
+    {
+      "id": "assets_lib_hooks_usesectioninview",
+      "label": "useSectionInView()",
+      "degree": 18
+    },
+    {
+      "id": "context_region_context_useregion",
+      "label": "useRegion()",
+      "degree": 9
+    },
+    {
+      "id": "context_active_section_context_useactivesectioncontext",
+      "label": "useActiveSectionContext()",
+      "degree": 7
+    },
+    {
+      "id": "assets_lib_data_sidebarleftsocials",
+      "label": "sideBarLeftSocials",
+      "degree": 5
+    },
+    {
+      "id": "components_certifications_certifications",
+      "label": "Certifications()",
+      "degree": 5
+    },
+    {
+      "id": "components_contact_contact",
+      "label": "Contact()",
+      "degree": 5
+    },
+    {
+      "id": "components_navbar_navbar",
+      "label": "NavBar()",
+      "degree": 5
+    },
+    {
+      "id": "components_skillsection_skillsection",
+      "label": "SkillSection()",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Certifications()",
+      "target": "useSectionInView()",
+      "source_files": [
+        "components/Certifications.tsx",
+        "assets/lib/hooks.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "Contact()",
+      "target": "useSectionInView()",
+      "source_files": [
+        "components/Contact.tsx",
+        "assets/lib/hooks.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "Feedback()",
+      "target": "useSectionInView()",
+      "source_files": [
+        "components/Feedback.tsx",
+        "assets/lib/hooks.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "ProjectSlider()",
+      "target": "useSectionInView()",
+      "source_files": [
+        "components/ProjectSlider.tsx",
+        "assets/lib/hooks.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "AboutMe()",
+      "target": "useLanguage()",
+      "source_files": [
+        "components/AboutMe.tsx",
+        "context/language-context.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `useLanguage()` connect `Community 5` to `Community 0`, `Community 1`, `Community 3`, `Community 4`, `Community 6`, `Community 7`, `Community 8`?",
+      "why": "High betweenness centrality (0.137) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `useTheme()` connect `Community 0` to `Community 1`, `Community 3`, `Community 4`, `Community 6`?",
+      "why": "High betweenness centrality (0.053) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `useRegion()` connect `Community 1` to `Community 0`, `Community 2`?",
+      "why": "High betweenness centrality (0.021) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `skillsDataCMS`, `buttonLabels`, `BannerProps` to the rest of the system?",
+      "why": "48 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 0` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.06972789115646258 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 1` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.09879032258064516 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 2` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.09538461538461539 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

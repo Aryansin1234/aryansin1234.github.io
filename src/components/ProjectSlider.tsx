@@ -2,7 +2,10 @@ import bannerBg from "../assets/img/bannerbg.webp";
 import React, { useRef, useState } from "react";
 import Button from "./Button";
 import LiveTicker from "./ParallaxText";
+import { Link } from "react-router-dom";
+import { FiBookOpen } from "react-icons/fi";
 import { projectsData, toastMessages } from "../assets/lib/data";
+import { slugify } from "../assets/lib/slug";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectCards, Pagination } from "swiper/modules";
 import { ToastContainer, toast } from "react-toastify";
@@ -157,6 +160,14 @@ const ProjectSlider: React.FC = () => {
                         buttoncolor={project.colors.main}
                         iconcolor={project.colors.icon}
                       />
+                      <Link to={`/projects/${slugify(project.title)}`}>
+                        <Button
+                          label={t({ de: "Fallstudie", en: "Case Study", ja: "ケーススタディ" })}
+                          iconSVG={FiBookOpen}
+                          buttoncolor={project.colors.second}
+                          iconcolor={project.colors.icon}
+                        />
+                      </Link>
                     </div>
                   </div>
 
@@ -219,6 +230,15 @@ const ProjectSlider: React.FC = () => {
                       />
                     </div>
                   </div>
+                  <Link to={`/projects/${slugify(project.title)}`} className="w-max">
+                    <Button
+                      label={t({ de: "Fallstudie", en: "Case Study", ja: "ケーススタディ" })}
+                      iconSVG={FiBookOpen}
+                      buttoncolor={project.colors.second}
+                      iconcolor={project.colors.icon}
+                      className="!text-xl !py-3 !px-5 !rounded-lg"
+                    />
+                  </Link>
                   <p className="text-[--text-primary] text-2xl">
                     {language === "DE"
                       ? project.description

@@ -303,6 +303,12 @@ input:focus {
   outline-color: var(--orange);
   outline-style: solid;
 }
+
+/* Command palette search — suppress the global focus ring */
+.cmdk-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
 /* textarea:hover,
 input:hover {
   outline: 0;
