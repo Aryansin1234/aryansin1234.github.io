@@ -1,4 +1,13 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+// Minimal request/response shapes for a Vercel Node serverless function.
+// Avoids a dependency on @vercel/node, which is only needed for these types.
+type VercelRequest = {
+  method?: string;
+  body: { messages?: unknown };
+};
+type VercelResponse = {
+  status: (code: number) => VercelResponse;
+  json: (body: unknown) => VercelResponse;
+};
 
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
 
