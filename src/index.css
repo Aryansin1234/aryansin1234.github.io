@@ -1096,6 +1096,40 @@ html.has-custom-cursor * {
   text-align: left;
   animation: plStatus 0.55s var(--ease-out) both;
 }
+.island-theme {
+  flex-shrink: 0;
+  display: none;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  color: var(--fg);
+  font-size: 1.6rem;
+  transition: background 0.3s, color 0.3s;
+}
+.island-theme svg {
+  transition: transform 0.6s var(--ease-out);
+}
+@media (hover: hover) {
+  .island-theme:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .island-theme:hover svg {
+    transform: rotate(40deg);
+  }
+}
+.site-nav.is-scrolled .island-theme,
+.site-nav.is-compact .island-theme {
+  display: grid;
+}
+@media (max-width: 1023px) {
+  .island-theme {
+    display: grid;
+  }
+}
 .island-menu {
   flex-shrink: 0;
   display: inline-flex;

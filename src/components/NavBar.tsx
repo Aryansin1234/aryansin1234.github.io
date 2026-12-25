@@ -250,6 +250,17 @@ const NavBar: React.FC = () => {
             )}
           </AnimatePresence>
 
+          {/* shown in the island when the side controls aren't (phones, compact island) */}
+          <motion.button
+            layout="position"
+            transition={SPRING}
+            className="island-theme"
+            onClick={themeFrom}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          >
+            {theme === "dark" ? <FiSun /> : <FiMoon />}
+          </motion.button>
+
           <motion.button
             layout="position"
             transition={SPRING}
