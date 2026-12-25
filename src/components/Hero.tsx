@@ -5,6 +5,13 @@ import { useTheme } from "../context/theme-context";
 import { useLanguage } from "../context/language-context";
 import { gsap, useSmoothScroll } from "../lib/smooth";
 import { onIntroDone } from "../lib/intro";
+import WaveHeadline from "./ui/WaveHeadline";
+import { skillsDataAI, skillsDataDesign, skillsDataWeb } from "../assets/lib/data";
+
+type Skill = { title: string; icon: string | readonly string[] };
+/* AI first, then platform, then data and tooling: roughly the order of the current work */
+const TICKER: Skill[] = [...skillsDataAI, ...skillsDataWeb, ...skillsDataDesign].flatMap((g) => [...g.skills]);
+const iconFor = (s: Skill, theme: string) => (typeof s.icon === "string" ? s.icon : theme === "dark" ? s.icon[1] : s.icon[0]);
 
 const RESUME_URL = "/Aryan%20Singh%20Resume.pdf";
 
@@ -67,19 +74,20 @@ const Hero: React.FC = () => {
               ja: "Aryan Singh · フォワードデプロイドエンジニア",
             })}
           </p>
-          <h1 className="hero-h1 hero-in">
-            {t({
-              en: "I build agents and stay until they run in production",
-              de: "Ich baue Agenten und bleibe, bis sie in Produktion laufen",
-              ja: "エージェントを作り、本番で動くまで伴走します",
+          <WaveHeadline
+            className="hero-h1 hero-in"
+            text={t({
+              en: "From research to the cloud to AI agents, I\u00a0build what ships",
+              de: "Von Forschung über die Cloud zu KI-Agenten: Ich baue, was live geht",
+              ja: "研究からクラウド、そしてAIエージェントへ。動くものを作る",
             })}
-          </h1>
+          />
           <div className="hero-row hero-in">
             <p className="hero-p">
               {t({
-                en: "I sit with the team that has the problem, prototype the agent in days, then harden it on Kubernetes with SSO, audit logs and evals. Currently at SAP Labs India.",
-                de: "Ich sitze beim Team mit dem Problem, baue den Agenten in Tagen als Prototyp und härte ihn dann auf Kubernetes mit SSO, Audit-Logs und Evals. Aktuell bei SAP Labs India.",
-                ja: "課題を持つチームの隣で数日でエージェントを試作し、SSO・監査ログ・評価付きでKubernetes上に堅牢化します。現在SAP Labs India。",
+                en: "I started in deep-learning research and published a paper, went deep on systems and cloud with an encrypted filesystem in C and Kubernetes on AWS and SAP BTP, and now build multi-agent AI at SAP Labs India, from first prototype to production.",
+                de: "Angefangen habe ich in der Deep-Learning-Forschung mit einer Veröffentlichung, dann tief in Systeme und Cloud: ein verschlüsseltes Dateisystem in C, Kubernetes auf AWS und SAP BTP. Heute baue ich Multi-Agenten-KI bei SAP Labs India, vom ersten Prototyp bis in Produktion.",
+                ja: "ディープラーニング研究と論文発表から始まり、C製の暗号化ファイルシステムやAWS・SAP BTP上のKubernetesでシステムとクラウドを深め、現在はSAP Labs Indiaでマルチエージェントを試作から本番まで構築しています。",
               })}
             </p>
             <div className="hero-actions">
@@ -92,6 +100,21 @@ const Hero: React.FC = () => {
                 <FiArrowUpRight />
               </a>
             </div>
+          </div>
+        </div>
+
+        <div className="hero-ticker hero-in" aria-label={t({ en: "Tools I work with", de: "Tools, mit denen ich arbeite", ja: "使用ツール" })}>
+          <div className="hero-ticker-track">
+            {[0, 1].map((dup) => (
+              <ul key={dup} className="hero-ticker-group" aria-hidden={dup === 1}>
+                {TICKER.map((sk) => (
+                  <li key={sk.title + dup}>
+                    <img src={iconFor(sk, theme)} alt="" loading="lazy" />
+                    <span>{sk.title}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
         </div>
 

@@ -1,388 +1,383 @@
-import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  FiSearch, FiSun, FiMoon, FiGlobe, FiFileText,
-  FiCommand, FiArrowRight,
-} from "react-icons/fi";
-import { navLinks, projectsData, sideBarLeftSocials } from "../assets/lib/data";
+import { FiArrowUpRight, FiCopy, FiCornerDownLeft, FiFileText, FiGlobe, FiMessageCircle, FiMoon, FiSearch, FiSun } from "react-icons/fi";
+import { navLinks, sideBarLeftSocials, sideBarRightMail } from "../assets/lib/data";
+import { META, keyOf, projects } from "../assets/lib/projectMeta";
 import { slugify } from "../assets/lib/slug";
 import { useLanguage } from "../context/language-context";
 import { useTheme } from "../context/theme-context";
 
-/* ── Accent palette ─────────────────────────────────────────────────── */
-const ACCENT = { dark: "var(--accent-ink)", light: "var(--accent-ink)" };
-const GLOW = {
-  dark: "color-mix(in srgb, var(--accent) 16%, transparent)",
-  light: "color-mix(in srgb, var(--accent-ink) 10%, transparent)",
-};
+type Group = "go" | "work" | "do" | "links";
+type Icon = React.ComponentType<{ size?: number }>;
 
-/* ── Types ───────────────────────────────────────────────────────────── */
-type Group = "navigation" | "projects" | "actions" | "social";
-
-type PaletteItem = {
+type Item = {
   id: string;
-  label: string;
-  hint?: string;
-  icon: React.FC<{ className?: string; size?: number }>;
   group: Group;
+  label: string;
+  /** small right-aligned tag */
+  tag: string;
+  /** preview pane copy */
+  detail: string;
+  icon: Icon;
+  image?: string;
+  /** extra words that should also match the search */
+  keywords?: string;
+  external?: boolean;
   run: () => void;
 };
 
-const GROUP_META: Record<Group, { label: string; de: string; en: string; ja: string }> = {
-  navigation: { label: "navigation", de: "Navigation",   en: "Navigation",  ja: "ナビ"   },
-  projects:   { label: "projects",   de: "Fallstudien",  en: "Case Studies", ja: "プロジェクト" },
-  actions:    { label: "actions",    de: "Aktionen",     en: "Actions",      ja: "アクション" },
-  social:     { label: "social",     de: "Links",        en: "Links",        ja: "リンク"  },
+const GROUPS: { id: Group; en: string; de: string; ja: string }[] = [
+  { id: "go", en: "Jump to", de: "Springen zu", ja: "移動" },
+  { id: "work", en: "Case studies", de: "Fallstudien", ja: "ケーススタディ" },
+  { id: "do", en: "Actions", de: "Aktionen", ja: "アクション" },
+  { id: "links", en: "Elsewhere", de: "Woanders", ja: "リンク" },
+];
+
+const SECTION_DETAIL: Record<string, string> = {
+  "#home": "Back to the top: the fluid-ink hero.",
+  "#about": "Who Aryan is, the numbers, and three working principles.",
+  "#approach": "Embed, prototype, productionize, scale and hand off.",
+  "#work": "CREW, FuseVault, InkDown, Neuro Detect and more.",
+  "#experience": "Two STAR Scholar roles at SAP Labs India, education and research.",
+  "#stack": "The tools across agentic AI, cloud and data, and where they shipped.",
+  "#certifications": "AWS, Kubernetes, Terraform and Claude certifications in progress.",
+  "#voices": "What people who built with Aryan say.",
+  "#contact": "Write directly or send a short project brief.",
 };
 
-const GROUP_ORDER: Group[] = ["navigation", "projects", "actions", "social"];
+/* Subsequence match with a bonus for word starts and contiguous runs; 0 means no match. */
+function fuzzy(query: string, target: string) {
+  const q = query.toLowerCase();
+  const t = target.toLowerCase();
+  if (!q) return 1;
+  if (t.includes(q)) return 100 - t.indexOf(q);
+  let score = 0;
+  let ti = 0;
+  let run = 0;
+  for (const ch of q) {
+    const found = t.indexOf(ch, ti);
+    if (found < 0) return 0;
+    run = found === ti ? run + 1 : 0;
+    score += 1 + run * 2 + (found === 0 || t[found - 1] === " " ? 3 : 0);
+    ti = found + 1;
+  }
+  return score;
+}
 
-/* ════════════════════════════════════════════════════════════════════ */
 const CommandPalette: React.FC = () => {
-  const [open, setOpen]   = useState(false);
+  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
+  const [toast, setToast] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const listRef  = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();
-  const { t, toggleLanguage } = useLanguage();
+  const { t, toggleLanguage, language } = useLanguage();
   const { theme, toggleTheme } = useTheme();
 
-  const glow   = GLOW[theme === "dark" ? "dark" : "light"];
-  const accent = ACCENT[theme === "dark" ? "dark" : "light"];
-  const tint = (pct: number) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
-
-  /* ── Keyboard listener ── */
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((prev) => !prev);
-      } else if (e.key === "Escape") {
-        setOpen(false);
-      }
+        setOpen((v) => !v);
+      } else if (e.key === "Escape") setOpen(false);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   useEffect(() => {
-    if (open) { setQuery(""); setCursor(0); }
+    if (!open) return;
+    setQuery("");
+    setCursor(0);
+    const id = window.setTimeout(() => inputRef.current?.focus(), 60);
+    return () => window.clearTimeout(id);
   }, [open]);
 
-  /* ── Build items ── */
-  const items = useMemo<PaletteItem[]>(() => {
-    const nav: PaletteItem[] = navLinks.map((link) => ({
-      id:    `section-${link.hash}`,
-      label: t({ de: link.de, en: link.en, ja: link.ja }),
-      hint:  t({ de: "Abschnitt", en: "Section", ja: "セクション" }),
-      icon:  link.icon as React.FC<{ className?: string; size?: number }>,
-      group: "navigation",
-      run:   () => navigate(`/#${link.hash.slice(1)}`),
+  const items = useMemo<Item[]>(() => {
+    const go: Item[] = navLinks.map((l) => ({
+      id: l.hash,
+      group: "go",
+      label: t(l),
+      tag: t({ en: "Section", de: "Abschnitt", ja: "セクション" }),
+      detail: SECTION_DETAIL[l.hash] ?? "",
+      icon: l.icon as Icon,
+      run: () => navigate(`/${l.hash}`),
     }));
 
-    const proj: PaletteItem[] = projectsData.map((project) => ({
-      id:    `project-${project.title}`,
-      label: project.title,
-      hint:  t({ de: "Fallstudie", en: "Case Study", ja: "ケーススタディ" }),
-      icon:  FiFileText,
-      group: "projects",
-      run:   () => navigate(`/projects/${slugify(project.title)}`),
-    }));
+    const work: Item[] = projects.map((p) => {
+      const meta = META[keyOf(p)];
+      return {
+        id: `p-${p.title}`,
+        group: "work",
+        label: keyOf(p),
+        tag: meta?.kind.split(" · ")[0] ?? t({ en: "Case study", de: "Fallstudie", ja: "事例" }),
+        detail: meta ? t(meta.line) : "",
+        keywords: `${p.title} ${meta?.kind ?? ""} ${p.technologies?.map((x) => x.name).join(" ") ?? ""}`,
+        icon: FiFileText,
+        image: p.image,
+        run: () => navigate(`/projects/${slugify(p.title)}`),
+      };
+    });
 
-    const social: PaletteItem[] = sideBarLeftSocials.map((s) => ({
-      id:    `social-${s.altimgname}`,
-      label: s.altimgname[0].toUpperCase() + s.altimgname.slice(1),
-      hint:  t({ de: "Öffnen", en: "Open link", ja: "開く" }),
-      icon:  s.icon as React.FC<{ className?: string; size?: number }>,
-      group: "social",
-      run:   () => window.open(s.link, "_blank", "noopener,noreferrer"),
-    }));
-
-    const actions: PaletteItem[] = [
+    const email = sideBarRightMail.link.replace("mailto:", "");
+    const actions: Item[] = [
       {
-        id:    "action-theme",
-        label: theme === "dark"
-          ? t({ de: "Helles Design", en: "Light mode", ja: "ライトモード" })
-          : t({ de: "Dunkles Design", en: "Dark mode", ja: "ダークモード" }),
-        hint:  t({ de: "Design", en: "Theme", ja: "テーマ" }),
-        icon:  theme === "dark" ? FiSun : FiMoon,
-        group: "actions",
-        run:   toggleTheme,
+        id: "theme",
+        group: "do",
+        label: theme === "dark" ? t({ en: "Switch to light theme", de: "Helles Design", ja: "ライトモード" }) : t({ en: "Switch to dark theme", de: "Dunkles Design", ja: "ダークモード" }),
+        tag: t({ en: "Theme", de: "Design", ja: "テーマ" }),
+        detail: t({ en: "Pours the other theme across the page.", de: "Gießt das andere Design über die Seite.", ja: "テーマを切り替えます。" }),
+        keywords: "dark light mode appearance",
+        icon: theme === "dark" ? FiSun : FiMoon,
+        run: () => toggleTheme({ x: window.innerWidth / 2, y: window.innerHeight / 2 }),
       },
       {
-        id:    "action-language",
-        label: t({ de: "Sprache wechseln", en: "Cycle language (EN / DE / JA)", ja: "言語を切替" }),
-        hint:  t({ de: "Sprache", en: "Language", ja: "言語" }),
-        icon:  FiGlobe,
-        group: "actions",
-        run:   toggleLanguage,
+        id: "lang",
+        group: "do",
+        label: t({ en: "Change language", de: "Sprache wechseln", ja: "言語を切替" }),
+        tag: language,
+        detail: "English · Deutsch · 日本語",
+        keywords: "language english german japanese deutsch",
+        icon: FiGlobe,
+        run: toggleLanguage,
       },
       {
-        id:    "action-resume",
-        label: t({ de: "Lebenslauf öffnen", en: "Open résumé", ja: "履歴書を開く" }),
-        hint:  "PDF",
-        icon:  FiFileText,
-        group: "actions",
-        run:   () => window.open("/Aryan Singh Resume.pdf", "_blank", "noopener,noreferrer"),
+        id: "chat",
+        group: "do",
+        label: t({ en: "Ask the agent", de: "Den Agenten fragen", ja: "エージェントに質問" }),
+        tag: "Chat",
+        detail: t({ en: "Questions about Aryan's work, stack or availability.", de: "Fragen zu Aryans Arbeit, Stack oder Verfügbarkeit.", ja: "仕事・スキル・空き状況について質問できます。" }),
+        keywords: "chatbot assistant help question",
+        icon: FiMessageCircle,
+        run: () => window.dispatchEvent(new Event("chat:open")),
+      },
+      {
+        id: "resume",
+        group: "do",
+        label: t({ en: "Open résumé", de: "Lebenslauf öffnen", ja: "履歴書を開く" }),
+        tag: "PDF",
+        detail: t({ en: "Opens the PDF in a new tab.", de: "Öffnet das PDF in einem neuen Tab.", ja: "PDFを新しいタブで開きます。" }),
+        keywords: "resume cv pdf download",
+        icon: FiFileText,
+        external: true,
+        run: () => window.open("/Aryan%20Singh%20Resume.pdf", "_blank", "noopener,noreferrer"),
+      },
+      {
+        id: "copy",
+        group: "do",
+        label: t({ en: "Copy email address", de: "E-Mail kopieren", ja: "メールをコピー" }),
+        tag: t({ en: "Copy", de: "Kopieren", ja: "コピー" }),
+        detail: email,
+        keywords: "email mail contact",
+        icon: FiCopy,
+        run: () => {
+          navigator.clipboard?.writeText(email);
+          setToast(t({ en: "Email copied", de: "E-Mail kopiert", ja: "コピーしました" }));
+        },
       },
     ];
 
-    return [...nav, ...proj, ...actions, ...social];
-  }, [navigate, t, theme, toggleTheme, toggleLanguage]);
+    const links: Item[] = sideBarLeftSocials.map((s) => ({
+      id: `s-${s.altimgname}`,
+      group: "links",
+      label: s.altimgname[0].toUpperCase() + s.altimgname.slice(1),
+      tag: t({ en: "Opens tab", de: "Neuer Tab", ja: "新しいタブ" }),
+      detail: s.link.replace(/^https?:\/\/(www\.)?|^mailto:/, ""),
+      icon: s.icon as Icon,
+      external: true,
+      run: () => window.open(s.link, "_blank", "noopener,noreferrer"),
+    }));
 
-  /* ── Filter + group ── */
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return q
-      ? items.filter((item) =>
-          item.label.toLowerCase().includes(q) || item.hint?.toLowerCase().includes(q)
-        )
-      : items;
+    return [...go, ...work, ...actions, ...links];
+  }, [navigate, t, theme, toggleTheme, toggleLanguage, language]);
+
+  const results = useMemo(() => {
+    const q = query.trim();
+    const scored = items
+      // labels match fuzzily; tags and keywords only on a direct substring hit
+      .map((it) => ({ it, s: Math.max(fuzzy(q, it.label) * 2, `${it.tag} ${it.keywords ?? ""}`.toLowerCase().includes(q.toLowerCase()) ? 40 : 0) }))
+      .filter((r) => r.s > 0);
+    // with a query, rank by score; without, keep the grouped order
+    if (q) scored.sort((a, b) => b.s - a.s);
+    return scored.map((r) => r.it);
   }, [items, query]);
 
-  const grouped = useMemo(() => {
-    const map = new Map<Group, PaletteItem[]>();
-    GROUP_ORDER.forEach((g) => {
-      const grp = filtered.filter((item) => item.group === g);
-      if (grp.length) map.set(g, grp);
-    });
-    return map;
-  }, [filtered]);
+  const sections = useMemo(() => {
+    if (query.trim()) return [{ id: "top" as const, label: t({ en: "Best matches", de: "Treffer", ja: "検索結果" }), items: results }];
+    return GROUPS.map((g) => ({ id: g.id, label: t(g), items: results.filter((r) => r.group === g.id) })).filter((g) => g.items.length);
+  }, [results, query, t]);
 
-  /* Flat list for cursor navigation */
-  const flatFiltered = useMemo(() => {
-    const out: PaletteItem[] = [];
-    GROUP_ORDER.forEach((g) => { const grp = grouped.get(g); if (grp) out.push(...grp); });
-    return out;
-  }, [grouped]);
+  const flat = useMemo(() => sections.flatMap((s) => s.items), [sections]);
+  const active = flat[Math.min(cursor, flat.length - 1)];
 
-  /* ── Keyboard navigation inside modal ── */
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+  useEffect(() => setCursor(0), [query]);
+  useEffect(() => {
+    // scroll only the list; scrollIntoView would also scroll the clipped panel
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>(".cmdk-item.is-active");
+    if (!list || !el) return;
+    const top = el.offsetTop - list.offsetTop;
+    if (top < list.scrollTop + 8) list.scrollTop = top - 40;
+    else if (top + el.offsetHeight > list.scrollTop + list.clientHeight - 8) list.scrollTop = top + el.offsetHeight - list.clientHeight + 12;
+  }, [cursor]);
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(""), 1600);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  const run = useCallback((it?: Item) => {
+    if (!it) return;
+    it.run();
+    if (it.id !== "copy") setOpen(false);
+  }, []);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setCursor((c) => Math.min(c + 1, flatFiltered.length - 1));
+      setCursor((c) => (c + 1) % Math.max(flat.length, 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setCursor((c) => Math.max(c - 1, 0));
-    } else if (e.key === "Enter" && flatFiltered[cursor]) {
-      flatFiltered[cursor].run();
-      setOpen(false);
+      setCursor((c) => (c - 1 + flat.length) % Math.max(flat.length, 1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      run(active);
     }
-  }, [flatFiltered, cursor]);
+  };
 
-  /* Scroll focused item into view */
-  useEffect(() => {
-    const el = listRef.current?.querySelector(`[data-cursor="true"]`);
-    el?.scrollIntoView({ block: "nearest" });
-  }, [cursor]);
-
-  /* Reset cursor on filter change */
-  useEffect(() => { setCursor(0); }, [query]);
-
-  const runItem = (item: PaletteItem) => { item.run(); setOpen(false); };
-
-  /* ── Flat index map for cursor ── */
-  let flatIdx = 0;
+  let index = -1;
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          key="cmdk-backdrop"
+          className="cmdk"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-[10000] flex items-start justify-center pt-[10vh] px-6"
-          style={{
-            background:     theme === "dark" ? "rgba(0,0,0,0.65)" : "rgba(12,13,14,0.35)",
-            backdropFilter: "blur(6px)",
-          }}
-          onClick={() => setOpen(false)}
+          transition={{ duration: 0.2 }}
+          onMouseDown={() => setOpen(false)}
         >
           <motion.div
-            key="cmdk-panel"
-            initial={{ opacity: 0, scale: 0.92, y: -24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -12 }}
-            transition={{ type: "spring", stiffness: 420, damping: 32 }}
-            className="w-full max-w-[58rem] rounded-2xl overflow-hidden"
-            style={{
-              background:  theme === "dark"
-                ? "rgba(17, 19, 21, 0.96)"
-                : "rgba(255, 255, 255, 0.98)",
-              border:      `1px solid ${theme === "dark" ? `${tint(16)}` : `${tint(19)}`}`,
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
-              boxShadow: theme === "dark"
-                ? `0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px ${tint(13)}, 0 0 60px ${glow}`
-                : `0 8px 40px rgba(0,0,0,0.10), 0 0 0 1px ${tint(13)}, 0 0 40px ${glow}`,
-            }}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={handleKeyDown}
+            className="cmdk-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
+            initial={{ opacity: 0, y: -16, scale: 0.97, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -10, scale: 0.98, filter: "blur(4px)" }}
+            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            onMouseDown={(e) => e.stopPropagation()}
+            onKeyDown={onKeyDown}
           >
-            {/* ── Search bar ── */}
-            <div
-              className="flex items-center gap-4 px-6 py-4"
-              style={{
-                borderBottom: `1px solid ${theme === "dark" ? `${tint(13)}` : `${tint(9)}`}`,
-              }}
-            >
-              <FiSearch className="shrink-0" size={18} style={{ color: accent }} />
+            <div className="cmdk-search">
+              <FiSearch className="cmdk-search-icon" />
               <input
                 ref={inputRef}
-                autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={t({ de: "Befehl oder Suche…", en: "Search or run a command…", ja: "コマンドを入力…" })}
-                className="!m-0 !p-0 flex-1 bg-transparent border-none text-xl cmdk-input"
-                style={{
-                  outline:          "none",
-                  boxShadow:        "none",
-                  color:            "var(--fg)",
-                  caretColor:       accent,
-                }}
+                placeholder={t({ en: "Search sections, projects, actions…", de: "Abschnitte, Projekte, Aktionen suchen…", ja: "セクション・プロジェクト・操作を検索…" })}
+                aria-label="Search"
+                spellCheck={false}
               />
-              {/* ⌘K badge */}
-              <span
-                className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-mono shrink-0 select-none"
-                style={{
-                  background: theme === "dark" ? `${tint(9)}` : `${tint(7)}`,
-                  border:     `1px solid ${tint(21)}`,
-                  color:      accent,
-                }}
-              >
-                <FiCommand size={11} /> K
-              </span>
+              <button className="cmdk-esc mono" onClick={() => setOpen(false)} aria-label="Close">
+                esc
+              </button>
             </div>
 
-            {/* ── Results ── */}
-            <div ref={listRef} className="max-h-[55vh] overflow-y-auto py-2">
-              {flatFiltered.length === 0 ? (
-                <div className="flex flex-col items-center gap-3 py-14" style={{ color: theme === "dark" ? "#a3a6ab" : "#6b6f75" }}>
-                  <FiSearch size={28} className="opacity-40" />
-                  <p className="!m-0 text-lg">
-                    {t({ de: "Keine Ergebnisse", en: "No results found", ja: "結果がありません" })}
-                  </p>
-                </div>
-              ) : (
-                Array.from(grouped.entries()).map(([groupKey, groupItems]) => {
-                  const meta = GROUP_META[groupKey];
-                  return (
-                    <div key={groupKey}>
-                      {/* Group label */}
-                      <div className="px-5 pt-4 pb-1">
-                        <span
-                          className="text-xs font-mono uppercase tracking-widest"
-                          style={{ color: accent, opacity: theme === "dark" ? 0.65 : 0.75 }}
+            <div className="cmdk-body">
+              <div className="cmdk-list" ref={listRef} role="listbox">
+                {flat.length === 0 && (
+                  <div className="cmdk-empty">
+                    <p>{t({ en: "Nothing matches", de: "Keine Treffer", ja: "該当なし" })} “{query}”.</p>
+                    <button className="cmdk-empty-btn" onClick={() => run(items.find((i) => i.id === "chat"))}>
+                      <FiMessageCircle /> {t({ en: "Ask the agent instead", de: "Stattdessen den Agenten fragen", ja: "エージェントに聞く" })}
+                    </button>
+                  </div>
+                )}
+                {sections.map((sec) => (
+                  <div className="cmdk-group" key={sec.id}>
+                    <span className="cmdk-group-label mono">{sec.label}</span>
+                    {sec.items.map((it) => {
+                      index += 1;
+                      const i = index;
+                      const on = active?.id === it.id;
+                      const Ico = it.icon;
+                      return (
+                        <button
+                          key={it.id}
+                          role="option"
+                          aria-selected={on}
+                          className={`cmdk-item ${on ? "is-active" : ""}`}
+                          onMouseMove={() => cursor !== i && setCursor(i)}
+                          onClick={() => run(it)}
                         >
-                          {t({ de: meta.de, en: meta.en, ja: meta.ja })}
-                        </span>
-                      </div>
+                          {on && <motion.span layoutId="cmdk-hl" className="cmdk-hl" transition={{ type: "spring", stiffness: 520, damping: 40 }} />}
+                          <span className="cmdk-ico">
+                            <Ico size={15} />
+                          </span>
+                          <span className="cmdk-label">{it.label}</span>
+                          <span className="cmdk-tag mono">{it.tag}</span>
+                          {it.external ? <FiArrowUpRight className="cmdk-go" /> : <FiCornerDownLeft className="cmdk-go" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
 
-                      {/* Items */}
-                      {groupItems.map((item) => {
-                        const myIdx = flatIdx++;
-                        const isActive = cursor === myIdx;
-                        const Icon = item.icon;
-                        const textPrimary   = "var(--fg)";
-                        const textSecondary = theme === "dark" ? "#a3a6ab" : "#4a4d52";
-                        return (
-                          <motion.button
-                            key={item.id}
-                            data-cursor={isActive ? "true" : undefined}
-                            initial={{ opacity: 0, y: 4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.18, delay: Math.min(myIdx, 12) * 0.015 }}
-                            onClick={() => runItem(item)}
-                            onMouseEnter={() => setCursor(myIdx)}
-                            className="w-full flex items-center gap-4 px-5 py-3 text-left transition-all relative"
-                            style={{
-                              background:  isActive
-                                ? theme === "dark" ? `${tint(9)}` : `${tint(6)}`
-                                : "transparent",
-                              borderLeft:  isActive ? `2px solid ${accent}` : "2px solid transparent",
-                            }}
-                          >
-                            {/* Icon bubble */}
-                            <div
-                              className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center transition-colors"
-                              style={{
-                                background: isActive
-                                  ? `${tint(13)}`
-                                  : theme === "dark" ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.06)",
-                                color: isActive ? accent : textSecondary,
-                              }}
-                            >
-                              <Icon size={16} />
-                            </div>
-
-                            <span
-                              className="flex-1 text-lg transition-colors"
-                              style={{ color: isActive ? textPrimary : textSecondary }}
-                            >
-                              {item.label}
-                            </span>
-
-                            {item.hint && (
-                              <span
-                                className="text-xs font-mono px-2 py-0.5 rounded-md shrink-0"
-                                style={{
-                                  background: theme === "dark" ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.06)",
-                                  color:      textSecondary,
-                                }}
-                              >
-                                {item.hint}
-                              </span>
-                            )}
-
-                            {isActive && (
-                              <FiArrowRight size={14} style={{ color: accent }} className="shrink-0 ml-1" />
-                            )}
-                          </motion.button>
-                        );
-                      })}
-                    </div>
-                  );
-                })
-              )}
+              <aside className="cmdk-preview" aria-hidden="true">
+                <AnimatePresence mode="wait">
+                  {active && (
+                    <motion.div
+                      key={active.id}
+                      className="cmdk-preview-inner"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22 }}
+                    >
+                      {active.image ? (
+                        <div className="cmdk-shot">
+                          <img src={active.image} alt="" />
+                        </div>
+                      ) : (
+                        <div className="cmdk-glyph">
+                          <active.icon size={30} />
+                        </div>
+                      )}
+                      <span className="cmdk-preview-kind mono">{active.tag}</span>
+                      <strong className="cmdk-preview-title">{active.label}</strong>
+                      <p className="cmdk-preview-detail">{active.detail}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </aside>
             </div>
 
-            {/* ── Footer hint ── */}
-            <div
-              className="flex items-center gap-5 px-5 py-3 border-t text-xs font-mono"
-              style={{
-                borderColor: theme === "dark" ? `${tint(9)}` : `${tint(8)}`,
-                color:       theme === "dark" ? "#a3a6ab" : "#6b6f75",
-              }}
-            >
-              {[
-                { keys: ["↑", "↓"], label: t({ de: "navigieren", en: "navigate", ja: "移動" }) },
-                { keys: ["↵"],      label: t({ de: "auswählen", en: "select",   ja: "選択" }) },
-                { keys: ["Esc"],    label: t({ de: "schließen", en: "close",    ja: "閉じる" }) },
-              ].map(({ keys, label }) => (
-                <span key={label} className="flex items-center gap-1">
-                  {keys.map((k) => (
-                    <kbd
-                      key={k}
-                      className="px-1.5 py-0.5 rounded"
-                      style={{
-                        background: theme === "dark" ? `${tint(9)}` : `${tint(6)}`,
-                        border:     `1px solid ${tint(19)}`,
-                        color:      accent,
-                      }}
-                    >
-                      {k}
-                    </kbd>
-                  ))}
-                  <span className="ml-1 opacity-60">{label}</span>
-                </span>
-              ))}
-              <span className="ml-auto opacity-40">
-                {flatFiltered.length} {t({ de: "Ergebnisse", en: "results", ja: "件" })}
+            <div className="cmdk-foot mono">
+              <span>
+                <kbd>↑</kbd>
+                <kbd>↓</kbd> {t({ en: "move", de: "bewegen", ja: "移動" })}
+              </span>
+              <span>
+                <kbd>↵</kbd> {t({ en: "open", de: "öffnen", ja: "開く" })}
+              </span>
+              <span>
+                <kbd>esc</kbd> {t({ en: "close", de: "schließen", ja: "閉じる" })}
+              </span>
+              <AnimatePresence>
+                {toast && (
+                  <motion.span className="cmdk-toast" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                    {toast}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              <span className="cmdk-count">
+                {flat.length} {t({ en: "results", de: "Treffer", ja: "件" })}
               </span>
             </div>
           </motion.div>

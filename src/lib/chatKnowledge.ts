@@ -22,6 +22,7 @@ const LINKS = {
   linkedin: "https://www.linkedin.com/in/aryansingh1312",
   email: "aryansin2468@gmail.com",
   paper: "https://www.sciencedirect.com/science/article/pii/S1877050925011020",
+  resume: "/Aryan%20Singh%20Resume.pdf",
 };
 
 const INTENTS: Intent[] = [
@@ -298,7 +299,7 @@ The best next step is to email him at [${LINKS.email}](mailto:${LINKS.email}) or
   {
     id: "resume",
     keys: ["resume", "résumé", "cv", "curriculum"],
-    answer: `You can download Aryan's résumé from the **Résumé** button in the hero or footer. For the most up-to-date details, see his [LinkedIn](${LINKS.linkedin}) or email him at [${LINKS.email}](mailto:${LINKS.email}).`,
+    answer: `Here's Aryan's résumé: [open the PDF](${LINKS.resume}) (it opens in a new tab). You'll also find a **Résumé** button in the hero and the footer.`,
     follow: ["What has Aryan shipped at SAP?", "What's his education?", "How can I contact him?"],
   },
   {

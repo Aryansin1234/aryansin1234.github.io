@@ -1,5 +1,5 @@
 /*
- * Site palette: Graphite & signal (electric blue + violet). It defines both themes and is
+ * Site palette: Aurora (mint-teal + violet). It defines both themes and is
  * written as a <style> block so the CSS tokens, the fluid-ink hero, the theme wipe and the browser
  * theme colour all read from this single source.
  */
@@ -34,21 +34,21 @@ export type { Tones };
 
 export const PALETTES: Palette[] = [
   {
-    id: "signal",
-    name: "Graphite & signal",
+    id: "aurora",
+    name: "Aurora",
     dark: {
-      bg: "#0c0c0d", bg2: "#111113", surface: "#17171a", surface2: "#1f1f23", lineRgb: "237, 237, 237",
-      fg: "#ededed", fg2: "#a1a1a6", fg3: "#68686e",
-      accent: "#7390ff", accentInk: "#8ca3ff", accentDeep: "#2f47b5", onAccent: "#07080f", accent2: "#c08bff", accent2Ink: "#cd9fff",
-      nav: "rgba(18, 18, 20, 0.68)", glass: "rgba(31, 31, 35, 0.6)",
-      inkNeutral: "#c9a2ff", inkAccent: "#7390ff",
+      bg: "#090e10", bg2: "#0d1416", surface: "#121b1e", surface2: "#182428", lineRgb: "226, 240, 238",
+      fg: "#e8f1ef", fg2: "#9db0ad", fg3: "#62746f",
+      accent: "#5fe0c0", accentInk: "#6ee6c8", accentDeep: "#13624f", onAccent: "#071210", accent2: "#a48bff", accent2Ink: "#b29dff",
+      nav: "rgba(13, 20, 22, 0.68)", glass: "rgba(24, 36, 40, 0.6)",
+      inkNeutral: "#a48bff", inkAccent: "#5fe0c0",
     },
     light: {
-      bg: "#f4f4f5", bg2: "#ebebed", surface: "#fbfbfc", surface2: "#ffffff", lineRgb: "12, 12, 14",
-      fg: "#0c0c0e", fg2: "#4b4b52", fg3: "#88888f",
-      accent: "#4f6ff0", accentInk: "#3352d6", accentDeep: "#3352d6", onAccent: "#ffffff", accent2: "#8a4fe0", accent2Ink: "#7a3fd0",
-      nav: "rgba(251, 251, 252, 0.74)", glass: "rgba(255, 255, 255, 0.55)",
-      inkNeutral: "#6a3fc0", inkAccent: "#3f5fe0",
+      bg: "#f1f5f4", bg2: "#e6edeb", surface: "#f9fbfb", surface2: "#ffffff", lineRgb: "10, 22, 20",
+      fg: "#0b1614", fg2: "#45534f", fg3: "#7f8c89",
+      accent: "#0e9479", accentInk: "#0b7d67", accentDeep: "#0b7d67", onAccent: "#ffffff", accent2: "#6a4fd8", accent2Ink: "#5a3fc8",
+      nav: "rgba(249, 251, 251, 0.74)", glass: "rgba(255, 255, 255, 0.55)",
+      inkNeutral: "#5a3fc8", inkAccent: "#0f9e82",
     },
   },
 ];

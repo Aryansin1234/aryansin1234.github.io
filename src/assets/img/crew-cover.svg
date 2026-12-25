@@ -1,55 +1,199 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
-      <stop offset="0" stop-color="#19191d"/>
-      <stop offset="1" stop-color="#09090a"/>
+    <radialGradient id="bg" cx="50%" cy="46%" r="70%">
+      <stop offset="0" stop-color="#12191b"/>
+      <stop offset="0.6" stop-color="#0d0d10"/>
+      <stop offset="1" stop-color="#08080a"/>
     </radialGradient>
-    <radialGradient id="core" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#dfe6ff"/>
-      <stop offset="0.55" stop-color="#7390ff"/>
-      <stop offset="1" stop-color="#7390ff" stop-opacity="0"/>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#5fe0c0" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#5fe0c0" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a48bff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a48bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#dcfff5"/>
+      <stop offset="0.45" stop-color="#6ee6c8"/>
+      <stop offset="1" stop-color="#1fb592"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172124"/>
+      <stop offset="1" stop-color="#111a1c"/>
+    </linearGradient>
+    <linearGradient id="meter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5fe0c0"/>
+      <stop offset="1" stop-color="#a48bff"/>
+    </linearGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
     </pattern>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <style>
+      .sans { font-family: Geist, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 2px; }
+      .flow { stroke-dasharray: 4 16; animation: flow 1.6s linear infinite; }
+      .flow.slow { animation-duration: 2.4s; }
+      .flow.rev { animation-direction: reverse; }
+      .pulse { animation: pulse 2.6s ease-in-out infinite; transform-origin: 800px 470px; }
+      .blink { animation: blink 1.4s steps(2, start) infinite; }
+      .bar { animation: bar 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: left center; }
+      .d1 { animation-delay: -0.4s; } .d2 { animation-delay: -1.1s; } .d3 { animation-delay: -1.9s; }
+      .d4 { animation-delay: -0.8s; } .d5 { animation-delay: -2.3s; } .d6 { animation-delay: -1.5s; }
+      @keyframes flow { to { stroke-dashoffset: -40; } }
+      @keyframes pulse { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.95; transform: scale(1.06); } }
+      @keyframes blink { to { visibility: hidden; } }
+      @keyframes bar { from { transform: scaleX(0.35); } to { transform: scaleX(1); } }
+    </style>
   </defs>
+
+  <!-- backdrop -->
   <rect width="1600" height="1000" fill="url(#bg)"/>
   <rect width="1600" height="1000" fill="url(#grid)"/>
-  <g fill="none" stroke-linecap="round">
-    <circle cx="800" cy="500" r="300" stroke="#ffffff" stroke-opacity="0.07"/>
-    <circle cx="800" cy="500" r="190" stroke="#ffffff" stroke-opacity="0.05" stroke-dasharray="2 10"/>
-    <path d="M800 500 L540 350" stroke="#7390ff" stroke-width="2"/>
-    <path d="M800 500 L1060 350" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
-    <path d="M800 500 L1100 560" stroke="#c08bff" stroke-width="2"/>
-    <path d="M800 500 L940 770" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
-    <path d="M800 500 L640 780" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
-    <path d="M800 500 L500 590" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
-    <path d="M540 350 C 700 250, 900 250, 1060 350" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 8"/>
-    <path d="M1100 560 C 1080 680, 1020 740, 940 770" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 8"/>
-    <path d="M640 780 C 560 740, 500 680, 500 590" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 8"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <circle cx="800" cy="470" r="420" fill="url(#glowBlue)"/>
+  <circle cx="1320" cy="200" r="380" fill="url(#glowViolet)"/>
+  <circle cx="260" cy="820" r="300" fill="url(#glowViolet)" opacity="0.6"/>
+
+  <!-- header -->
+  <g class="mono" font-size="16" fill="#ededed">
+    <text x="180" y="200" fill-opacity="0.5">CREW / MULTI-AGENT RUNTIME</text>
+    <circle cx="1214" cy="194" r="5" fill="#5fe0c0"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <text x="1230" y="200" fill-opacity="0.7">6 AGENTS · PARALLEL</text>
   </g>
-  <circle cx="800" cy="500" r="120" fill="url(#core)" opacity="0.35"/>
-  <circle cx="800" cy="500" r="34" fill="#7390ff"/>
-  <circle cx="800" cy="500" r="54" fill="none" stroke="#7390ff" stroke-opacity="0.5"/>
-  <g fill="#0c0c0d" stroke-width="2">
-    <circle cx="540" cy="350" r="16" stroke="#7390ff"/>
-    <circle cx="1060" cy="350" r="16" stroke="#ededed" stroke-opacity="0.6"/>
-    <circle cx="1100" cy="560" r="16" stroke="#c08bff"/>
-    <circle cx="940" cy="770" r="16" stroke="#ededed" stroke-opacity="0.6"/>
-    <circle cx="640" cy="780" r="16" stroke="#ededed" stroke-opacity="0.6"/>
-    <circle cx="500" cy="590" r="16" stroke="#ededed" stroke-opacity="0.6"/>
+
+  <!-- context budget meter -->
+  <g transform="translate(640 236)">
+    <rect width="320" height="58" rx="14" fill="#111a1c" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text class="mono" x="18" y="24" font-size="12" fill="#ededed" fill-opacity="0.55">CHROMADB CONTEXT</text>
+    <text class="mono" x="302" y="24" font-size="12" fill="#a48bff" text-anchor="end">8–12K TOK</text>
+    <rect x="18" y="36" width="284" height="8" rx="4" fill="#ffffff" fill-opacity="0.06"/>
+    <rect class="bar" x="18" y="36" width="284" height="8" rx="4" fill="url(#meter)"/>
   </g>
-  <g fill="#7390ff">
-    <circle cx="670" cy="425" r="5"/>
+  <path d="M800 294 V370" stroke="#a48bff" stroke-opacity="0.5" stroke-width="1.5" fill="none" class="flow slow"/>
+
+  <!-- routes: oracle → agents -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <g stroke="#ffffff" stroke-opacity="0.08">
+      <path d="M728 448 C 620 448, 560 338, 470 338"/>
+      <path d="M720 470 C 620 470, 560 498, 470 498"/>
+      <path d="M728 494 C 620 494, 560 658, 470 658"/>
+      <path d="M872 448 C 980 448, 1040 338, 1130 338"/>
+      <path d="M880 470 C 980 470, 1040 498, 1130 498"/>
+      <path d="M872 494 C 980 494, 1040 658, 1130 658"/>
+    </g>
+    <path class="flow d1" stroke="#5fe0c0" d="M728 448 C 620 448, 560 338, 470 338"/>
+    <path class="flow d2" stroke="#5fe0c0" d="M720 470 C 620 470, 560 498, 470 498"/>
+    <path class="flow d3" stroke="#a48bff" d="M728 494 C 620 494, 560 658, 470 658"/>
+    <path class="flow d4" stroke="#a48bff" d="M872 448 C 980 448, 1040 338, 1130 338"/>
+    <path class="flow d5" stroke="#5fe0c0" d="M880 470 C 980 470, 1040 498, 1130 498"/>
+    <path class="flow d6" stroke="#5fe0c0" d="M872 494 C 980 494, 1040 658, 1130 658"/>
   </g>
-  <circle cx="950" cy="530" r="5" fill="#c08bff"/>
-  <g font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#ededed" fill-opacity="0.55" letter-spacing="2">
-    <text x="476" y="318">ARCHITECT</text>
-    <text x="1012" y="318">BACKEND</text>
-    <text x="1132" y="566">SECURITY</text>
-    <text x="902" y="818">DEVOPS</text>
-    <text x="620" y="828">QA</text>
-    <text x="440" y="636">UI</text>
-    <text x="748" y="592" fill="#7390ff" fill-opacity="0.9">ORACLE</text>
+
+  <!-- ORACLE -->
+  <circle cx="800" cy="470" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+  <circle cx="800" cy="470" r="112" fill="none" stroke="#5fe0c0" stroke-opacity="0.25" stroke-dasharray="2 9">
+    <animateTransform attributeName="transform" type="rotate" from="0 800 470" to="360 800 470" dur="40s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="pulse" cx="800" cy="470" r="92" fill="#5fe0c0" fill-opacity="0.12" filter="url(#soft)"/>
+  <circle cx="800" cy="470" r="80" fill="#0e1517" stroke="#5fe0c0" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="800" cy="470" r="34" fill="url(#core)"/>
+  <circle cx="800" cy="470" r="50" fill="none" stroke="#6ee6c8" stroke-opacity="0.45"/>
+  <!-- router glyph: one input fanning out to three -->
+  <g fill="none" stroke="#090e10" stroke-opacity="0.9" stroke-width="3" stroke-linecap="round">
+    <path d="M784 470 H796"/>
+    <path d="M796 470 C 802 470, 804 458, 814 458"/>
+    <path d="M796 470 H814"/>
+    <path d="M796 470 C 802 470, 804 482, 814 482"/>
+  </g>
+  <circle cx="784" cy="470" r="3.5" fill="#090e10"/>
+  <text class="mono" x="800" y="586" font-size="15" fill="#6ee6c8" text-anchor="middle">ORACLE</text>
+  <text class="mono" x="800" y="608" font-size="11" fill="#ededed" fill-opacity="0.4" text-anchor="middle">LANGGRAPH ROUTER</text>
+
+  <!-- agent cards -->
+  <g class="sans">
+    <!-- left column -->
+    <g transform="translate(180 290)">
+      <rect width="290" height="96" rx="18" fill="url(#card)" stroke="#5fe0c0" stroke-opacity="0.45"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#5fe0c0" fill-opacity="0.14" stroke="#5fe0c0" stroke-opacity="0.4"/>
+      <path d="M44 34 L60 62 H28 Z" fill="none" stroke="#6ee6c8" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="86" y="44" font-size="22" font-weight="500" fill="#ededed">Architect</text>
+      <text class="mono" x="86" y="66" font-size="11" fill="#6ee6c8">PLANNING<tspan class="blink">_</tspan></text>
+      <rect x="196" y="58" width="76" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.07"/>
+      <rect class="bar d1" x="196" y="58" width="76" height="5" rx="2.5" fill="#5fe0c0"/>
+    </g>
+    <g transform="translate(180 450)">
+      <rect width="290" height="96" rx="18" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.1"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <g stroke="#ededed" stroke-opacity="0.75" stroke-width="2.4" stroke-linecap="round"><path d="M32 38 H56"/><path d="M32 48 H56"/><path d="M32 58 H48"/></g>
+      <text x="86" y="44" font-size="22" font-weight="500" fill="#ededed">Backend</text>
+      <text class="mono" x="86" y="66" font-size="11" fill="#ededed" fill-opacity="0.45">STREAMING</text>
+      <rect x="196" y="58" width="76" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.07"/>
+      <rect class="bar d2" x="196" y="58" width="76" height="5" rx="2.5" fill="#5fe0c0"/>
+    </g>
+    <g transform="translate(180 610)">
+      <rect width="290" height="96" rx="18" fill="url(#card)" stroke="#a48bff" stroke-opacity="0.4"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#a48bff" fill-opacity="0.12" stroke="#a48bff" stroke-opacity="0.4"/>
+      <path d="M44 32 L58 38 V48 C58 57 52 63 44 66 C36 63 30 57 30 48 V38 Z" fill="none" stroke="#b29dff" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="86" y="44" font-size="22" font-weight="500" fill="#ededed">Security</text>
+      <text class="mono" x="86" y="66" font-size="11" fill="#b29dff">AUDITING</text>
+      <rect x="196" y="58" width="76" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.07"/>
+      <rect class="bar d3" x="196" y="58" width="76" height="5" rx="2.5" fill="#a48bff"/>
+    </g>
+
+    <!-- right column -->
+    <g transform="translate(1130 290)">
+      <rect width="290" height="96" rx="18" fill="url(#card)" stroke="#a48bff" stroke-opacity="0.4"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#a48bff" fill-opacity="0.12" stroke="#a48bff" stroke-opacity="0.4"/>
+      <path d="M32 48 C32 40 40 40 44 48 C48 56 56 56 56 48 C56 40 48 40 44 48 C40 56 32 56 32 48 Z" fill="none" stroke="#b29dff" stroke-width="2.4"/>
+      <text x="86" y="44" font-size="22" font-weight="500" fill="#ededed">DevOps</text>
+      <text class="mono" x="86" y="66" font-size="11" fill="#b29dff">DEPLOYING</text>
+      <rect x="196" y="58" width="76" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.07"/>
+      <rect class="bar d4" x="196" y="58" width="76" height="5" rx="2.5" fill="#a48bff"/>
+    </g>
+    <g transform="translate(1130 450)">
+      <rect width="290" height="96" rx="18" fill="url(#card)" stroke="#5fe0c0" stroke-opacity="0.45"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#5fe0c0" fill-opacity="0.14" stroke="#5fe0c0" stroke-opacity="0.4"/>
+      <path d="M32 48 L41 57 L57 39" fill="none" stroke="#6ee6c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="86" y="44" font-size="22" font-weight="500" fill="#ededed">QA</text>
+      <text class="mono" x="86" y="66" font-size="11" fill="#6ee6c8">PASSING</text>
+      <rect x="196" y="58" width="76" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.07"/>
+      <rect class="bar d5" x="196" y="58" width="76" height="5" rx="2.5" fill="#5fe0c0"/>
+    </g>
+    <g transform="translate(1130 610)">
+      <rect width="290" height="96" rx="18" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.1"/>
+      <rect x="18" y="22" width="52" height="52" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <g fill="none" stroke="#ededed" stroke-opacity="0.75" stroke-width="2.2"><rect x="31" y="35" width="11" height="11" rx="2"/><rect x="46" y="35" width="11" height="11" rx="2"/><rect x="31" y="50" width="26" height="11" rx="2"/></g>
+      <text x="86" y="44" font-size="22" font-weight="500" fill="#ededed">UI</text>
+      <text class="mono" x="86" y="66" font-size="11" fill="#ededed" fill-opacity="0.45">RENDERING</text>
+      <rect x="196" y="58" width="76" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.07"/>
+      <rect class="bar d6" x="196" y="58" width="76" height="5" rx="2.5" fill="#5fe0c0"/>
+    </g>
+  </g>
+
+  <!-- human-in-the-loop gate → GitHub -->
+  <path d="M800 620 V676" stroke="#5fe0c0" stroke-opacity="0.7" stroke-width="2" fill="none" class="flow"/>
+  <g transform="translate(560 676)">
+    <rect width="480" height="64" rx="32" fill="#111a1c" stroke="#5fe0c0" stroke-opacity="0.5"/>
+    <circle cx="34" cy="32" r="18" fill="#5fe0c0"/>
+    <path d="M26 32 L32 38 L43 26" fill="none" stroke="#071210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="sans" x="66" y="39" font-size="19" fill="#ededed">Human review</text>
+    <text class="mono" x="196" y="38" font-size="12" fill="#ededed" fill-opacity="0.4">GATE</text>
+    <path d="M262 32 H330" stroke="#a48bff" stroke-width="2" class="flow"/>
+    <path d="M326 26 L334 32 L326 38" fill="none" stroke="#a48bff" stroke-width="2" stroke-linecap="round"/>
+    <text class="sans" x="350" y="39" font-size="19" fill="#ededed">GitHub</text>
+    <circle cx="444" cy="32" r="5" fill="#a48bff"/>
+  </g>
+
+  <!-- footer meta -->
+  <g class="mono" font-size="13" fill="#ededed" fill-opacity="0.35">
+    <text x="180" y="808">PYTHON · FASTAPI · LANGGRAPH · CHROMADB · CLAUDE · MEM0</text>
+    <text x="1420" y="808" text-anchor="end">MEM0 · LONG-TERM MEMORY</text>
   </g>
 </svg>

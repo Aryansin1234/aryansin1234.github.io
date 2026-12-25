@@ -60,19 +60,19 @@ function getVisi() {
       figure: "visitor",
       restingMood: "calm",
       colours: {
-        // electric-blue / violet palette per feeling, listed top of head → bottom of body
+        // mint / violet (Aurora) palette per feeling, listed top of head → bottom of body
         feelings: {
-          neutral: ["#e1e6ff", "#7390ff", "#1c2240"],
-          calm: ["#e6eaff", "#7f9aff", "#1f2546"],
-          warm: ["#f1e6ff", "#a98cff", "#2a1f46"],
-          curious: ["#e3f0ff", "#6fa8ff", "#1a2a44"],
-          delighted: ["#f3e9ff", "#c08bff", "#33204d"],
-          unsure: ["#dfe1ea", "#8b93b3", "#20232f"],
-          startled: ["#eef1ff", "#94abff", "#232a4a"],
+          neutral: ["#dcfaf2", "#5fe0c0", "#0f2a26"],
+          calm: ["#e0fbf4", "#6ee6c8", "#10302a"],
+          warm: ["#ece6ff", "#a48bff", "#241c46"],
+          curious: ["#dcf6f8", "#5fd0e0", "#0f2a30"],
+          delighted: ["#efe9ff", "#b29dff", "#2b2050"],
+          unsure: ["#dde6e4", "#8aa39e", "#1c2624"],
+          startled: ["#e6fff8", "#8ff0d6", "#123630"],
           angry: ["#f6dde8", "#e0609a", "#3d1a2a"],
-          deflated: ["#d6d8e0", "#7c8299", "#1d1f27"],
-          docile: ["#e8e9f2", "#a3abc9", "#262a38"],
-          disdainful: ["#dcdcea", "#8a84b0", "#22202f"],
+          deflated: ["#d5dedc", "#7b8f8b", "#1b2321"],
+          docile: ["#e6eeec", "#a3c2bb", "#232f2c"],
+          disdainful: ["#dddcea", "#8a84b0", "#22202f"],
         },
       },
     });
@@ -122,8 +122,13 @@ export default function ChatWidget() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("chat:open", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("chat:open", onOpen);
+    };
   }, []);
 
   useEffect(() => () => window.clearTimeout(idleTimer.current), []);

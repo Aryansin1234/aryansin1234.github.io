@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import ScrollShot from "../components/ui/ScrollShot";
 import { useParams, Link } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight, FiGithub, FiCheck } from "react-icons/fi";
 import Layout from "../layout/layout";
@@ -31,6 +32,7 @@ const splitLayer = (s: string) => {
 const CaseStudy: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { language, t } = useLanguage();
+  const canHover = typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches;
   const { scrollTo } = useSmoothScroll();
   const ref = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -102,11 +104,6 @@ const CaseStudy: React.FC = () => {
           ease: "none",
           scrollTrigger: { trigger: ".cs-cover", start: "top 90%", end: "top 25%", scrub: true },
         },
-      );
-      gsap.fromTo(
-        ".cs-cover img",
-        { yPercent: -6, scale: 1.12 },
-        { yPercent: 6, scale: 1, ease: "none", scrollTrigger: { trigger: ".cs-cover", start: "top bottom", end: "bottom top", scrub: true } },
       );
       gsap.utils.toArray<HTMLElement>(".cs-flow-link").forEach((el) => {
         gsap.fromTo(el, { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 6%", toggleActions: "play reverse play reverse" } });
@@ -210,9 +207,13 @@ const CaseStudy: React.FC = () => {
         </header>
 
         <figure className="cs-cover wrap" data-cursor={project.deploymenturl ? "Live" : undefined}>
-          <div className="cs-cover-frame">
-            <img src={project.image} alt={`${name} — preview`} />
-          </div>
+          <ScrollShot
+            className="cs-cover-frame"
+            src={project.image}
+            alt={`${name} — preview`}
+            mode={canHover ? "hover" : "auto"}
+            hint={t({ en: "Hover to scroll the page", de: "Hovern zum Scrollen", ja: "ホバーでスクロール" })}
+          />
         </figure>
 
         {/* ── Body ── */}

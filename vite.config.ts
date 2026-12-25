@@ -8,13 +8,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon-32.png"],
+      includeAssets: ["icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "favicon-32.png"],
       manifest: {
         name: "Aryan Singh — Forward Deployed Engineer",
         short_name: "Aryan Singh",
         description: "Forward Deployed Engineer building agentic AI systems and shipping them on cloud-native infrastructure.",
-        theme_color: "#0c0c0d",
-        background_color: "#0c0c0d",
+        theme_color: "#090e10",
+        background_color: "#090e10",
         display: "standalone",
         orientation: "portrait",
         scope: "/",
@@ -28,6 +28,8 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,woff2}"],
+        // let the browser open files like the résumé PDF instead of the app shell
+        navigateFallbackDenylist: [/\.pdf$/i],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,

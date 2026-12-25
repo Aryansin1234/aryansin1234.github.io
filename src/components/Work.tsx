@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
+import ScrollShot from "./ui/ScrollShot";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { liveTickerData } from "../assets/lib/data";
@@ -155,7 +156,7 @@ const Work: React.FC = () => {
                   <span className="wrow-arrow">
                     <FiArrowUpRight />
                   </span>
-                  <img className="wrow-thumb" src={p.image} alt="" loading="lazy" />
+                  <ScrollShot className="wrow-thumb" src={p.image} mode="auto" />
                 </Link>
                 <span className="wrow-line" />
               </li>
@@ -172,9 +173,10 @@ const Work: React.FC = () => {
 
       <div ref={previewRef} className={`wpreview ${hover !== null ? "is-on" : ""}`} aria-hidden="true">
         <div className="wpreview-strip" style={{ transform: `translateY(${-(hover ?? 0) * 100}%)` }}>
-          {rest.map((p) => (
+          {rest.map((p, i) => (
             <div className="wpreview-item" key={p.title} style={{ ["--pc" as string]: p.colors.projectcolor }}>
-              <img src={p.image} alt="" />
+              {/* the hovered project's page pans top to bottom while it's shown */}
+              <ScrollShot src={p.image} mode={hover === i ? "auto" : "still"} />
             </div>
           ))}
         </div>
