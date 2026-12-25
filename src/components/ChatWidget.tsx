@@ -48,19 +48,19 @@ function getVisi() {
       figure: "visitor",
       restingMood: "calm",
       colours: {
-        // champagne-gold palette per feeling, listed top of head → bottom of body
+        // electric-blue / violet palette per feeling, listed top of head → bottom of body
         feelings: {
-          neutral: ["#f1e4c8", "#c9a66b", "#3a2f22"],
-          calm: ["#f4e7cc", "#d6b47a", "#3d3122"],
-          warm: ["#ffe9c2", "#e0b56e", "#4a3420"],
-          curious: ["#f6ecd2", "#cfae74", "#2f2a22"],
-          delighted: ["#fff1d0", "#ecc27a", "#5a3e1f"],
-          unsure: ["#e6dccb", "#b39a72", "#2c271f"],
-          startled: ["#fff6e0", "#e8c98e", "#463624"],
-          angry: ["#f2c9a6", "#c47a45", "#3a2116"],
-          deflated: ["#d9cfbf", "#9c8a6c", "#24201b"],
-          docile: ["#efe6d6", "#c8b08a", "#352d23"],
-          disdainful: ["#e2d5bf", "#a98c5e", "#2a241c"],
+          neutral: ["#e1e6ff", "#7390ff", "#1c2240"],
+          calm: ["#e6eaff", "#7f9aff", "#1f2546"],
+          warm: ["#f1e6ff", "#a98cff", "#2a1f46"],
+          curious: ["#e3f0ff", "#6fa8ff", "#1a2a44"],
+          delighted: ["#f3e9ff", "#c08bff", "#33204d"],
+          unsure: ["#dfe1ea", "#8b93b3", "#20232f"],
+          startled: ["#eef1ff", "#94abff", "#232a4a"],
+          angry: ["#f6dde8", "#e0609a", "#3d1a2a"],
+          deflated: ["#d6d8e0", "#7c8299", "#1d1f27"],
+          docile: ["#e8e9f2", "#a3abc9", "#262a38"],
+          disdainful: ["#dcdcea", "#8a84b0", "#22202f"],
         },
       },
     });

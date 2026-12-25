@@ -4,25 +4,25 @@
 
 /* ════════════════════════════════════════════════════════════════════
    TOKENS
-   Ink + bone, one signal colour. Dark is the default.
+   Graphite + electric blue, violet as the second colour. Dark is the default.
    ════════════════════════════════════════════════════════════════════ */
 :root,
 .light {
-  --bg: #efece6;
-  --bg-2: #e7e3db;
-  --surface: #f6f4f0;
+  --bg: #f4f4f5;
+  --bg-2: #ebebed;
+  --surface: #fbfbfc;
   --surface-2: #ffffff;
   --line: rgba(12, 13, 14, 0.1);
   --line-2: rgba(12, 13, 14, 0.2);
-  --fg: #0c0d0e;
-  --fg-2: #474a4f;
-  --fg-3: #84878d;
-  --accent: #d6b47a;
-  --accent-ink: #8a6a2f;
-  --accent-deep: #8a6a2f;
-  --on-accent: #0c0d0e;
-  --accent-2: var(--accent);
-  --accent-2-ink: var(--accent-ink);
+  --fg: #0c0c0e;
+  --fg-2: #4b4b52;
+  --fg-3: #88888f;
+  --accent: #4f6ff0;
+  --accent-ink: #3352d6;
+  --accent-deep: #3352d6;
+  --on-accent: #ffffff;
+  --accent-2: #8a4fe0;
+  --accent-2-ink: #7a3fd0;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 24px 60px -30px rgba(12, 13, 14, 0.25);
   --nav-bg: rgba(246, 244, 240, 0.72);
   --grain-opacity: 0.05;
@@ -51,21 +51,21 @@
 }
 
 .dark {
-  --bg: #0a0b0c;
-  --bg-2: #0f1112;
-  --surface: #131517;
-  --surface-2: #181a1d;
+  --bg: #0c0c0d;
+  --bg-2: #111113;
+  --surface: #17171a;
+  --surface-2: #1f1f23;
   --line: rgba(237, 235, 230, 0.08);
   --line-2: rgba(237, 235, 230, 0.16);
-  --fg: #edebe6;
-  --fg-2: #a3a6ab;
-  --fg-3: #6b6f75;
-  --accent: #d6b47a;
-  --accent-ink: #d6b47a;
-  --accent-deep: #7a5c28;
-  --on-accent: #0a0b0c;
-  --accent-2: var(--accent);
-  --accent-2-ink: var(--accent-ink);
+  --fg: #ededed;
+  --fg-2: #a1a1a6;
+  --fg-3: #68686e;
+  --accent: #7390ff;
+  --accent-ink: #8ca3ff;
+  --accent-deep: #2f47b5;
+  --on-accent: #07080f;
+  --accent-2: #c08bff;
+  --accent-2-ink: #cd9fff;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 30px 80px -40px rgba(0, 0, 0, 0.8);
   --nav-bg: rgba(15, 17, 18, 0.66);
   --grain-opacity: 0.07;
@@ -5813,114 +5813,3 @@ body:has(.site-nav.is-open) .chat-launcher {
   }
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   PALETTE SWITCHER — compare colour palettes
-   ════════════════════════════════════════════════════════════════════ */
-html.palette-anim *,
-html.palette-anim *::before,
-html.palette-anim *::after {
-  transition: background-color 0.6s var(--ease-out), color 0.6s var(--ease-out), border-color 0.6s var(--ease-out),
-    fill 0.6s var(--ease-out) !important;
-}
-.pal {
-  position: fixed;
-  left: 50%;
-  translate: -50% 0;
-  bottom: calc(2rem + env(safe-area-inset-bottom));
-  z-index: 9990;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.5rem;
-  border-radius: 99rem;
-  background: var(--nav-bg);
-  border: 1px solid var(--line-2);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: var(--shadow);
-}
-.pal.is-open {
-  padding-right: 0.8rem;
-}
-.pal-toggle {
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-}
-.pal-dot {
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--sw) 50%, var(--sw2) 50%);
-  box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--accent) 22%, transparent);
-}
-.pal-name {
-  min-width: 13ch;
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-2);
-}
-.pal-swatches {
-  display: flex;
-  gap: 0.6rem;
-  max-width: calc(100vw - 30rem);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 0.3rem;
-  margin: -0.3rem;
-}
-.pal-swatches::-webkit-scrollbar {
-  display: none;
-}
-.pal-swatch {
-  flex-shrink: 0;
-}
-.pal-swatch {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 3.2rem;
-  height: 3.2rem;
-  border-radius: 50%;
-  border: 1px solid var(--line-2);
-  transition: transform 0.4s var(--ease-out), box-shadow 0.3s;
-}
-.pal-swatch span {
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--sw) 50%, var(--sw2) 50%);
-}
-.pal-swatch:hover {
-  transform: translateY(-0.2rem);
-}
-.pal-swatch.is-active {
-  box-shadow: 0 0 0 0.2rem var(--bg), 0 0 0 0.35rem var(--sw);
-}
-@media (max-width: 600px) {
-  /* left-aligned on phones so it clears the chat button */
-  .pal {
-    left: calc(var(--gutter) * 0.6);
-    translate: none;
-    gap: 0.6rem;
-  }
-  .pal-name {
-    display: none;
-  }
-  .pal-swatches {
-    max-width: calc(100vw - 17rem);
-  }
-  .pal-swatch {
-    width: 3rem;
-    height: 3rem;
-  }
-}
-body:has(.site-nav.is-open) .pal {
-  opacity: 0;
-  visibility: hidden;
-}
