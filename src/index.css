@@ -286,10 +286,10 @@ html.JA p {
   color: var(--on-accent);
 }
 .btn-primary::before {
-  background: var(--fg);
+  background: var(--accent-ink);
 }
 .btn-primary:hover {
-  color: var(--bg);
+  color: var(--on-accent);
 }
 .btn-primary:hover svg {
   transform: translateY(2px) rotate(-45deg);
@@ -299,11 +299,11 @@ html.JA p {
   color: var(--fg);
 }
 .btn-ghost::before {
-  background: var(--fg);
+  background: var(--accent);
 }
 .btn-ghost:hover {
-  color: var(--bg);
-  border-color: var(--fg);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .btn-ghost:hover svg {
   transform: rotate(45deg);
@@ -330,9 +330,9 @@ html.JA p {
   transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out), border-color 0.4s;
 }
 .icon-btn:hover {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .icon-btn-lg {
   width: 7.2rem;
@@ -946,7 +946,7 @@ html.has-custom-cursor * {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--fg);
+  background: var(--accent-ink);
   transform: translateY(101%);
   border-radius: inherit;
   transition: transform 0.55s var(--ease-out);
@@ -955,7 +955,7 @@ html.has-custom-cursor * {
   transform: translateY(0);
 }
 .nav-cta:hover {
-  color: var(--bg);
+  color: var(--on-accent);
 }
 .nav-cta-icon {
   display: grid;
@@ -4357,8 +4357,8 @@ html.has-custom-cursor * {
 }
 .foot-badge:hover .foot-badge-core {
   transform: rotate(45deg) scale(1.06);
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent-ink);
+  color: var(--on-accent);
 }
 
 .foot-cols {
@@ -4406,8 +4406,8 @@ html.has-custom-cursor * {
   transition: background 0.3s, color 0.3s;
 }
 .foot-mail button:hover {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .foot-mail button.is-done {
   background: var(--accent);
@@ -4563,9 +4563,9 @@ html.has-custom-cursor * {
   text-transform: uppercase;
 }
 .foot-top:hover {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .foot-top:hover .foot-top-ring {
   transform: translateY(-0.3rem);
@@ -5518,8 +5518,8 @@ body:has(.site-nav.is-open) .chat-launcher {
   transition: background 0.3s, color 0.3s;
 }
 .chat-close:hover {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .chat-body {
   flex: 1;
@@ -5781,8 +5781,8 @@ body:has(.site-nav.is-open) .chat-launcher {
   color: var(--on-accent) !important;
 }
 .main-btn:hover {
-  background: var(--fg) !important;
-  color: var(--bg) !important;
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
 }
 .secondary-btn {
   background: var(--surface-2) !important;
