@@ -3,7 +3,6 @@ import { useParams, Link } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight, FiGithub, FiCheck } from "react-icons/fi";
 import Layout from "../layout/layout";
 import ChatWidget from "../components/ChatWidget";
-import { CHAT_ENABLED } from "../lib/flags";
 import Footer from "../components/Footer";
 import { caseStudyData, type CaseStudySection } from "../assets/lib/caseStudyData";
 import { META, keyOf, projects, marketplaceOf } from "../assets/lib/projectMeta";
@@ -356,7 +355,7 @@ const CaseStudy: React.FC = () => {
         )}
       </main>
       <Footer />
-      {CHAT_ENABLED && <ChatWidget />}
+      <ChatWidget />
     </Layout>
   );
 };

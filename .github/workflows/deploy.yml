@@ -30,8 +30,6 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # GitHub Pages is static: the chatbot's /api/chat function can't run here
-          VITE_DISABLE_CHAT: "true"
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID }}

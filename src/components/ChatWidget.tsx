@@ -2,11 +2,11 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiArrowUp, FiChevronDown } from "react-icons/fi";
 import ReactMarkdown from "react-markdown";
-import axios from "axios";
+import { answer } from "../lib/chatKnowledge";
 import { Visi, createVisi, type VisiStore } from "visi-react";
 import { useTheme } from "../context/theme-context";
 
-type Message = { role: "user" | "assistant"; content: string };
+type Message = { role: "user" | "assistant"; content: string; follow?: string[] };
 
 const SUGGESTIONS = [
   "What has Aryan shipped at SAP?",
@@ -38,7 +38,19 @@ function useTypewriter(text: string, active: boolean, speed = TYPE_SPEED) {
 
 function MdBubble({ content, animate }: { content: string; animate: boolean }) {
   const text = useTypewriter(content, animate);
-  return <ReactMarkdown>{text}</ReactMarkdown>;
+  return (
+    <ReactMarkdown
+      components={{
+        a: ({ href, children }) => (
+          <a href={href} target={href?.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">
+            {children}
+          </a>
+        ),
+      }}
+    >
+      {text}
+    </ReactMarkdown>
+  );
 }
 
 let sharedVisi: VisiStore | null = null;
@@ -84,6 +96,7 @@ export default function ChatWidget() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const idleTimer = useRef<number>(0);
+  const lastTopic = useRef<string | undefined>(undefined);
 
   const scrollToBottom = useCallback(() => {
     const el = scrollRef.current;
@@ -134,32 +147,25 @@ export default function ChatWidget() {
       visi.think();
       visi.feel("curious");
       setStatus("Thinking");
-      try {
-        const { data } = await axios.post("/api/chat", { messages: next });
-        const reply: string = data.reply ?? "No response";
-        const full = [...next, { role: "assistant" as const, content: reply }];
-        setMessages(full);
-        setLatestIdx(full.length - 1);
-        visi.speak();
-        visi.feel("delighted", { hold: 1.6 });
-        setStatus("Answering");
-        const speakFor = Math.min(9000, (reply.length / 2) * TYPE_SPEED + 600);
-        idleTimer.current = window.setTimeout(() => {
-          visi.listen();
-          visi.accent("soft-nod");
-          setStatus("Listening");
-        }, speakFor);
-      } catch {
-        const full = [...next, { role: "assistant" as const, content: "Something went wrong. Please try again." }];
-        setMessages(full);
-        setLatestIdx(full.length - 1);
+      // answers are local; a short pause keeps the "thinking" beat readable
+      await new Promise((r) => window.setTimeout(r, 450 + Math.random() * 450));
+      const res = answer(trimmed, lastTopic.current);
+      lastTopic.current = res.id ?? lastTopic.current;
+      const reply = res.content;
+      const full = [...next, { role: "assistant" as const, content: reply, follow: res.follow }];
+      setMessages(full);
+      setLatestIdx(full.length - 1);
+      visi.speak();
+      visi.feel(res.id ? "delighted" : "unsure", { hold: 1.6 });
+      if (!res.id) visi.accent("shake");
+      setStatus("Answering");
+      const speakFor = Math.min(9000, (reply.length / 2) * TYPE_SPEED + 600);
+      idleTimer.current = window.setTimeout(() => {
         visi.listen();
-        visi.feel("unsure", { hold: 3 });
-        visi.accent("shake");
+        visi.accent("soft-nod");
         setStatus("Listening");
-      } finally {
-        setLoading(false);
-      }
+      }, speakFor);
+      setLoading(false);
     },
     [messages, loading, visi],
   );
@@ -229,7 +235,7 @@ export default function ChatWidget() {
                   </div>
                   <p className="chat-hello">Hey — I'm Aryan's agent.</p>
                   <p className="chat-sub">
-                    Ask me about his work, stack, or how he'd plug into your team. I answer from his portfolio only.
+                    Ask me about his work at SAP, his projects, his stack or how to reach him. I answer from his portfolio only.
                   </p>
                   <span className="mono chat-try">Try asking</span>
                   <div className="chat-suggestions">
@@ -262,6 +268,20 @@ export default function ChatWidget() {
                   <div className="chat-bubble">
                     {m.role === "assistant" ? <MdBubble content={m.content} animate={i === latestIdx} /> : m.content}
                   </div>
+                  {m.role === "assistant" && i === messages.length - 1 && !loading && !!m.follow?.length && (
+                    <motion.div
+                      className="chat-follow"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: Math.min(2.4, (m.content.length / 2) * (TYPE_SPEED / 1000) + 0.2) }}
+                    >
+                      {m.follow.map((f) => (
+                        <button key={f} className="chat-follow-btn" onClick={() => send(f)}>
+                          {f}
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
                 </motion.div>
               ))}
 

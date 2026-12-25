@@ -13,7 +13,6 @@ import Voices from "../components/Voices";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import ChatWidget from "../components/ChatWidget";
-import { CHAT_ENABLED } from "../lib/flags";
 import { ScrollTrigger, useSmoothScroll } from "../lib/smooth";
 import { onIntroDone } from "../lib/intro";
 
@@ -56,7 +55,7 @@ const Home: React.FC = () => {
         <Contact />
       </main>
       <Footer />
-      {CHAT_ENABLED && <ChatWidget />}
+      <ChatWidget />
     </Layout>
   );
 };
