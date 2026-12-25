@@ -47,7 +47,7 @@ export const certificationsData = [
       de: "Demonstriert die Fähigkeiten, Kenntnisse und Kompetenz zur Ausführung der Aufgaben eines Kubernetes-Administrators."
     },
     credentialId: "",
-    credentialURL: "https://www.cncf.io/certification/cka/",
+    credentialURL: "https://www.cncf.io/training/certification/cka/",
     skills: ["Kubernetes", "Container Orchestration", "Cloud Native", "DevOps"],
     color: "#326CE5",
     bgGradient: "linear-gradient(135deg, #326CE5 0%, #54B9E5 100%)",
@@ -62,7 +62,7 @@ export const certificationsData = [
       de: "Validiert das Verständnis von Infrastructure-as-Code-Konzepten, Terraform-Grundlagen und die Fähigkeit, Infrastruktur mit Terraform aufzubauen."
     },
     credentialId: "",
-    credentialURL: "https://www.hashicorp.com/certification/terraform-associate",
+    credentialURL: "https://www.hashicorp.com/en/certification/terraform-associate",
     skills: ["Terraform", "Infrastructure as Code", "DevOps", "Cloud"],
     color: "#7B42BC",
     bgGradient: "linear-gradient(135deg, #5C4EE5 0%, #844FBA 100%)",
@@ -77,7 +77,7 @@ export const certificationsData = [
       de: "Validiert die Kompetenz beim Aufbau und der Bereitstellung von KI-Anwendungen mit Claude-Modellen — Prompt-Engineering, Messages-API, Tool-Nutzung, Multi-Agenten-Systeme und verantwortungsvolle KI-Praktiken."
     },
     credentialId: "",
-    credentialURL: "https://www.anthropic.com/",
+    credentialURL: "https://www.anthropic.com/news/claude-partner-network",
     skills: ["Claude API", "Prompt Engineering", "Multi-Agent Systems", "Tool Use", "Responsible AI"],
     color: "#D4691E",
     bgGradient: "linear-gradient(135deg, #1a1a1a 0%, #D4691E 100%)",

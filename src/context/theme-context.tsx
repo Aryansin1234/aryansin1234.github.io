@@ -1,4 +1,5 @@
-import { useEffect, useState, createContext, useContext } from "react";
+import { useEffect, useRef, useState, createContext, useContext } from "react";
+import { liquidWipe } from "../lib/liquid";
 
 type Theme = "light" | "dark";
 
@@ -8,48 +9,56 @@ type ThemeContextProviderProps = {
 
 type ThemeContextType = {
   theme: Theme;
-  toggleTheme: () => void;
+  toggleTheme: (origin?: { x: number; y: number }) => void;
 };
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
 const THEME_STORAGE_KEY = "theme";
 
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  root.classList.remove("light", "dark");
+  root.classList.add(theme);
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", theme === "dark" ? "#0a0b0c" : "#efece6");
+}
+
 export default function ThemeContextProvider({
   children,
 }: ThemeContextProviderProps) {
-  const [theme, setTheme] = useState<Theme>("light");
-
-  const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    window.localStorage.setItem(THEME_STORAGE_KEY, newTheme);
-    document.documentElement.classList.remove(theme);
-    document.documentElement.classList.add(newTheme);
-  };
+  const [theme, setTheme] = useState<Theme>(() => {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
+    return stored === "light" || stored === "dark" ? stored : "dark";
+  });
 
   useEffect(() => {
-    const localTheme = window.localStorage.getItem(
-      THEME_STORAGE_KEY
-    ) as Theme | null;
-    const preferredColorScheme = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches
-      ? "dark"
-      : "light";
-    const initialTheme = localTheme || preferredColorScheme;
+    applyTheme(theme);
+  }, [theme]);
 
-    setTheme(initialTheme);
-    document.documentElement.classList.add(initialTheme);
-  }, []);
+  const wiping = useRef(false);
+
+  // A sheet of the next theme's paper pours across the screen; the swap happens under it.
+  const toggleTheme = (origin?: { x: number; y: number }) => {
+    if (wiping.current) return;
+    wiping.current = true;
+    const next: Theme = theme === "light" ? "dark" : "light";
+    liquidWipe({
+      fill: next === "dark" ? "#0a0b0c" : "#efece6",
+      edge: "#d6b47a",
+      origin,
+      duration: 1.5,
+      onCovered: () => {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+        setTheme(next);
+        window.setTimeout(() => (wiping.current = false), 900);
+      },
+    });
+  };
 
   return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        toggleTheme,
-      }}
-    >
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

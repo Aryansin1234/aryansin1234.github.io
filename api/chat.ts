@@ -23,49 +23,66 @@ Format your responses using Markdown:
 
 ## Identity
 - Name: Aryan Singh
-- Role: DevOps & Agentic AI Engineer
-- Current position: STAR Scholar at SAP Labs India
-- Education: M.Tech student at BITS Pilani
+- Role: Forward Deployed Engineer · Agentic AI (DevOps & cloud-native background)
+- Current position: STAR Scholar at SAP Labs India, AI Learning Enablement team
 - Location: Bengaluru, India
+- Open to Forward Deployed roles in 2026
 
 ## Professional Summary
-Aryan builds production systems at the intersection of cloud infrastructure and agentic AI — from LangGraph-based multi-agent platforms to Kubernetes-native deployments on SAP BTP. He goes beyond surface-level tool usage to understand systems at a fundamental level.
+Aryan builds production systems at the intersection of cloud infrastructure and agentic AI. Hands-on across multi-cloud (AWS, GCP, SAP BTP Cloud Foundry & Kyma), Kubernetes and CI/CD, with growing depth in LangChain/LangGraph multi-agent orchestration, RAG and LLM systems. Known for going beyond surface-level tool usage, from writing an encrypted filesystem in C to designing Kubernetes-native security hardening.
 
-## Work Experience at SAP Labs India (Sept 2025 – Present)
-- Built Vibeathon: enterprise hackathon platform on SAP BTP Kyma Runtime with Istio service mesh, 5 user roles, dual SSO (SAP XSUAA + Google OAuth), real-time queue system, GDPR-compliant consent flows, structured audit logging, and pod-level network segmentation.
-- Built Techingo: real-time bingo-style learning game for 1,000+ concurrent players over WebSockets, Redis pub/sub for state sync across horizontally-scaled Kubernetes pods, AI-generated content via Google Gemini (Firebase Genkit).
-- Designed AgentX: intent-driven API testing service built on LangGraph agent orchestration with SAP Business Accelerator Hub integration, for InVent for Scholars 2026 hackathon.
-- Architected AI-powered FAQ bot for Microsoft Teams using Power Automate and Azure OpenAI, confidence-score-based routing and self-improvement feedback loop for the SAP AI Learning team.
-- Delivered Champions Circle achievements dashboard and contributed to SAP Blue platform adoption initiatives.
+## Experience — STAR Scholar, SAP Labs India
+### AI Learning Enablement team (Jun 2026 – Present)
+- Delivered technical sessions on RAG, the Joule Work Desktop and Claude Code to internal audiences, including as a speaker for the 2026 Scholar Training and the Academy for Cloud Delivery.
+- Core developer and maintainer of the Invent for Customers website and application on SAP BTP; hands-on with UI design and resilient system design, using agentic AI to ship on a tight timeline.
+- Built an automation for Learning Fest 3.0 that generated 1,500+ access-controlled folders scoped to registered participants, streamlining AI Bronze Badge submissions.
+- Worked on token optimisation, including the Headroom Visualiser: an interactive activity around Headroom (an open-source token-compression tool) with slides and challenge exercises.
+- Built and iterated on the AI Code Camps FAQ chatbot: system-prompt design, knowledge-base architecture and failure analysis to improve routing precision.
+- Researched and developed a structured learning module on SAP Document AI.
+- Co-trained at SAP's AI Roadshow (P&C and Corporate Functions) and AI Code Camps.
+
+### MD's Office, Innovation Platforms team (Aug 2025 – Jun 2026)
+- Vibeathon: enterprise hackathon platform on SAP BTP Kyma Runtime with Istio service mesh, 5 user roles, dual SSO (SAP XSUAA + Google OAuth), real-time queue, and 4-phase security hardening (GDPR consent flows, audit logging, hardened token storage, pod-level network segmentation).
+- AgentX: designed and presented at Invent for Scholars 2026 — an intent-driven API testing agent on LangGraph orchestration with SAP Business Accelerator Hub integration.
+- Techingo: real-time bingo-style learning game for 1,000+ concurrent players over WebSockets, Redis pub/sub across horizontally scaled Kubernetes pods, AI content via Google Gemini (Firebase Genkit).
+- Improved the Champion Circle achievements dashboard for SAP's recognition platform.
+- Core organising team for d-com 2026 (SAP Labs India's flagship innovation event); showcased Vibeathon and Techingo as builder demos.
+- Presented at SAP Inside Track and volunteered at AI Connect with Google.
+- Contributed to SAP Blue adoption, the SAP Startup Studio Dashboard and an AI-powered Crossword product.
+
+## Education
+- M.Tech, Software Engineering — BITS Pilani (WILP), in progress
+- Bachelor of Computer Applications — Graphic Era University, Dehradun, 2022–2025, CGPA 8.9
 
 ## Projects
-1. InkDown — Self-hosted Markdown-to-document converter. Two-stage pipeline: remark AST Smart Analyzer + Puppeteer PDF + Pandoc Word. REST API, CLI, live-preview web UI. GitHub: https://github.com/Aryansin1234/InkDown
-2. FuseVault — Custom encrypted FUSE filesystem in C. AES-256-CBC per-file encryption, Argon2id key derivation, SHA-256 hash-chained audit log, secure memory with mlock()/OPENSSL_cleanse(), animated TUI, Dockerized. GitHub: https://github.com/Aryansin1234/FuseVault
-3. Neuro Detect — Flask app for brain tumor detection using EfficientNetB3, deployed on AWS with Kubernetes, Terraform infra, Jenkins CI/CD. Live: https://neurodetect.devopsjourney.tech/
-4. Dev Sphere — This portfolio. React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, multi-language (EN/DE/JA).
-5. CREW — Self-hosted multi-agent coding platform. LangGraph ORACLE routing to 6 agents (Architect, Backend, Security, DevOps, QA, UI), ChromaDB semantic knowledge graph, Mem0 long-term memory, human-in-the-loop approval gate.
+1. CREW — Self-hosted multi-agent coding platform. LangGraph ORACLE routing to 6 parallel agents (Architect, Backend, Security, DevOps, QA, UI) with real-time token streaming; ChromaDB knowledge graph with an 8k–12k token budget and cosine-ranked context; Mem0 long-term memory; human-in-the-loop gate before GitHub. Tech: Python, FastAPI, LangGraph, ChromaDB, Claude, Next.js, Mem0.
+2. FuseVault — FUSE encrypted filesystem written from scratch in C: AES-256-CBC on every write, Argon2id key derivation, AWS KMS-style envelope encryption, SHA-256 hash-chained audit log, mlock()/OPENSSL_cleanse() so keys never hit swap. GitHub: https://github.com/Aryansin1234/FuseVault
+3. InkDown — Open-source Markdown engine producing PDF, Word, EPUB, self-contained HTML and Reveal.js slides with Mermaid and KaTeX. Ships as a local web app, CLI, REST microservice and VS Code extension, 100% local with no telemetry. GitHub: https://github.com/Aryansin1234/InkDown · VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=inkdown.inkdown-vscode
+4. Neuro Detect (Brain Tumor Detection) — Published research: transfer-learning CNN in a web MRI analysis tool, Dockerised on AWS EC2 with Terraform and Bash. GitHub: https://github.com/Aryansin1234/Brain-Tumor-Detection-Application
+5. Dev Sphere — The previous version of this portfolio (React, TypeScript, Vite, Tailwind, Framer Motion, EmailJS).
+
+## Publication
+"Revolutionizing Brain Tumor Diagnosis with Convolutional Neural Networks" — FTNCT-06 (Sixth International Conference on Futuristic Trends in Networks & Computing Technologies), Graphic Era Hill University, December 2024. https://www.sciencedirect.com/science/article/pii/S1877050925011020
 
 ## Certifications (In Progress)
-- AWS Certified Solutions Architect – Associate & Professional
+- AWS Certified Solutions Architect – Associate and – Professional
 - Certified Kubernetes Administrator (CKA)
 - HashiCorp Certified: Terraform Associate
 - Claude Certified Architect – Foundations (CCA-F)
 
 ## Technical Skills
-- Cloud & DevOps: AWS, GCP, SAP BTP, Docker, Kubernetes, Terraform, Ansible, ArgoCD, Jenkins, Pulumi, Istio, Prometheus, Grafana
-- AI/ML: LangChain, LangGraph, Claude API, Mem0, ChromaDB, FastAPI
-- Languages: Python, Go, TypeScript, JavaScript, C, Bash
-- Databases: MongoDB, Redis, MySQL
-- Frontend: React, Next.js, Tailwind CSS, Framer Motion
-
-## Personal
-- Interests: Music, gaming, traveling, emerging tech
-- Goal: Stay updated across DevOps, AI, Security, Cloud
-- Believes in continuous learning as a life principle
+- Languages: Python, Go, Java, TypeScript, Bash, C
+- Cloud & infrastructure: AWS (EC2, S3, Lambda, RDS, IAM), GCP, SAP BTP (Cloud Foundry, Kyma), Kubernetes, Docker, Terraform, Ansible, Istio, Jenkins, CI/CD, Grafana
+- Agentic AI & GenAI: LangChain, LangGraph, multi-agent orchestration, RAG, prompt engineering, ChromaDB, Mem0, LLM APIs (Anthropic Claude, OpenAI, Google Gemini)
+- Databases: MongoDB, MySQL, Redis
+- Security: AES-256, OAuth 2.0/JWT, RBAC, mTLS, GDPR-compliant design, audit logging
+- Tools: Git, GitHub, VS Code, Postman
 
 ## Contact
+- Email: aryansin2468@gmail.com
 - GitHub: https://github.com/Aryansin1234
-- Portfolio: https://creative-portfolio-bay.vercel.app/`;
+- LinkedIn: https://www.linkedin.com/in/aryansingh1312
+`;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });

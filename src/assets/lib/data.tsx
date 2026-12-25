@@ -1,5 +1,3 @@
-import htmlicon from "../../assets/icons/htmlicon.svg";
-import cssicon from "../../assets/icons/cssicon.svg";
 import javascripticon from "../../assets/icons/javascripticon.svg";
 import reacticon from "../../assets/icons/reacticon.svg";
 import nodejsicon from "../../assets/icons/nodejsicon.svg";
@@ -9,6 +7,7 @@ import neurodetectimage from "../../assets/img/neurodetect.webp";
 import DevSphere from "../../assets/img/Dev Sphere.jpeg";
 import fusevaultimage from "../../assets/img/Fusevault.png";
 import inkdownimage from "../../assets/img/InkDown.png";
+import crewcover from "../../assets/img/crew-cover.svg";
 import nextjsiconwhite from "../../assets/icons/nextjsiconwhite.svg";
 import profilepicture from "../img/profile.jpg";
 import caricon from "../../assets/icons/car-icon.svg";
@@ -57,7 +56,7 @@ import istioicon from "../../assets/icons/istio-icon.svg";
 import Prometheusicon from "../../assets/icons/Prometheusicon.svg";
 
 
-import { GoHome, GoPerson, GoMail, GoStack, GoProject, GoBriefcase, GoStar } from "react-icons/go";
+import { GoHome, GoPerson, GoMail, GoStack, GoProject, GoBriefcase, GoStar, GoRocket } from "react-icons/go";
 import { FiAward } from "react-icons/fi";
 import { FiGithub, FiLink, FiLinkedin, FiMail, FiFileText } from "react-icons/fi";
 
@@ -68,15 +67,16 @@ export const headerIntroData = {
     ja: "こんにちは、Aryanです",
   },
   subtitle: {
-    de: "DevOps & Agentic AI Engineer",
-    en: "DevOps & Agentic AI Engineer",
-    ja: "DevOps & エージェントAIエンジニア",
+    de: "Forward Deployed Engineer · Agentic AI",
+    en: "Forward Deployed Engineer · Agentic AI",
+    ja: "フォワードデプロイドエンジニア · エージェントAI",
   },
   description: {
-    de: "Ich bin Aryan Singh, STAR Scholar bei SAP Labs India und M.Tech-Student an der BITS Pilani. Ich baue produktionsreife Systeme an der Schnittstelle von Cloud-Infrastruktur und Agentic AI — von LangGraph-basierten Multi-Agenten-Plattformen bis hin zu Kubernetes-nativen Deployments auf SAP BTP. Ich gehe über oberflächliche Tool-Nutzung hinaus und verstehe Systeme auf fundamentaler Ebene.",
-    en: "I'm Aryan Singh, STAR Scholar at SAP Labs India and M.Tech student at BITS Pilani. I build production systems at the intersection of cloud infrastructure and agentic AI — from LangGraph-based multi-agent platforms to Kubernetes-native deployments on SAP BTP. I go beyond surface-level tool usage to understand systems at a fundamental level.",
-    ja: "SAP Labs IndiaのSTARスカラーであり、BITSピラニのM.Tech生のAryan Singhです。クラウドインフラとエージェントAIの交差点でプロダクションシステムを構築しています。LangGraphベースのマルチエージェントプラットフォームからSAP BTP上のKubernetesネイティブデプロイまで、表面的なツール利用を超えてシステムを根本から理解します。",
+    de: "Ich bin Aryan Singh, STAR Scholar bei SAP Labs India und M.Tech-Student (Software Engineering) an der BITS Pilani. Ich baue Produktionssysteme an der Schnittstelle von Cloud-Infrastruktur und Agentic AI – mit Praxis in Multi-Cloud (AWS, GCP, SAP BTP Cloud Foundry & Kyma), Kubernetes und CI/CD sowie wachsender Tiefe in LangGraph-Multi-Agenten-Orchestrierung, RAG und LLM-Systemen. Heute im AI Learning Enablement Team, wo ich Teams RAG, Joule und Claude Code näherbringe und die Tools dahinter baue. Ich gehe über oberflächliche Tool-Nutzung hinaus – vom verschlüsselten Dateisystem in C bis zur Kubernetes-nativen Sicherheitshärtung.",
+    en: "I'm Aryan Singh, STAR Scholar at SAP Labs India and an M.Tech (Software Engineering) student at BITS Pilani. I build production systems at the intersection of cloud infrastructure and agentic AI, with hands-on multi-cloud experience (AWS, GCP, SAP BTP Cloud Foundry & Kyma), Kubernetes and CI/CD, and growing depth in LangGraph multi-agent orchestration, RAG and LLM systems. Today I'm on the AI Learning Enablement team, teaching internal teams RAG, Joule and Claude Code and building the tools behind it. I go beyond surface-level tool usage, from writing an encrypted filesystem in C to designing Kubernetes-native security hardening.",
+    ja: "SAP Labs IndiaのSTARスカラーで、BITSピラニのM.Tech（ソフトウェア工学）在学中のAryan Singhです。クラウド基盤とエージェントAIの交差点で本番システムを構築しています。マルチクラウド（AWS、GCP、SAP BTP Cloud Foundry & Kyma）、Kubernetes、CI/CDの実務経験に加え、LangGraphによるマルチエージェント、RAG、LLMシステムを深めています。現在はAIラーニング推進チームで、RAG・Joule・Claude Codeを社内に教え、その裏側のツールを作っています。C言語の暗号化ファイルシステムからKubernetesネイティブのセキュリティ強化まで、表面的なツール利用を超えて理解します。",
   },
+
   buttons: [
     {
       name: "Contact",
@@ -106,19 +106,21 @@ export const projectsData = [
   {
     title: "InkDown",
     description:
-      "Entwicklung eines selbst gehosteten Markdown-zu-Dokument-Konverters mit einer zweistufigen Pipeline: ein remark-AST-basierter Smart Analyzer normalisiert Überschriftenhierarchien, erkennt ASCII-Art und fügt Seitenumbrüche ein — anschließend rendert Puppeteer pixel-perfekte PDFs via Headless Chrome und Pandoc generiert native Word-Dokumente mit echten Überschrift-Stilen. Vollständig lokale Ausführung mit REST-API, CLI und Live-Preview-Web-UI.",
+      "Open-Source-Engine, die Markdown in produktionsreife PDFs, Word-Dokumente, EPUB-E-Books, eigenständiges HTML und Reveal.js-Slides umwandelt – mit vollem Mermaid-Diagramm- und KaTeX-Mathe-Rendering. Ausgeliefert als lokale Web-App, CLI, REST-Microservice und VS-Code-Erweiterung, alles zu 100 % lokal und ohne Telemetrie.",
     description_EN:
-      "Built a self-hosted Markdown-to-document converter with a two-stage pipeline: a remark AST-based Smart Analyzer normalizes heading hierarchy, detects ASCII art, and inserts page breaks — then Puppeteer renders pixel-perfect PDFs via headless Chrome while Pandoc generates native Word documents with real heading styles. Fully local execution with a REST API, CLI, and live-preview web UI.",
+      "An open-source engine that converts Markdown into production-quality PDFs, Word documents, EPUB e-books, self-contained HTML and Reveal.js slide decks, with full Mermaid diagram and KaTeX math rendering. Shipped as a local web app, CLI, REST microservice and VS Code extension, all running 100% locally with no telemetry.",
     description_JA:
-      "remark ASTベースのスマートアナライザーが見出し階層を正規化しASCIIアートを検出する2段パイプラインを持つ自己ホスト型Markdownドキュメント変換ツールを構築。PuppeteerによるヘッドレスChromeでのPDF生成とPandocによるWordドキュメント生成を実現。REST API、CLI、ライブプレビューWebUI付き。",
+      "MarkdownをPDF、Word、EPUB電子書籍、単体HTML、Reveal.jsスライドへ変換するオープンソースエンジン。MermaidとKaTeXを完全サポート。ローカルWebアプリ、CLI、RESTマイクロサービス、VS Code拡張として提供し、すべて100%ローカル・テレメトリなしで動作。",
     technologies: [
+      { name: "TypeScript", icon: typescripticon },
       { name: "Node.js", icon: nodejsicon },
       { name: "Express", icon: expressiconwhite },
-      { name: "JavaScript", icon: javascripticon },
       { name: "Puppeteer", icon: puppeteericon },
+      { name: "JavaScript", icon: javascripticon },
     ],
     image: inkdownimage,
     deploymenturl: "",
+    marketplaceurl: "https://marketplace.visualstudio.com/items?itemName=inkdown.inkdown-vscode",
     githuburl: "https://github.com/Aryansin1234/InkDown",
     githubicon: FiGithub,
     deploymenticon: FiLink,
@@ -132,11 +134,11 @@ export const projectsData = [
   {
     title: "FuseVault",
     description:
-      "Entwicklung eines verschlüsselten FUSE-Dateisystems in C mit transparenter AES-256-CBC-Verschlüsselung pro Datei und Argon2id-Schlüsselableitung. Implementierung einer manipulationssicheren SHA-256-Hash-Chain-Audit-Log, sicherer Speicherverwaltung mit mlock() und OPENSSL_cleanse() sowie einer interaktiven TUI mit Echtzeit-Animationen, die vollständig in Docker containerisiert ist.",
+      "Ein FUSE-basiertes verschlüsseltes Dateisystem, von Grund auf in C gebaut: Jede Datei wird beim Schreiben transparent mit AES-256-CBC verschlüsselt, mit Argon2id-Schlüsselableitung und einem Envelope-Encryption-Modell im Stil von AWS KMS. Ein SHA-256-hash-verkettetes Audit-Log erkennt Manipulationen, und mlock()/OPENSSL_cleanse() sorgen dafür, dass Schlüssel nie im Swap landen.",
     description_EN:
-      "Built a custom encrypted FUSE filesystem in C with transparent per-file AES-256-CBC envelope encryption and Argon2id key derivation. Implemented a tamper-evident SHA-256 hash-chained audit log, secure memory management with mlock() and OPENSSL_cleanse(), and an interactive animated TUI — fully containerized in Docker.",
+      "A FUSE-based encrypted filesystem built from scratch in C that transparently AES-256-CBC encrypts every file on write, using Argon2id key derivation and an AWS KMS-style envelope encryption model. A SHA-256 hash-chained audit log detects tampering, and mlock()/OPENSSL_cleanse() keep encryption keys out of swap memory.",
     description_JA:
-      "C言語でカスタム暗号化FUSEファイルシステムを構築。ファイルごとのAES-256-CBC暗号化とArgon2idキー導出を実装。改ざん検知SHA-256ハッシュチェーン監査ログ、mlock()とOPENSSL_cleanse()によるセキュアメモリ管理、インタラクティブTUIをDocker上に完全コンテナ化。",
+      "C言語でゼロから構築したFUSEベースの暗号化ファイルシステム。書き込み時に全ファイルをAES-256-CBCで透過的に暗号化し、Argon2idによる鍵導出とAWS KMS風のエンベロープ暗号化を採用。SHA-256ハッシュチェーンの監査ログで改ざんを検知し、mlock()/OPENSSL_cleanse()で鍵がスワップに残らないようにしています。",
     technologies: [
       { name: "C", icon: cicon },
       { name: "Bash", icon: bashicon },
@@ -158,21 +160,18 @@ export const projectsData = [
   {
     title: "Neuro Detect",
     description:
-      "Entwicklung einer Dockerized Flask-Anwendung zur Hirntumorerkennung mit EfficientNetB3 und Bereitstellung auf einer Cloud-Plattform mit Kubernetes für skalierbares Containermanagement. Automatisierte Infrastrukturbereitstellung mit Terraform und Einrichtung einer Jenkins CI/CD-Pipeline für eine nahtlose Bereitstellung.",
+      "Veröffentlichtes Forschungsprojekt: ein Deep-Learning-Modell zur Hirntumorerkennung mit Transfer Learning, integriert in ein webbasiertes MRT-Analysetool. Dockerisiert und auf AWS EC2 bereitgestellt, mit Terraform und Bash für die automatisierte Provisionierung. Vorgestellt auf der FTNCT-06 (Dezember 2024).",
     description_EN:
-      "Developed a Dockerized Flask application for brain tumor detection using EfficientNetB3 and deployed it on a cloud platform with Kubernetes for scalable container management. Automated infrastructure provisioning with Terraform and set up a Jenkins CI/CD pipeline for seamless deployment.",
+      "A published research project: a deep-learning model for brain tumour detection using transfer learning, integrated into a web-based MRI analysis tool. Dockerised and deployed on AWS EC2, with Terraform and Bash for automated provisioning. Presented at FTNCT-06 in December 2024.",
     description_JA:
-      "EfficientNetB3を使用した脳腫瘍検出のDockerized Flaskアプリを開発し、Kubernetesでスケーラブルなコンテナ管理を実現。Terraformでインフラ自動化、JenkinsによるCI/CDパイプラインを構築してクラウドにデプロイ。",
+      "論文として発表した研究プロジェクト。転移学習による脳腫瘍検出のディープラーニングモデルを、WebベースのMRI解析ツールに統合。Docker化してAWS EC2にデプロイし、TerraformとBashでプロビジョニングを自動化。2024年12月のFTNCT-06で発表。",
     technologies: [
-      { name: "Html", icon: htmlicon },
-      { name: "CSS", icon: cssicon },
-      { name: "JavaScript", icon: javascripticon },
-      { name: "Bash", icon: bashicon},
-      { name: "AWS", icon: awsiconwhite },
-      { name: "Terraform", icon: terraformicon },
-      { name: "Jenkins", icon: jenkinsicon },
-      { name: "Docker", icon: dockericon },
       { name: "Python", icon: pythonicon },
+      { name: "Docker", icon: dockericon },
+      { name: "Terraform", icon: terraformicon },
+      { name: "AWS", icon: awsiconwhite },
+      { name: "Bash", icon: bashicon },
+      { name: "JavaScript", icon: javascripticon },
     ],
     image: neurodetectimage,
     deploymenturl: "https://neurodetect.devopsjourney.tech/",
@@ -221,20 +220,21 @@ export const projectsData = [
   {
     title: "CREW — Multi-Agent AI Coding Platform",
     description:
-      "Entwicklung einer selbst gehosteten Multi-Agenten-Coding-Plattform mit einem LangGraph-basierten ORACLE-Routing-Layer, der Aufgaben an 6 spezialisierte Agenten (Architect, Backend, Security, DevOps, QA, UI) mit Echtzeit-Token-Streaming verteilt. ChromaDB-basierter semantischer Wissensgraph für Codebase-Retrieval mit 8k–12k-Token-Budget-Engine, Langzeitgedächtnis (Mem0) und einem Human-in-the-Loop-Approval-Gate vor jedem GitHub-Push.",
+      "Eine selbst gehostete Multi-Agenten-Coding-Plattform: Ein LangGraph-basierter ORACLE-Routing-Layer verteilt Aufgaben an 6 spezialisierte Agenten (Architect, Backend, Security, DevOps, QA, UI), die parallel mit Echtzeit-Token-Streaming laufen. Ein ChromaDB-Wissensgraph liefert Codebase-Kontext mit 8k–12k-Token-Budget und Cosine-Ranking, Mem0 gibt den Agenten ein Langzeitgedächtnis, und ein Human-in-the-Loop-Gate prüft alles, bevor Code GitHub erreicht.",
     description_EN:
-      "Built a self-hosted multi-agent coding platform with a LangGraph-based ORACLE routing layer dispatching tasks across 6 specialized agents (Architect, Backend, Security, DevOps, QA, UI) with real-time token streaming. ChromaDB semantic knowledge graph for codebase retrieval with an 8k–12k token budget engine, long-term agent memory via Mem0, and a human-in-the-loop approval gate before any code reaches GitHub.",
+      "A self-hosted multi-agent coding platform. A LangGraph-based ORACLE routing layer dispatches tasks across 6 specialised agents (Architect, Backend, Security, DevOps, QA, UI) running in parallel with real-time token streaming. A ChromaDB knowledge graph serves codebase context with an 8k–12k token budget and cosine-ranked selection, Mem0 gives the agents long-term memory, and a human-in-the-loop approval gate checks everything before code reaches GitHub.",
     description_JA:
-      "LangGraphベースのORACLEルーティングレイヤーで6つの専門エージェント（Architect、Backend、Security、DevOps、QA、UI）にタスクをリアルタイムトークンストリーミングで分配する自己ホスト型マルチエージェントコーディングプラットフォームを構築。ChromaDBセマンティック知識グラフ、8k〜12kトークン予算エンジン、Mem0による長期エージェントメモリ、GitHubプッシュ前のHuman-in-the-Loopゲートを実装。",
+      "セルフホスト型のマルチエージェント・コーディング基盤。LangGraphベースのORACLEルーティング層が6つの専門エージェント（Architect、Backend、Security、DevOps、QA、UI）にタスクを分配し、リアルタイムのトークンストリーミングで並列実行。ChromaDBの知識グラフが8k〜12kトークン予算とコサイン類似度で文脈を選び、Mem0が長期記憶を担い、GitHubに届く前に人間の承認ゲートを通します。",
     technologies: [
       { name: "Python", icon: pythonicon },
-      { name: "FastAPI", icon: expressiconwhite },
+      { name: "FastAPI", icon: fastapiicon },
+      { name: "LangGraph", icon: langgraphicon },
+      { name: "ChromaDB", icon: chromadbicon },
+      { name: "Claude", icon: claudeicon },
+      { name: "Mem0", icon: mem0icon },
       { name: "Next.js", icon: nextjsiconwhite },
-      { name: "TypeScript", icon: typescripticon },
-      { name: "MongoDB", icon: mongodbicon },
-      { name: "Redis", icon: redisicon },
     ],
-    image: fusevaultimage,
+    image: crewcover,
     deploymenturl: "",
     githuburl: "https://github.com/Aryansin1234",
     githubicon: FiGithub,
@@ -375,14 +375,15 @@ export const skillsDataAI = [
 
 
 export const navLinks = [
-  { de: "Startseite",  en: "Home",           ja: "ホーム",       hash: "#home",          icon: GoHome },
-  { de: "Fähigkeiten", en: "Skills",          ja: "スキル",       hash: "#skills",        icon: GoStack },
-  { de: "Projekte",    en: "Projects",        ja: "プロジェクト", hash: "#projects",      icon: GoProject },
-  { de: "Über mich",   en: "About me",        ja: "自己紹介",     hash: "#about-me",      icon: GoPerson },
-  { de: "Erfahrung",   en: "Experience",      ja: "経験",         hash: "#experience",    icon: GoBriefcase },
-  { de: "Zertifikate", en: "Certifications",  ja: "資格",         hash: "#certifications",icon: FiAward },
-  { de: "Rückmeldung", en: "Feedback",        ja: "フィードバック",hash: "#feedback",     icon: GoStar },
-  { de: "Kontakt",     en: "Contact",         ja: "お問い合わせ", hash: "#contact",       icon: GoMail },
+  { de: "Start",       en: "Home",           ja: "ホーム",         hash: "#home",           icon: GoHome,      nav: false },
+  { de: "Über mich",   en: "About",          ja: "自己紹介",       hash: "#about",          icon: GoPerson,    nav: true },
+  { de: "Ansatz",      en: "Approach",       ja: "アプローチ",     hash: "#approach",       icon: GoRocket,    nav: true },
+  { de: "Projekte",    en: "Work",           ja: "プロジェクト",   hash: "#work",           icon: GoProject,   nav: true },
+  { de: "Erfahrung",   en: "Experience",     ja: "経験",           hash: "#experience",     icon: GoBriefcase, nav: true },
+  { de: "Stack",       en: "Stack",          ja: "スキル",         hash: "#stack",          icon: GoStack,     nav: true },
+  { de: "Zertifikate", en: "Certifications", ja: "資格",           hash: "#certifications", icon: FiAward,     nav: false },
+  { de: "Stimmen",     en: "Voices",         ja: "フィードバック", hash: "#voices",         icon: GoStar,      nav: false },
+  { de: "Kontakt",     en: "Contact",        ja: "お問い合わせ",   hash: "#contact",        icon: GoMail,      nav: true },
 ] as const;
 
 export const FooterLinks: never[] = [];
@@ -454,53 +455,53 @@ export const aboutMeData = {
   description_JA: "私についてのコードスニペット",
   paragraphs_DE: [
     {
-      title: "Meine Freizeit-Leidenschaften",
-      description: "Wenn ich nicht code, verbringe ich meine Zeit gerne mit Musik hören, Gaming, Reisen und dem Erkunden neuer Technologien. Diese vielfältigen Interessen halten meinen Geist frisch und inspiriert für neue kreative Lösungen.",
-      icon: caricon,
-    },
-    {
-      title: "Meine technologischen Ziele",
-      description: "Mein Lebensziel ist es, in der Technologiebranche stets auf dem neuesten Stand zu bleiben – sei es in DevOps, KI, Sicherheit oder Cloud-Computing. Ich strebe danach, mich kontinuierlich mit Themen zu beschäftigen, die meine Begeisterung und Motivation fördern.",
+      title: "Erst verstehen, dann benutzen",
+      description: "Vom verschlüsselten Dateisystem in C bis zu gehärteten Pods auf Kyma gehe ich eine Ebene tiefer als die Doku eines Tools, damit ich es auch um 2 Uhr nachts debuggen kann.",
       icon: hardwareicon,
     },
     {
-      title: "Kontinuierliches Lernen als Lebensprinzip",
-      description: "Ich glaube fest daran, dass Wachstum durch ständiges Lernen entsteht. Jeden Tag widme ich Zeit dem Erwerb neuer Fähigkeiten oder der Vertiefung bestehender Kenntnisse. Diese Lernreise ist nicht nur beruflich wertvoll, sondern bereichert auch mein persönliches Leben.",
+      title: "Ich lehre, was ich ausliefere",
+      description: "Im AI Learning Enablement Team von SAP mache ich aus dem, was ich baue, Sessions zu RAG, Joule und Claude Code, damit ganze Teams es nutzen können und nicht nur ich.",
       icon: travelicon,
+    },
+    {
+      title: "Abseits der Tastatur",
+      description: "Musik, Gaming, Reisen und eine stetig wachsende Liste neugieriger Dinge, die ich als Nächstes lernen will. Daraus kommen die meisten neuen Ideen.",
+      icon: caricon,
     },
   ],
   paragraphs_EN: [
     {
-      title: "My Leisure Passions",
-      description: "When I'm not coding, I love listening to music, gaming, traveling, and learning about emerging technologies and curious stuff. These diverse interests keep my mind fresh and inspired for new creative solutions.",
-      icon: caricon,
-    },
-    {
-      title: "My Tech Goals",
-      description: "My goal in life is to keep myself updated in the tech field, whether in DevOps, AI, Security, or Cloud. I want to keep engaging myself in areas that drive my willingness and motivation.",
+      title: "I understand it before I use it",
+      description: "From writing an encrypted filesystem in C to hardening pods on Kyma, I go one layer deeper than a tool's docs, so I can still debug it at 2am.",
       icon: hardwareicon,
     },
     {
-      title: "Continuous Learning as a Life Principle",
-      description: "I firmly believe that growth comes through constant learning. Each day, I dedicate time to acquiring new skills or deepening existing knowledge. This journey of learning is not only valuable professionally but enriches my personal life as well.",
+      title: "I teach what I ship",
+      description: "On SAP's AI Learning Enablement team I turn what I build into sessions on RAG, Joule and Claude Code, so whole teams can use it, not just me.",
       icon: travelicon,
+    },
+    {
+      title: "Off the keyboard",
+      description: "Music, gaming, travel and a running list of curious things to learn next. That's where most of the new ideas come from.",
+      icon: caricon,
     },
   ],
   paragraphs_JA: [
     {
-      title: "趣味と情熱",
-      description: "コーディング以外の時間は、音楽鑑賞、ゲーム、旅行、新技術の探求を楽しんでいます。これらの多様な趣味が、新しい創造的解決策へのインスピレーションを与えてくれます。",
-      icon: caricon,
-    },
-    {
-      title: "技術的な目標",
-      description: "DevOps、AI、セキュリティ、クラウドなど、テクノロジー分野で常に最新の知識を持ち続けることが私の目標です。自分の熱意とモチベーションを高める分野に継続的に取り組んでいきたいと思っています。",
+      title: "使う前に理解する",
+      description: "C言語の暗号化ファイルシステムからKyma上のPod堅牢化まで、ツールのドキュメントより一段深く理解し、深夜2時でもデバッグできるようにしています。",
       icon: hardwareicon,
     },
     {
-      title: "継続的な学習を人生の原則として",
-      description: "成長は絶え間ない学習から生まれると強く信じています。毎日、新しいスキルの習得や既存の知識の深化に時間を費やしています。この学習の旅は、職業的にも個人的にも人生を豊かにしてくれます。",
+      title: "出荷したものを教える",
+      description: "SAPのAIラーニング推進チームでは、自分が作ったものをRAG・Joule・Claude Codeのセッションにし、自分だけでなくチーム全体が使えるようにしています。",
       icon: travelicon,
+    },
+    {
+      title: "キーボードを離れて",
+      description: "音楽、ゲーム、旅行、そして次に学びたい好奇心のリスト。新しいアイデアの多くはそこから生まれます。",
+      icon: caricon,
     },
   ],
 };

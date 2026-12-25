@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#0a0b0c" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Aryan Singh" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta
       name="description"
-      content="Alpay Celik, ein erfahrener Fullstack Webentwickler, präsentiert seine neuesten Projekte, die mit dem MERN-Stack entwickelt wurden."
+      content="Aryan Singh — Forward Deployed Engineer building agentic AI systems and shipping them to production on cloud-native infrastructure."
     />
-    <title>Aryan Singh | Devops & Cloud Enthusiast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || "dark";
+          document.documentElement.classList.remove("dark", "light");
+          document.documentElement.classList.add(t);
+        } catch (e) {}
+      })();
+    </script>
+    <title>Aryan Singh — Forward Deployed Engineer · Agentic AI</title>
   </head>
   <body>
     <div id="root"></div>

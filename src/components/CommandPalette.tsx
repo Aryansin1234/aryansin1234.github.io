@@ -9,29 +9,10 @@ import { navLinks, projectsData, sideBarLeftSocials } from "../assets/lib/data";
 import { slugify } from "../assets/lib/slug";
 import { useLanguage } from "../context/language-context";
 import { useTheme } from "../context/theme-context";
-import { useRegion } from "../context/region-context";
 
-/* ── Region accent palette ───────────────────────────────────────────── */
-const REGION_ACCENT: Record<string, { dark: string; light: string }> = {
-  default: { dark: "#ff6a3d", light: "#ea580c" },
-  sakura:  { dark: "#ff4d8a", light: "#d91b5c" },
-  nordic:  { dark: "#00d4c8", light: "#0d9488" },
-  alpine:  { dark: "#4a9eff", light: "#2563eb" },
-};
-
-const REGION_GLOW_DARK: Record<string, string> = {
-  default: "rgba(255,106,61,0.30)",
-  sakura:  "rgba(255,77,138,0.30)",
-  nordic:  "rgba(0,212,200,0.28)",
-  alpine:  "rgba(74,158,255,0.28)",
-};
-
-const REGION_GLOW_LIGHT: Record<string, string> = {
-  default: "rgba(234,88,12,0.12)",
-  sakura:  "rgba(217,27,92,0.12)",
-  nordic:  "rgba(13,148,136,0.10)",
-  alpine:  "rgba(37,99,235,0.12)",
-};
+/* ── Accent palette ─────────────────────────────────────────────────── */
+const ACCENT = { dark: "#d6b47a", light: "#8a6a2f" };
+const GLOW = { dark: "rgba(214,180,122,0.16)", light: "rgba(138,106,47,0.10)" };
 
 /* ── Types ───────────────────────────────────────────────────────────── */
 type Group = "navigation" | "projects" | "actions" | "social";
@@ -65,12 +46,9 @@ const CommandPalette: React.FC = () => {
   const navigate = useNavigate();
   const { t, toggleLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const { region } = useRegion();
 
-  const glow   = theme === "dark"
-    ? REGION_GLOW_DARK[region]  ?? REGION_GLOW_DARK.default
-    : REGION_GLOW_LIGHT[region] ?? REGION_GLOW_LIGHT.default;
-  const accent = (REGION_ACCENT[region] ?? REGION_ACCENT.default)[theme === "dark" ? "dark" : "light"];
+  const glow   = GLOW[theme === "dark" ? "dark" : "light"];
+  const accent = ACCENT[theme === "dark" ? "dark" : "light"];
 
   /* ── Keyboard listener ── */
   useEffect(() => {
@@ -216,7 +194,7 @@ const CommandPalette: React.FC = () => {
           transition={{ duration: 0.16 }}
           className="fixed inset-0 z-[10000] flex items-start justify-center pt-[10vh] px-6"
           style={{
-            background:     theme === "dark" ? "rgba(0,0,0,0.65)" : "rgba(15,15,30,0.35)",
+            background:     theme === "dark" ? "rgba(0,0,0,0.65)" : "rgba(12,13,14,0.35)",
             backdropFilter: "blur(6px)",
           }}
           onClick={() => setOpen(false)}
@@ -230,7 +208,7 @@ const CommandPalette: React.FC = () => {
             className="w-full max-w-[58rem] rounded-2xl overflow-hidden"
             style={{
               background:  theme === "dark"
-                ? "rgba(15, 18, 32, 0.96)"
+                ? "rgba(17, 19, 21, 0.96)"
                 : "rgba(255, 255, 255, 0.98)",
               border:      `1px solid ${theme === "dark" ? `${accent}28` : `${accent}30`}`,
               backdropFilter: "blur(20px)",
@@ -260,7 +238,7 @@ const CommandPalette: React.FC = () => {
                 style={{
                   outline:          "none",
                   boxShadow:        "none",
-                  color:            theme === "dark" ? "#f0eeff" : "#1a1a2e",
+                  color:            theme === "dark" ? "#edebe6" : "#0c0d0e",
                   caretColor:       accent,
                 }}
               />
@@ -280,7 +258,7 @@ const CommandPalette: React.FC = () => {
             {/* ── Results ── */}
             <div ref={listRef} className="max-h-[55vh] overflow-y-auto py-2">
               {flatFiltered.length === 0 ? (
-                <div className="flex flex-col items-center gap-3 py-14" style={{ color: theme === "dark" ? "#a8a8c8" : "#6b6b8a" }}>
+                <div className="flex flex-col items-center gap-3 py-14" style={{ color: theme === "dark" ? "#a3a6ab" : "#6b6f75" }}>
                   <FiSearch size={28} className="opacity-40" />
                   <p className="!m-0 text-lg">
                     {t({ de: "Keine Ergebnisse", en: "No results found", ja: "結果がありません" })}
@@ -306,8 +284,8 @@ const CommandPalette: React.FC = () => {
                         const myIdx = flatIdx++;
                         const isActive = cursor === myIdx;
                         const Icon = item.icon;
-                        const textPrimary   = theme === "dark" ? "#f0eeff" : "#1a1a2e";
-                        const textSecondary = theme === "dark" ? "#a8a8c8" : "#4a4a6a";
+                        const textPrimary   = theme === "dark" ? "#edebe6" : "#0c0d0e";
+                        const textSecondary = theme === "dark" ? "#a3a6ab" : "#4a4d52";
                         return (
                           <motion.button
                             key={item.id}
@@ -374,7 +352,7 @@ const CommandPalette: React.FC = () => {
               className="flex items-center gap-5 px-5 py-3 border-t text-xs font-mono"
               style={{
                 borderColor: theme === "dark" ? `${accent}18` : `${accent}15`,
-                color:       theme === "dark" ? "#a8a8c8" : "#6b6b8a",
+                color:       theme === "dark" ? "#a3a6ab" : "#6b6f75",
               }}
             >
               {[

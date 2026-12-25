@@ -1,196 +1,144 @@
-"use client";
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { RiArrowDropRightFill } from "react-icons/ri";
-import { FiChevronDown } from "react-icons/fi";
+import React, { useLayoutEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
+import { experience, education, publication } from "../assets/lib/experienceData";
 import { useLanguage } from "../context/language-context";
-import { useSectionInView } from "../assets/lib/hooks";
-import { companies, companiesInfo } from "../assets/lib/experienceData";
-import { experienceData } from "../assets/lib/data";
+import { gsap } from "../lib/smooth";
+import { SectionHead, useReveal } from "./ui/primitives";
 
-// Collapsible role item for mobile
-function RoleItem({ role }: { role: string }) {
-  const [expanded, setExpanded] = useState(false);
-  return (
-    <li className="flex items-start gap-1">
-      <RiArrowDropRightFill size={24} className="text-[--orange] flex-shrink-0 mt-1" />
-      <div className="flex-1 min-w-0">
-        <p
-          className="text-2xl text-[--text-primary] leading-relaxed"
-          style={expanded ? {} : {
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical" as const,
-            overflow: "hidden",
-          }}
-        >
-          {role}
-        </p>
-        <button
-          onClick={() => setExpanded(v => !v)}
-          className="mt-1 flex items-center gap-1 text-[--orange] text-lg font-semibold"
-          style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
-        >
-          <FiChevronDown
-            size={16}
-            style={{ transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}
-          />
-          {expanded ? "Show less" : "Read more"}
-        </button>
-      </div>
-    </li>
-  );
-}
+/* highlights shown per role before "Show more" */
+const VISIBLE = 4;
 
-const Experience = () => {
-  const [tab, setTab] = useState<number>(0);
-  const [direction, setDirection] = useState<string>("right");
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const animationReference = useRef<HTMLDivElement>(null);
+const Experience: React.FC = () => {
+  const { t, language } = useLanguage();
+  const ref = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<Record<number, boolean>>({});
+  useReveal(ref, [language]);
 
-  const { ref } = useSectionInView("Experience");
-  const { language, t } = useLanguage();
-
-  const { scrollYProgress } = useScroll({
-    target: animationReference,
-    offset: ["0 1", "1.33 1"],
-  });
-
-  const scaleProgess = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-  const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
-
-  const handleTabClick = (id: number) => {
-    setDirection(id > tab ? "right" : "left");
-    setTab(id);
-    scrollContainer(id);
-  };
-
-  const scrollContainer = (id: number) => {
-    if (containerRef.current) {
-      const container = containerRef.current;
-      const selectedTab = container.children[id] as HTMLElement;
-      const containerWidth = container.clientWidth;
-      const selectedTabOffsetLeft = selectedTab.offsetLeft;
-      const selectedTabWidth = selectedTab.clientWidth;
-
-      container.scroll({
-        left: selectedTabOffsetLeft - containerWidth / 2 + selectedTabWidth / 2,
-        behavior: "smooth",
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".xp-list").forEach((list) => {
+        gsap.fromTo(
+          list.querySelector(".xp-line-fill"),
+          { scaleY: 0 },
+          { scaleY: 1, ease: "none", scrollTrigger: { trigger: list, start: "top 70%", end: "bottom 60%", scrub: true } },
+        );
       });
-    }
-  };
-
-  const handleResize = () => {
-    setIsMobile(window.innerWidth < 1024);
-  };
-
-  useEffect(() => {
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const mobileVariants = {
-    hidden: (dir: string) => ({ opacity: 0, x: dir === "right" ? 100 : -100 }),
-    visible: { opacity: 1, x: 0 },
-    exit: (dir: string) => ({ opacity: 0, x: dir === "right" ? -100 : 100 }),
-  };
-
-  const desktopVariants = {
-    hidden: (dir: string) => ({ opacity: 0, y: dir === "right" ? 100 : -100 }),
-    visible: { opacity: 1, y: 0 },
-    exit: (dir: string) => ({ opacity: 0, y: dir === "right" ? -100 : 100 }),
-  };
-
-  const variants = isMobile ? mobileVariants : desktopVariants;
-  const roles = language === "DE"
-    ? companiesInfo[tab].roles_DE
-    : language === "JA"
-    ? companiesInfo[tab].roles_JA
-    : companiesInfo[tab].roles;
+      const desktop = window.matchMedia("(min-width: 1024px)").matches;
+      gsap.utils.toArray<HTMLElement>(".xp-item").forEach((el) => {
+        gsap.fromTo(
+          el,
+          // on phones every highlight stays fully readable; desktop dims the ones not reached yet
+          { opacity: desktop ? 0.25 : 1 },
+          {
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 78%",
+              end: "top 50%",
+              scrub: true,
+              onEnter: () => el.classList.add("is-lit"),
+              onLeaveBack: () => el.classList.remove("is-lit"),
+            },
+          },
+        );
+      });
+    }, ref);
+    return () => ctx.revert();
+  }, [language, open]);
 
   return (
-    <section
-      className="relative experience-section max-lg:p-16 max-sm:px-3 max-sm:py-4"
-      id="experience"
-      ref={ref}
-    >
-      <div className="title-container flex flex-col justify-center items-center p-32 w-1/2 gap-6 min-[1921px]:px-[55rem] max-lg:p-0 max-lg:w-full max-lg:items-start max-lg:py-16 max-sm:py-6 max-sm:px-4">
-        <motion.div
-          ref={animationReference}
-          style={{ scale: scaleProgess, opacity: opacityProgess }}
-        >
-          <p className="font-black mb-6">
-            <span className="text-[--orange]">&lt;</span>
-            {t({ de: experienceData.title, en: experienceData.title_EN, ja: experienceData.title_JA })}
-            <span className="text-[--orange]">/&gt;</span>
-          </p>
-          <h2>
-            {t({ de: experienceData.description, en: experienceData.description_EN, ja: experienceData.description_JA })}
-          </h2>
-        </motion.div>
-      </div>
+    <section id="experience" ref={ref} className="section experience">
+      <div className="wrap">
+        <SectionHead
+          index="04"
+          label={t({ en: "Experience", de: "Erfahrung", ja: "経験" })}
+          title={t({ en: "Where I've been *deployed.*", de: "Wo ich *im Einsatz* war.", ja: "これまでの*現場*" })}
+        />
 
-      <div className="flex flex-col gap-10 lg:flex-row justify-center items-start max-lg:gap-16 max-sm:gap-4 px-32 md:px-16 max-lg:px-0 min-[1921px]:px-[45rem]">
-        {/* Company Tabs */}
-        <div
-          ref={containerRef}
-          className="flex lg:flex-col overflow-x-scroll no-scrollbar w-full lg:w-[30%] glass-card rounded-2xl shadow-lg max-sm:w-[calc(100%-2rem)] max-sm:mx-auto"
-        >
-          {companies.map((company, id) => (
-            <div
-              key={id}
-              onClick={() => handleTabClick(id)}
-              className={`cursor-pointer font-bold px-6 py-5 max-sm:px-4 max-sm:py-3 w-full transition-all duration-300 text-xl max-sm:text-base whitespace-nowrap
-              ${
-                tab === id
-                  ? "bg-[#FBEDDD] text-[--orange] border-l-[4px] border-[--orange] -ml-[2px]"
-                  : "hover:bg-[#FBEDDD]/30 text-[--text-primary]"
-              }`}
-            >
-              {company}
+        <div className="xp-roles">
+          {experience.map((role, ri) => (
+            <div className="xp" key={ri}>
+              <aside className="xp-side">
+                <div className={`xp-card ${role.current ? "is-current" : ""}`} data-reveal>
+                  <span className="mono xp-when">
+                    {role.current && <span className="status-dot" />}
+                    {t(role.duration)} <span className="xp-months">· {role.months}</span>
+                  </span>
+                  <h3 className="xp-company">{role.company}</h3>
+                  <p className="xp-role">{t(role.title)}</p>
+                  <p className="xp-team">{t(role.team)}</p>
+                  <p className="xp-summary">{t(role.summary)}</p>
+                  <p className="mono xp-loc">{t(role.location)}</p>
+                </div>
+              </aside>
+
+              <ol className="xp-list">
+                <span className="xp-line" aria-hidden="true">
+                  <span className="xp-line-fill" />
+                </span>
+                {role.items.slice(0, open[ri] ? undefined : VISIBLE).map((item, i) => (
+                  <li className="xp-item" key={item.name}>
+                    <span className="xp-node" aria-hidden="true" />
+                    <div className="xp-item-head">
+                      <span className="mono xp-idx">{String(i + 1).padStart(2, "0")}</span>
+                      <h4 className="xp-name">{item.name}</h4>
+                    </div>
+                    <p className="xp-text">{t(item.text)}</p>
+                    <ul className="chips">
+                      {item.tags.map((tag) => (
+                        <li className="chip" key={tag}>
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+                {role.items.length > VISIBLE && (
+                  <li className="xp-more-row">
+                    <button
+                      className={`xp-more ${open[ri] ? "is-open" : ""}`}
+                      onClick={() => setOpen((o) => ({ ...o, [ri]: !o[ri] }))}
+                      aria-expanded={!!open[ri]}
+                    >
+                      {open[ri]
+                        ? t({ en: "Show less", de: "Weniger anzeigen", ja: "閉じる" })
+                        : t({
+                            en: `Show ${role.items.length - VISIBLE} more`,
+                            de: `${role.items.length - VISIBLE} weitere anzeigen`,
+                            ja: `さらに${role.items.length - VISIBLE}件を表示`,
+                          })}
+                      <FiChevronDown />
+                    </button>
+                  </li>
+                )}
+              </ol>
             </div>
           ))}
         </div>
 
-        {/* Info Panel */}
-        <div className="w-full lg:w-[65%] min-h-48 glass-card p-8 max-sm:p-5 rounded-2xl shadow-lg cursor-default max-sm:w-[calc(100%-2rem)] max-sm:mx-auto">
-          <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-              key={tab}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              variants={variants}
-              custom={direction}
-              transition={{ duration: 0.5 }}
-              className="h-full"
-            >
-              <h3 className="text-3xl max-sm:text-xl font-bold text-[--text-primary]">
-                {language === "JA" ? companiesInfo[tab].title : language === "DE" ? companiesInfo[tab].title_DE : companiesInfo[tab].title}{" "}
-                <span className="text-[--orange]">@ {companiesInfo[tab].company}</span>
-              </h3>
-              <p className="text-xl max-sm:text-lg text-[--text-primary] mt-3 max-sm:mt-2">
-                {language === "DE" ? companiesInfo[tab].location_DE : language === "JA" ? companiesInfo[tab].location_JA : companiesInfo[tab].location}
-              </p>
-              <p className="mt-2 text-lg max-sm:text-base text-[--text-secondary]">
-                {language === "DE" ? companiesInfo[tab].duration_DE : language === "JA" ? companiesInfo[tab].duration_JA : companiesInfo[tab].duration}
-              </p>
-              <ul className="mt-8 max-sm:mt-4 space-y-6 max-sm:space-y-2 max-sm:pl-0">
-                {roles.map((role, index) => (
-                  isMobile
-                    ? <RoleItem key={index} role={role} />
-                    : (
-                      <li key={index} className="flex items-start gap-3">
-                        <RiArrowDropRightFill size={32} className="text-[--orange] flex-shrink-0 mt-1" />
-                        <p className="text-2xl text-[--text-primary] leading-relaxed">{role}</p>
-                      </li>
-                    )
-                ))}
-              </ul>
-            </motion.div>
-          </AnimatePresence>
+        <div className="xp-extra">
+          <div className="xp-edu" data-reveal>
+            <span className="mono xp-extra-label">{t({ en: "Education", de: "Ausbildung", ja: "学歴" })}</span>
+            <ul>
+              {education.map((e) => (
+                <li key={e.school}>
+                  <strong>{t(e.degree)}</strong>
+                  <span>{e.school}</span>
+                  <span className="mono">{t(e.when)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a className="xp-pub" href={publication.url} target="_blank" rel="noreferrer" data-reveal data-delay="0.08" data-cursor={t({ en: "Read", de: "Lesen", ja: "読む" })}>
+            <span className="mono xp-extra-label">{t({ en: "Publication", de: "Publikation", ja: "論文" })}</span>
+            <strong>{publication.title}</strong>
+            <span>{publication.venue}</span>
+            <span className="mono">{publication.where}</span>
+            <span className="xp-pub-arrow">
+              <FiArrowUpRight />
+            </span>
+          </a>
         </div>
       </div>
     </section>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#17191b"/>
+      <stop offset="1" stop-color="#08090a"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f0dcb0"/>
+      <stop offset="0.55" stop-color="#d6b47a"/>
+      <stop offset="1" stop-color="#d6b47a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="800" cy="500" r="300" stroke="#ffffff" stroke-opacity="0.07"/>
+    <circle cx="800" cy="500" r="190" stroke="#ffffff" stroke-opacity="0.05" stroke-dasharray="2 10"/>
+    <path d="M800 500 L540 350" stroke="#d6b47a" stroke-width="2"/>
+    <path d="M800 500 L1060 350" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M800 500 L1100 560" stroke="#d6b47a" stroke-width="2"/>
+    <path d="M800 500 L940 770" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M800 500 L640 780" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M800 500 L500 590" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M540 350 C 700 250, 900 250, 1060 350" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 8"/>
+    <path d="M1100 560 C 1080 680, 1020 740, 940 770" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 8"/>
+    <path d="M640 780 C 560 740, 500 680, 500 590" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 8"/>
+  </g>
+  <circle cx="800" cy="500" r="120" fill="url(#core)" opacity="0.35"/>
+  <circle cx="800" cy="500" r="34" fill="#d6b47a"/>
+  <circle cx="800" cy="500" r="54" fill="none" stroke="#d6b47a" stroke-opacity="0.5"/>
+  <g fill="#0a0b0c" stroke-width="2">
+    <circle cx="540" cy="350" r="16" stroke="#d6b47a"/>
+    <circle cx="1060" cy="350" r="16" stroke="#edebe6" stroke-opacity="0.6"/>
+    <circle cx="1100" cy="560" r="16" stroke="#d6b47a"/>
+    <circle cx="940" cy="770" r="16" stroke="#edebe6" stroke-opacity="0.6"/>
+    <circle cx="640" cy="780" r="16" stroke="#edebe6" stroke-opacity="0.6"/>
+    <circle cx="500" cy="590" r="16" stroke="#edebe6" stroke-opacity="0.6"/>
+  </g>
+  <g fill="#d6b47a">
+    <circle cx="670" cy="425" r="5"/>
+    <circle cx="950" cy="530" r="5"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#edebe6" fill-opacity="0.55" letter-spacing="2">
+    <text x="476" y="318">ARCHITECT</text>
+    <text x="1012" y="318">BACKEND</text>
+    <text x="1132" y="566">SECURITY</text>
+    <text x="902" y="818">DEVOPS</text>
+    <text x="620" y="828">QA</text>
+    <text x="440" y="636">UI</text>
+    <text x="748" y="592" fill="#d6b47a" fill-opacity="0.9">ORACLE</text>
+  </g>
+</svg>

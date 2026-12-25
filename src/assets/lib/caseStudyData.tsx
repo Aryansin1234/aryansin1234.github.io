@@ -22,12 +22,13 @@ export const caseStudyData: Record<string, CaseStudy> = {
     architecture: [
       { en: "Ingestion — Markdown source read from CLI arg, API payload, or the browser editor.", de: "Ingestion — Markdown-Quelle aus CLI-Argument, API-Payload oder Browser-Editor." },
       { en: "Smart Analyzer — remark-based AST transform: heading normalization, ASCII-art detection, page-break insertion.", de: "Smart Analyzer — remark-basierte AST-Transformation: Überschriftennormalisierung, ASCII-Art-Erkennung, Einfügen von Seitenumbrüchen." },
-      { en: "Render layer — Puppeteer (headless Chrome → PDF) and Pandoc (→ DOCX) run against the same normalized document in parallel.", de: "Render-Ebene — Puppeteer (Headless Chrome → PDF) und Pandoc (→ DOCX) laufen parallel auf demselben normalisierten Dokument." },
-      { en: "Delivery — Express REST API + CLI wrapper + live-preview web UI, all fully local, no third-party upload.", de: "Delivery — Express-REST-API + CLI-Wrapper + Live-Preview-Web-UI, vollständig lokal, kein Upload zu Drittanbietern." },
+      { en: "Render layer — Puppeteer (headless Chrome → PDF), Pandoc (→ DOCX, EPUB) and HTML / Reveal.js exporters run against the same normalised document, with Mermaid diagrams and KaTeX math.", de: "Render-Schicht — Puppeteer (Headless Chrome → PDF), Pandoc (→ DOCX, EPUB) sowie HTML- und Reveal.js-Exporter laufen auf demselben normalisierten Dokument, mit Mermaid-Diagrammen und KaTeX-Mathe." },
+      { en: "Delivery — local web app, CLI, Express REST microservice and a VS Code extension; 100% local, no telemetry, no third-party upload.", de: "Delivery — lokale Web-App, CLI, Express-REST-Microservice und eine VS-Code-Erweiterung; zu 100 % lokal, ohne Telemetrie und ohne Upload an Dritte." },
     ],
     impact: [
       { en: "Fully local execution — no document content ever leaves the machine, unlike SaaS converters.", de: "Vollständig lokale Ausführung — Dokumentinhalte verlassen nie den Rechner, im Gegensatz zu SaaS-Konvertern." },
-      { en: "One normalized AST feeds two output formats, eliminating drift between the PDF and Word versions.", de: "Ein normalisierter AST speist zwei Ausgabeformate und verhindert Abweichungen zwischen PDF- und Word-Version." },
+      { en: "One normalised AST feeds five output formats (PDF, Word, EPUB, HTML, Reveal.js slides), so versions never drift apart.", de: "Ein normalisierter AST speist fünf Ausgabeformate (PDF, Word, EPUB, HTML, Reveal.js-Slides), sodass die Versionen nie auseinanderlaufen." },
+      { en: "Published to the VS Code Marketplace, so conversion happens right inside the editor.", de: "Im VS Code Marketplace veröffentlicht, sodass die Konvertierung direkt im Editor passiert." },
     ],
   },
   fusevault: {
@@ -54,24 +55,24 @@ export const caseStudyData: Record<string, CaseStudy> = {
   },
   "neuro-detect": {
     problem: {
-      en: "A brain-tumor classification model is only useful if it can be deployed, scaled, and updated reliably — most ML demos stop at a Jupyter notebook.",
-      de: "Ein Modell zur Klassifikation von Hirntumoren ist nur nützlich, wenn es zuverlässig deployt, skaliert und aktualisiert werden kann — die meisten ML-Demos enden bei einem Jupyter-Notebook."
+      en: "MRI-based brain-tumour screening is slow and specialist-bound, and most ML research stops at a notebook. The goal was a model accurate enough to publish and a tool clinicians could actually open in a browser.",
+      de: "MRT-basiertes Hirntumor-Screening ist langsam und an Spezialisten gebunden, und die meiste ML-Forschung endet im Notebook. Ziel war ein Modell, das genau genug für eine Publikation ist, und ein Tool, das man einfach im Browser öffnet.",
     },
     approach: [
-      { en: "Wrap the EfficientNetB3 model in a Flask app so inference is served over a simple HTTP interface.", de: "Das EfficientNetB3-Modell in eine Flask-App verpacken, sodass Inferenz über eine einfache HTTP-Schnittstelle bereitgestellt wird." },
-      { en: "Containerize with Docker so the exact same image runs locally and in the cloud.", de: "Mit Docker containerisieren, sodass exakt dasselbe Image lokal und in der Cloud läuft." },
-      { en: "Provision the cloud infrastructure (compute, networking) declaratively with Terraform instead of clicking through a console.", de: "Die Cloud-Infrastruktur (Compute, Networking) deklarativ mit Terraform bereitstellen statt manuell in der Konsole." },
-      { en: "Deploy onto Kubernetes for scalable container orchestration and wire a Jenkins pipeline for CI/CD so every push rebuilds, tests, and redeploys automatically.", de: "Auf Kubernetes für skalierbare Container-Orchestrierung deployen und eine Jenkins-Pipeline für CI/CD einrichten, sodass jeder Push automatisch baut, testet und neu deployt." },
+      { en: "Train a convolutional classifier with transfer learning (EfficientNetB3 backbone) so it reaches strong accuracy on a limited MRI dataset.", de: "Einen CNN-Klassifikator per Transfer Learning (EfficientNetB3-Backbone) trainieren, damit er auf einem begrenzten MRT-Datensatz hohe Genauigkeit erreicht." },
+      { en: "Wrap the model in a Flask web app: upload an MRI scan, get a prediction back in the browser.", de: "Das Modell in eine Flask-Web-App verpacken: MRT-Scan hochladen, Vorhersage im Browser erhalten." },
+      { en: "Containerise with Docker so the exact same image runs locally and in the cloud.", de: "Mit Docker containerisieren, sodass exakt dasselbe Image lokal und in der Cloud läuft." },
+      { en: "Provision AWS EC2 with Terraform and Bash, so the whole environment is created from code instead of the console.", de: "AWS EC2 mit Terraform und Bash provisionieren, sodass die gesamte Umgebung aus Code statt per Konsole entsteht." },
     ],
     architecture: [
-      { en: "Model layer — EfficientNetB3 image classifier served via Flask.", de: "Modell-Schicht — EfficientNetB3-Bildklassifikator, bereitgestellt über Flask." },
-      { en: "Container layer — Docker image, identical across dev/staging/prod.", de: "Container-Schicht — Docker-Image, identisch über Dev/Staging/Prod hinweg." },
-      { en: "Infra layer — Terraform-provisioned cloud resources, Kubernetes for orchestration and scaling.", de: "Infra-Schicht — Terraform-bereitgestellte Cloud-Ressourcen, Kubernetes für Orchestrierung und Skalierung." },
-      { en: "CI/CD layer — Jenkins pipeline: build → test → containerize → deploy on every push.", de: "CI/CD-Schicht — Jenkins-Pipeline: Build → Test → Containerisierung → Deployment bei jedem Push." },
+      { en: "Model layer — transfer-learned CNN (EfficientNetB3) classifying MRI scans.", de: "Modell-Schicht — per Transfer Learning trainiertes CNN (EfficientNetB3), das MRT-Scans klassifiziert." },
+      { en: "App layer — Flask web app for upload, inference and results.", de: "App-Schicht — Flask-Web-App für Upload, Inferenz und Ergebnisse." },
+      { en: "Container layer — one Docker image, identical across environments.", de: "Container-Schicht — ein Docker-Image, identisch in allen Umgebungen." },
+      { en: "Infra layer — AWS EC2 provisioned with Terraform, bootstrapped with Bash.", de: "Infra-Schicht — AWS EC2, mit Terraform provisioniert und per Bash eingerichtet." },
     ],
     impact: [
-      { en: "Went from a trained model to a publicly reachable, auto-deploying service (live at neurodetect.devopsjourney.tech).", de: "Vom trainierten Modell zu einem öffentlich erreichbaren, automatisch deploybaren Dienst (live unter neurodetect.devopsjourney.tech)." },
-      { en: "Infrastructure-as-code means the entire environment can be torn down and rebuilt reproducibly.", de: "Infrastructure-as-Code bedeutet, dass die gesamte Umgebung reproduzierbar ab- und wiederaufgebaut werden kann." },
+      { en: "Published as “Revolutionizing Brain Tumor Diagnosis with Convolutional Neural Networks” at FTNCT-06, December 2024.", de: "Veröffentlicht als „Revolutionizing Brain Tumor Diagnosis with Convolutional Neural Networks“ auf der FTNCT-06, Dezember 2024." },
+      { en: "Went from a trained model to a publicly reachable web tool, with infrastructure that can be torn down and rebuilt from code.", de: "Vom trainierten Modell zu einem öffentlich erreichbaren Web-Tool, mit Infrastruktur, die sich aus Code ab- und wieder aufbauen lässt." },
     ],
   },
   "dev-sphere": {
