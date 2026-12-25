@@ -22,7 +22,12 @@ const TOPICS = [
 type Field = "user_name" | "user_email" | "subject" | "message";
 
 function burst(x: number, y: number) {
-  const colors = ["#d6b47a", "#f0dcb0", "#edebe6", "#8a6a2f"];
+  const colors = [
+    "var(--accent)",
+    "color-mix(in srgb, var(--accent) 55%, #fff)",
+    "var(--fg)",
+    "var(--accent-deep)",
+  ];
   for (let i = 0; i < 34; i++) {
     const el = document.createElement("div");
     const angle = Math.random() * Math.PI * 2;

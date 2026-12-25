@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, createContext, useContext } from "react";
 import { liquidWipe } from "../lib/liquid";
+import { applyPalette, tones } from "../lib/palette";
 
 type Theme = "light" | "dark";
 
@@ -20,9 +21,7 @@ function applyTheme(theme: Theme) {
   const root = document.documentElement;
   root.classList.remove("light", "dark");
   root.classList.add(theme);
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "dark" ? "#0a0b0c" : "#efece6");
+  applyPalette();
 }
 
 export default function ThemeContextProvider({
@@ -45,8 +44,8 @@ export default function ThemeContextProvider({
     wiping.current = true;
     const next: Theme = theme === "light" ? "dark" : "light";
     liquidWipe({
-      fill: next === "dark" ? "#0a0b0c" : "#efece6",
-      edge: "#d6b47a",
+      fill: tones(next).bg,
+      edge: tones(next).accent,
       origin,
       duration: 1.5,
       onCovered: () => {

@@ -11,8 +11,11 @@ import { useLanguage } from "../context/language-context";
 import { useTheme } from "../context/theme-context";
 
 /* ── Accent palette ─────────────────────────────────────────────────── */
-const ACCENT = { dark: "#d6b47a", light: "#8a6a2f" };
-const GLOW = { dark: "rgba(214,180,122,0.16)", light: "rgba(138,106,47,0.10)" };
+const ACCENT = { dark: "var(--accent-ink)", light: "var(--accent-ink)" };
+const GLOW = {
+  dark: "color-mix(in srgb, var(--accent) 16%, transparent)",
+  light: "color-mix(in srgb, var(--accent-ink) 10%, transparent)",
+};
 
 /* ── Types ───────────────────────────────────────────────────────────── */
 type Group = "navigation" | "projects" | "actions" | "social";
@@ -49,6 +52,7 @@ const CommandPalette: React.FC = () => {
 
   const glow   = GLOW[theme === "dark" ? "dark" : "light"];
   const accent = ACCENT[theme === "dark" ? "dark" : "light"];
+  const tint = (pct: number) => `color-mix(in srgb, ${accent} ${pct}%, transparent)`;
 
   /* ── Keyboard listener ── */
   useEffect(() => {
@@ -210,12 +214,12 @@ const CommandPalette: React.FC = () => {
               background:  theme === "dark"
                 ? "rgba(17, 19, 21, 0.96)"
                 : "rgba(255, 255, 255, 0.98)",
-              border:      `1px solid ${theme === "dark" ? `${accent}28` : `${accent}30`}`,
+              border:      `1px solid ${theme === "dark" ? `${tint(16)}` : `${tint(19)}`}`,
               backdropFilter: "blur(20px)",
               WebkitBackdropFilter: "blur(20px)",
               boxShadow: theme === "dark"
-                ? `0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px ${accent}20, 0 0 60px ${glow}`
-                : `0 8px 40px rgba(0,0,0,0.10), 0 0 0 1px ${accent}22, 0 0 40px ${glow}`,
+                ? `0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px ${tint(13)}, 0 0 60px ${glow}`
+                : `0 8px 40px rgba(0,0,0,0.10), 0 0 0 1px ${tint(13)}, 0 0 40px ${glow}`,
             }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
@@ -224,7 +228,7 @@ const CommandPalette: React.FC = () => {
             <div
               className="flex items-center gap-4 px-6 py-4"
               style={{
-                borderBottom: `1px solid ${theme === "dark" ? `${accent}20` : `${accent}18`}`,
+                borderBottom: `1px solid ${theme === "dark" ? `${tint(13)}` : `${tint(9)}`}`,
               }}
             >
               <FiSearch className="shrink-0" size={18} style={{ color: accent }} />
@@ -238,7 +242,7 @@ const CommandPalette: React.FC = () => {
                 style={{
                   outline:          "none",
                   boxShadow:        "none",
-                  color:            theme === "dark" ? "#edebe6" : "#0c0d0e",
+                  color:            "var(--fg)",
                   caretColor:       accent,
                 }}
               />
@@ -246,8 +250,8 @@ const CommandPalette: React.FC = () => {
               <span
                 className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-mono shrink-0 select-none"
                 style={{
-                  background: theme === "dark" ? `${accent}18` : `${accent}12`,
-                  border:     `1px solid ${accent}35`,
+                  background: theme === "dark" ? `${tint(9)}` : `${tint(7)}`,
+                  border:     `1px solid ${tint(21)}`,
                   color:      accent,
                 }}
               >
@@ -284,7 +288,7 @@ const CommandPalette: React.FC = () => {
                         const myIdx = flatIdx++;
                         const isActive = cursor === myIdx;
                         const Icon = item.icon;
-                        const textPrimary   = theme === "dark" ? "#edebe6" : "#0c0d0e";
+                        const textPrimary   = "var(--fg)";
                         const textSecondary = theme === "dark" ? "#a3a6ab" : "#4a4d52";
                         return (
                           <motion.button
@@ -298,7 +302,7 @@ const CommandPalette: React.FC = () => {
                             className="w-full flex items-center gap-4 px-5 py-3 text-left transition-all relative"
                             style={{
                               background:  isActive
-                                ? theme === "dark" ? `${accent}18` : `${accent}10`
+                                ? theme === "dark" ? `${tint(9)}` : `${tint(6)}`
                                 : "transparent",
                               borderLeft:  isActive ? `2px solid ${accent}` : "2px solid transparent",
                             }}
@@ -308,7 +312,7 @@ const CommandPalette: React.FC = () => {
                               className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center transition-colors"
                               style={{
                                 background: isActive
-                                  ? `${accent}22`
+                                  ? `${tint(13)}`
                                   : theme === "dark" ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.06)",
                                 color: isActive ? accent : textSecondary,
                               }}
@@ -351,7 +355,7 @@ const CommandPalette: React.FC = () => {
             <div
               className="flex items-center gap-5 px-5 py-3 border-t text-xs font-mono"
               style={{
-                borderColor: theme === "dark" ? `${accent}18` : `${accent}15`,
+                borderColor: theme === "dark" ? `${tint(9)}` : `${tint(8)}`,
                 color:       theme === "dark" ? "#a3a6ab" : "#6b6f75",
               }}
             >
@@ -366,8 +370,8 @@ const CommandPalette: React.FC = () => {
                       key={k}
                       className="px-1.5 py-0.5 rounded"
                       style={{
-                        background: theme === "dark" ? `${accent}18` : `${accent}10`,
-                        border:     `1px solid ${accent}30`,
+                        background: theme === "dark" ? `${tint(9)}` : `${tint(6)}`,
+                        border:     `1px solid ${tint(19)}`,
                         color:      accent,
                       }}
                     >

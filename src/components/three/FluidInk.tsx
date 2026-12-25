@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { gsap, ScrollTrigger } from "../../lib/smooth";
 import { onIntroDone } from "../../lib/intro";
+import { onPaletteChange, tones } from "../../lib/palette";
 
 type Theme = "light" | "dark";
 
@@ -13,9 +14,15 @@ type Theme = "light" | "dark";
  */
 
 const PALETTE = {
-  dark: { bg: "#0a0b0c", neutral: "#d9d6cf", accent: "#d6b47a", mode: 0 },
-  light: { bg: "#efece6", neutral: "#15171a", accent: "#9c7a3c", mode: 1 },
-} as const;
+  get dark() {
+    const t = tones("dark");
+    return { bg: t.bg, neutral: t.inkNeutral, accent: t.inkAccent, mode: 0 };
+  },
+  get light() {
+    const t = tones("light");
+    return { bg: t.bg, neutral: t.inkNeutral, accent: t.inkAccent, mode: 1 };
+  },
+};
 
 const CONFIG = {
   simRes: 128,
@@ -170,6 +177,7 @@ const FluidInk: React.FC<{ theme: Theme }> = ({ theme }) => {
     themeRef.current = theme;
     applyThemeRef.current(theme);
   }, [theme]);
+  useEffect(() => onPaletteChange(() => applyThemeRef.current(themeRef.current)), []);
 
   useEffect(() => {
     const mount = mountRef.current!;

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import CaseStudy from "./pages/CaseStudy";
 import CommandPalette from "./components/CommandPalette";
+import PaletteSwitcher from "./components/PaletteSwitcher";
 import Preloader from "./components/preloader/Preloader";
 import ActiveSectionContextProvider from "./context/active-section-context";
 import ThemeContextProvider from "./context/theme-context";
@@ -19,6 +20,7 @@ function App() {
               <RouteEffects />
               <Preloader />
               <CommandPalette />
+              <PaletteSwitcher />
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/imprint" element={<Home />} />
