@@ -519,8 +519,9 @@ html.has-custom-cursor * {
   transition: opacity 0.3s;
 }
 .xh.on-light {
-  --xc: #6b4f1f;
-  --xg: rgba(107, 79, 31, 0.16);
+  /* deep blue: on-light can also trigger over pale surfaces in dark theme */
+  --xc: #3352d6;
+  --xg: rgba(51, 82, 214, 0.16);
   --xh-halo: rgba(246, 244, 240, 0.9);
 }
 .xh.is-hidden {
@@ -693,7 +694,7 @@ html.has-custom-cursor * {
   top: calc(100% + 6px);
 }
 .xh.on-light .xh-tag {
-  color: #f6f4f0;
+  color: #ffffff;
 }
 
 /* ════════════════════════════════════════════════════════════════════
