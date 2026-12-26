@@ -28,6 +28,11 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,woff2}"],
+        // This is a user site, so other GitHub Pages projects live on the same origin
+        // (aryansin1234.github.io/<repo>/). Only serve the app shell for the portfolio's own
+        // routes; every other path goes to the network so those sites can load and register
+        // their own service workers.
+        navigateFallbackAllowlist: [/^\/$/, /^\/index\.html$/, /^\/projects\/[^/]+\/?$/, /^\/(imprint|privacy)\/?$/],
         // let the browser open files like the résumé PDF instead of the app shell
         navigateFallbackDenylist: [/\.pdf$/i],
         runtimeCaching: [
