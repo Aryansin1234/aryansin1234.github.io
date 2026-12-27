@@ -88,9 +88,9 @@ const Stack: React.FC = () => {
           aside={
             <p>
               {t({
-                en: "Forward deployed work rarely stays in one layer. Filter by layer; the gold dot marks tools I've shipped to production.",
-                de: "Forward-Deployed-Arbeit bleibt selten in einer Schicht. Nach Schicht filtern; der goldene Punkt markiert Tools, die ich in Produktion gebracht habe.",
-                ja: "フォワードデプロイドの仕事は一つの層に留まりません。層で絞り込めます。金色の点は本番に投入したツールです。",
+                en: "Forward deployed work rarely stays in one layer. Filter by layer; the dot marks tools I've shipped to production, and hovering a tool shows where.",
+                de: "Forward-Deployed-Arbeit bleibt selten in einer Schicht. Nach Schicht filtern; der Punkt markiert Tools, die ich in Produktion gebracht habe, beim Hovern steht, wo.",
+                ja: "フォワードデプロイドの仕事は一つの層に留まりません。層で絞り込めます。点は本番に投入したツールで、ホバーすると導入先が表示されます。",
               })}
             </p>
           }
@@ -132,16 +132,19 @@ const Stack: React.FC = () => {
                 </div>
                 <span className="tool-name">{s.title}</span>
                 <span className="mono tool-group">{t(GROUPS.find((g) => g.id === s.group)!.title)}</span>
-                <span className="tool-reveal mono">
-                  {shipped ? (
-                    <>
-                      <em>{isProd ? "→" : "·"}</em> {shipped.join(" · ")}
-                    </>
-                  ) : (
-                    <>
-                      <em>·</em> {t({ en: "Hands-on", de: "Praxis", ja: "実務経験" })}
-                    </>
-                  )}
+                <span className="tool-reveal">
+                  <span className="mono tool-reveal-k">
+                    {isProd
+                      ? t({ en: "Shipped in", de: "Eingesetzt in", ja: "導入先" })
+                      : shipped
+                        ? t({ en: "Used as", de: "Genutzt als", ja: "用途" })
+                        : t({ en: "Experience", de: "Erfahrung", ja: "経験" })}
+                  </span>
+                  <span className="tool-chips">
+                    {(shipped ?? [t({ en: "Hands-on", de: "Praxis", ja: "実務経験" })]).map((x) => (
+                      <i key={x}>{x}</i>
+                    ))}
+                  </span>
                 </span>
               </li>
             );
