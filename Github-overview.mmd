@@ -340,11 +340,16 @@ pie showData
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=aryansin1234&show_icons=true&theme=tokyonight&hide_border=true&bg_color=090e10&title_color=5fe0c0&icon_color=a48bff&text_color=e8f1ef&count_private=true&include_all_commits=true" height="165" />
-<img src="https://streak-stats.demolab.com?user=aryansin1234&theme=tokyonight&hide_border=true&background=090e10&ring=5fe0c0&fire=a48bff&currStreakLabel=5fe0c0&sideLabels=e8f1ef&dates=9db0ad&currStreakNum=e8f1ef&sideNums=e8f1ef&timezone=Asia%2FKolkata" height="165" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=aryansin1234&theme=tokyonight" width="100%" />
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs?username=aryansin1234&layout=donut-vertical&theme=tokyonight&hide_border=true&bg_color=090e10&title_color=5fe0c0&text_color=e8f1ef&langs_count=6" height="300" />
-<img src="https://github-profile-trophy.vercel.app/?username=aryansin1234&theme=tokyonight&no-frame=true&no-bg=true&column=3&row=3&margin-w=8&margin-h=8" height="300" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=aryansin1234&theme=tokyonight" width="49%" />
+<img src="https://streak-stats.demolab.com?user=aryansin1234&theme=tokyonight&hide_border=true&background=1a1b27&ring=5fe0c0&fire=a48bff&currStreakLabel=5fe0c0&sideLabels=e8f1ef&dates=9db0ad&currStreakNum=e8f1ef&sideNums=e8f1ef&timezone=Asia%2FKolkata" width="49%" />
+
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=aryansin1234&theme=tokyonight" width="32%" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=aryansin1234&theme=tokyonight" width="32%" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=aryansin1234&theme=tokyonight&utcOffset=5.5" width="32%" />
+
+<img src="https://github-trophies.vercel.app/?username=aryansin1234&theme=tokyonight&no-frame=true&no-bg=true&column=-1&margin-w=8" width="100%" />
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=aryansin1234&theme=tokyo-night&hide_border=true&bg_color=090e10&color=5fe0c0&line=a48bff&point=ffffff&area=true&area_color=13624f" width="100%" />
 
