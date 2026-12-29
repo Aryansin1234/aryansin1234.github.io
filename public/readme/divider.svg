@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="30" viewBox="0 0 1200 30">
+  <style>
+    .wave { animation: slide 4s linear infinite; }
+    @keyframes slide { to { transform: translateX(-200px); } }
+    .dot { animation: run 5s ease-in-out infinite alternate; }
+    @keyframes run { from { transform: translateX(0); } to { transform: translateX(1140px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#5fe0c0" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#5fe0c0"/>
+      <stop offset=".75" stop-color="#a48bff"/>
+      <stop offset="1" stop-color="#a48bff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m"><rect width="1200" height="30" fill="url(#g)"/></mask>
+  </defs>
+  <g mask="url(#m)">
+    <path class="wave" d="M0 15 Q50 3 100 15 T200 15 T300 15 T400 15 T500 15 T600 15 T700 15 T800 15 T900 15 T1000 15 T1100 15 T1200 15 T1300 15 T1400 15" fill="none" stroke="url(#g)" stroke-width="2"/>
+  </g>
+  <circle class="dot" cx="30" cy="15" r="4" fill="#e8f1ef"/>
+</svg>

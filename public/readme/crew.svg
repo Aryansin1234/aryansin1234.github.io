@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .n { font-size: 12px; fill: #e8f1ef; font-weight: 600; }
+    .s { font-size: 10px; fill: #9db0ad; }
+    .box { fill: #121b1e; stroke: #e2f0ee; stroke-opacity: .18; }
+    .wire { fill: none; stroke: #a48bff; stroke-opacity: .35; stroke-width: 1.5; }
+    .flow { fill: none; stroke: #5fe0c0; stroke-width: 1.5; stroke-dasharray: 4 10; animation: flow 1.2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -28; } }
+    .ring { transform-origin: 270px 200px; animation: spin 8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .agent { animation: glow 3s ease-in-out infinite; }
+    @keyframes glow { 50% { stroke: #5fe0c0; stroke-opacity: .8; } }
+    .gate { transform-origin: 770px 200px; animation: gate 2s ease-in-out infinite; }
+    @keyframes gate { 50% { transform: rotate(45deg) scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <rect width="900" height="400" rx="18" fill="#090e10"/>
+  <rect x=".5" y=".5" width="899" height="399" rx="18" fill="none" stroke="#e2f0ee" stroke-opacity=".12"/>
+  <text x="24" y="34" class="n" style="fill:#5fe0c0;letter-spacing:2px">CREW · MULTI-AGENT CODING PLATFORM</text>
+
+  <!-- wires -->
+  <path id="w0" class="wire" d="M138 200H222"/>
+  <path class="flow" d="M138 200H222"/>
+  <path class="wire" stroke-dasharray="3 5" d="M270 108V152M270 292V248"/>
+  <g>
+    <path id="a1" class="wire" d="M318 200C420 200 420 70 520 70"/>
+    <path id="a2" class="wire" d="M318 200C420 200 420 122 520 122"/>
+    <path id="a3" class="wire" d="M318 200C420 200 420 174 520 174"/>
+    <path id="a4" class="wire" d="M318 200C420 200 420 226 520 226"/>
+    <path id="a5" class="wire" d="M318 200C420 200 420 278 520 278"/>
+    <path id="a6" class="wire" d="M318 200C420 200 420 330 520 330"/>
+    <path id="b1" class="wire" d="M650 70C710 70 710 200 748 200"/>
+    <path id="b2" class="wire" d="M650 122C710 122 710 200 748 200"/>
+    <path id="b3" class="wire" d="M650 174C710 174 710 200 748 200"/>
+    <path id="b4" class="wire" d="M650 226C710 226 710 200 748 200"/>
+    <path id="b5" class="wire" d="M650 278C710 278 710 200 748 200"/>
+    <path id="b6" class="wire" d="M650 330C710 330 710 200 748 200"/>
+    <path id="g" class="wire" d="M792 200H832"/>
+    <path class="flow" d="M792 200H832"/>
+  </g>
+
+  <!-- packets -->
+  <g fill="#5fe0c0">
+    <circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="0s"><mpath href="#a1"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".4s"><mpath href="#a2"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".8s"><mpath href="#a3"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s"><mpath href="#a4"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s"><mpath href="#a5"/></animateMotion></circle>
+    <circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite" begin="2s"><mpath href="#a6"/></animateMotion></circle>
+  </g>
+  <g fill="#a48bff">
+    <circle r="3.5"><animateMotion dur="2s" repeatCount="indefinite" begin=".2s"><mpath href="#b1"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2s" repeatCount="indefinite" begin=".6s"><mpath href="#b2"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2s" repeatCount="indefinite" begin="1s"><mpath href="#b3"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2s" repeatCount="indefinite" begin="1.4s"><mpath href="#b4"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2s" repeatCount="indefinite" begin="1.8s"><mpath href="#b5"/></animateMotion></circle>
+    <circle r="3.5"><animateMotion dur="2s" repeatCount="indefinite" begin="2.2s"><mpath href="#b6"/></animateMotion></circle>
+  </g>
+
+  <!-- brief -->
+  <rect class="box" x="24" y="176" width="114" height="48" rx="10"/>
+  <text x="81" y="197" text-anchor="middle" class="n">👤 BRIEF</text>
+  <text x="81" y="213" text-anchor="middle" class="s">what to build</text>
+
+  <!-- memory -->
+  <rect class="box" x="205" y="72" width="130" height="36" rx="18"/>
+  <text x="270" y="94" text-anchor="middle" class="s">ChromaDB · 8–12k ctx</text>
+  <rect class="box" x="205" y="292" width="130" height="36" rx="18"/>
+  <text x="270" y="314" text-anchor="middle" class="s">Mem0 · long-term</text>
+
+  <!-- oracle -->
+  <circle cx="270" cy="200" r="48" fill="#13624f" fill-opacity=".5" stroke="#5fe0c0" stroke-width="2"/>
+  <circle class="ring" cx="270" cy="200" r="58" fill="none" stroke="#a48bff" stroke-width="2" stroke-dasharray="6 10"/>
+  <text x="270" y="198" text-anchor="middle" class="n" style="font-size:13px">ORACLE</text>
+  <text x="270" y="214" text-anchor="middle" class="s">LangGraph router</text>
+
+  <!-- agents -->
+  <g>
+    <rect class="box agent" x="520" y="52" width="130" height="36" rx="8"/>
+    <text x="585" y="75" text-anchor="middle" class="n">🏛 Architect</text>
+    <rect class="box agent" style="animation-delay:.5s" x="520" y="104" width="130" height="36" rx="8"/>
+    <text x="585" y="127" text-anchor="middle" class="n">⚙ Backend</text>
+    <rect class="box agent" style="animation-delay:1s" x="520" y="156" width="130" height="36" rx="8"/>
+    <text x="585" y="179" text-anchor="middle" class="n">🛡 Security</text>
+    <rect class="box agent" style="animation-delay:1.5s" x="520" y="208" width="130" height="36" rx="8"/>
+    <text x="585" y="231" text-anchor="middle" class="n">🚢 DevOps</text>
+    <rect class="box agent" style="animation-delay:2s" x="520" y="260" width="130" height="36" rx="8"/>
+    <text x="585" y="283" text-anchor="middle" class="n">🧪 QA</text>
+    <rect class="box agent" style="animation-delay:2.5s" x="520" y="312" width="130" height="36" rx="8"/>
+    <text x="585" y="335" text-anchor="middle" class="n">🎨 UI</text>
+  </g>
+
+  <!-- gate -->
+  <rect class="gate" x="752" y="182" width="36" height="36" rx="4" fill="#121b1e" stroke="#f5c36b" stroke-width="2"/>
+  <text x="770" y="248" text-anchor="middle" class="s">human gate</text>
+
+  <!-- github -->
+  <circle cx="858" cy="200" r="24" fill="#e8f1ef"/>
+  <text x="858" y="205" text-anchor="middle" class="n" style="fill:#090e10;font-size:11px">PUSH</text>
+  <text x="858" y="244" text-anchor="middle" class="s">GitHub</text>
+
+  <text x="24" y="380" class="s">6 agents run in parallel with live token streaming · nothing ships without a human yes</text>
+</svg>

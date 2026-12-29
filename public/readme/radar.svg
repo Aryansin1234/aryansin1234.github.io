@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .lab { font-size: 13px; font-weight: 700; fill: #e8f1ef; letter-spacing: 1px; }
+    .sub { font-size: 11px; fill: #9db0ad; }
+    .shape { transform-origin: 300px 280px; animation: breathe 5s ease-in-out 2s infinite; }
+    @keyframes breathe { 50% { transform: scale(1.03); } }
+    .dot { animation: ping 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes ping { 50% { transform: scale(1.7); opacity: .5; } }
+    .sweep { transform-origin: 300px 280px; animation: spin 6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="fill" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a48bff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#5fe0c0" stop-opacity=".35"/>
+    </radialGradient>
+    <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5fe0c0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5fe0c0" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="540" rx="18" fill="#090e10"/>
+  <rect x=".5" y=".5" width="719" height="539" rx="18" fill="none" stroke="#e2f0ee" stroke-opacity=".12"/>
+  <text x="30" y="40" class="lab" style="fill:#5fe0c0">SKILL RADAR</text>
+  <text x="30" y="58" class="sub">where I go deepest</text>
+
+  <g transform="translate(60 0)">
+  <g fill="none" stroke="#e2f0ee" stroke-opacity=".12">
+    <polygon stroke-dasharray="1200" points="300,100 455.9,190 455.9,370 300,460 144.1,370 144.1,190"><animate attributeName="stroke-dashoffset" values="1200;1200;0" keyTimes="0;0.0;1" dur="1.4s" fill="freeze"/></polygon>
+    <polygon stroke-dasharray="1200" points="300,145 416.9,212.5 416.9,347.5 300,415 183.1,347.5 183.1,212.5"><animate attributeName="stroke-dashoffset" values="1200;1200;0" keyTimes="0;0.097;1" dur="1.5499999999999998s" fill="freeze"/></polygon>
+    <polygon stroke-dasharray="1200" points="300,190 377.9,235 377.9,325 300,370 222.1,325 222.1,235"><animate attributeName="stroke-dashoffset" values="1200;1200;0" keyTimes="0;0.176;1" dur="1.7s" fill="freeze"/></polygon>
+    <polygon stroke-dasharray="1200" points="300,235 339,257.5 339,302.5 300,325 261,302.5 261,257.5"><animate attributeName="stroke-dashoffset" values="1200;1200;0" keyTimes="0;0.243;1" dur="1.8499999999999999s" fill="freeze"/></polygon>
+    <path d="M300 280V100M300 280L455.9 190M300 280L455.9 370M300 280V460M300 280L144.1 370M300 280L144.1 190"/>
+  </g>
+
+  <g class="sweep">
+    <path d="M300 280L300 100A180 180 0 0 1 455.9 190Z" fill="url(#sw)"/>
+  </g>
+
+  <g transform="translate(300 280)"><g><animateTransform attributeName="transform" type="scale" values="0;0;1.08;1" keyTimes="0;.18;.8;1" dur="1.9s" fill="freeze"/><g transform="translate(-300 -280)"><g class="shape">
+    <polygon points="300,114.4 440.3,199 432.5,356.5 300,424 178.4,350.2 162.8,200.8" fill="url(#fill)" stroke="#5fe0c0" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="#5fe0c0">
+      <circle class="dot" cx="300" cy="114.4" r="5"/>
+      <circle class="dot" style="animation-delay:.4s" cx="440.3" cy="199" r="5"/>
+      <circle class="dot" style="animation-delay:.8s" cx="432.5" cy="356.5" r="5"/>
+      <circle class="dot" style="animation-delay:1.2s" cx="300" cy="424" r="5"/>
+      <circle class="dot" style="animation-delay:1.6s" cx="178.4" cy="350.2" r="5"/>
+      <circle class="dot" style="animation-delay:2s" cx="162.8" cy="200.8" r="5"/>
+    </g>
+  </g></g></g></g>
+
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;.6;1" dur="2.2s" fill="freeze"/>
+    <text x="300" y="76" text-anchor="middle" class="lab">AGENTIC AI</text>
+    <text x="300" y="92" text-anchor="middle" class="sub">LangGraph · RAG · MCP</text>
+    <text x="470" y="176" class="lab">CLOUD &amp; K8S</text>
+    <text x="470" y="192" class="sub">AWS · GCP · BTP · Istio</text>
+    <text x="470" y="380" class="lab">SECURITY</text>
+    <text x="470" y="396" class="sub">OAuth · mTLS · GDPR</text>
+    <text x="300" y="488" text-anchor="middle" class="lab">SYSTEMS</text>
+    <text x="300" y="504" text-anchor="middle" class="sub">C · Linux · FUSE</text>
+    <text x="130" y="380" text-anchor="end" class="lab">FULL-STACK</text>
+    <text x="130" y="396" text-anchor="end" class="sub">React · Node · FastAPI</text>
+    <text x="130" y="176" text-anchor="end" class="lab">TEACHING</text>
+    <text x="130" y="192" text-anchor="end" class="sub">talks · training · docs</text>
+  </g>
+  </g>
+</svg>

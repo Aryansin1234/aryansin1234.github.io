@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; }
+    .p { fill: #5fe0c0; } .c { fill: #e8f1ef; } .m { fill: #9db0ad; } .v { fill: #b29dff; } .ok { fill: #5fe0c0; font-weight: 700; } .w { fill: #f5c36b; font-weight: 700; }
+    .l { opacity: 0; animation: show .01s forwards; }
+    @keyframes show { to { opacity: 1; } }
+    .bar { animation: load 2.2s ease-in-out 7.4s infinite alternate; transform-origin: 470px 0; transform: scaleX(.1); }
+    @keyframes load { to { transform: scaleX(1); } }
+    .caret { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .l { opacity: 1; animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="c1"><rect x="30" y="64" width="0" height="26"><animate attributeName="width" from="0" to="820" dur=".9s" begin=".2s" fill="freeze" calcMode="discrete" keyTimes="0.0;0.025;0.05;0.075;0.1;0.125;0.15;0.175;0.2;0.225;0.25;0.275;0.3;0.325;0.35;0.375;0.4;0.425;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;0.825;0.85;0.875;0.9;0.925;0.95;0.975;1.0" values="0.0;20.5;41.0;61.5;82.0;102.5;123.0;143.5;164.0;184.5;205.0;225.5;246.0;266.5;287.0;307.5;328.0;348.5;369.0;389.5;410.0;430.5;451.0;471.5;492.0;512.5;533.0;553.5;574.0;594.5;615.0;635.5;656.0;676.5;697.0;717.5;738.0;758.5;779.0;799.5;820.0"/></rect></clipPath>
+    <clipPath id="c2"><rect x="30" y="94" width="0" height="26"><animate attributeName="width" from="0" to="820" dur=".9s" begin="1.3s" fill="freeze" calcMode="discrete" keyTimes="0.0;0.025;0.05;0.075;0.1;0.125;0.15;0.175;0.2;0.225;0.25;0.275;0.3;0.325;0.35;0.375;0.4;0.425;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;0.825;0.85;0.875;0.9;0.925;0.95;0.975;1.0" values="0.0;20.5;41.0;61.5;82.0;102.5;123.0;143.5;164.0;184.5;205.0;225.5;246.0;266.5;287.0;307.5;328.0;348.5;369.0;389.5;410.0;430.5;451.0;471.5;492.0;512.5;533.0;553.5;574.0;594.5;615.0;635.5;656.0;676.5;697.0;717.5;738.0;758.5;779.0;799.5;820.0"/></rect></clipPath>
+    <clipPath id="c3"><rect x="30" y="124" width="0" height="26"><animate attributeName="width" from="0" to="820" dur=".9s" begin="2.4s" fill="freeze" calcMode="discrete" keyTimes="0.0;0.025;0.05;0.075;0.1;0.125;0.15;0.175;0.2;0.225;0.25;0.275;0.3;0.325;0.35;0.375;0.4;0.425;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;0.825;0.85;0.875;0.9;0.925;0.95;0.975;1.0" values="0.0;20.5;41.0;61.5;82.0;102.5;123.0;143.5;164.0;184.5;205.0;225.5;246.0;266.5;287.0;307.5;328.0;348.5;369.0;389.5;410.0;430.5;451.0;471.5;492.0;512.5;533.0;553.5;574.0;594.5;615.0;635.5;656.0;676.5;697.0;717.5;738.0;758.5;779.0;799.5;820.0"/></rect></clipPath>
+    <clipPath id="c4"><rect x="30" y="154" width="0" height="26"><animate attributeName="width" from="0" to="820" dur=".9s" begin="3.5s" fill="freeze" calcMode="discrete" keyTimes="0.0;0.025;0.05;0.075;0.1;0.125;0.15;0.175;0.2;0.225;0.25;0.275;0.3;0.325;0.35;0.375;0.4;0.425;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;0.825;0.85;0.875;0.9;0.925;0.95;0.975;1.0" values="0.0;20.5;41.0;61.5;82.0;102.5;123.0;143.5;164.0;184.5;205.0;225.5;246.0;266.5;287.0;307.5;328.0;348.5;369.0;389.5;410.0;430.5;451.0;471.5;492.0;512.5;533.0;553.5;574.0;594.5;615.0;635.5;656.0;676.5;697.0;717.5;738.0;758.5;779.0;799.5;820.0"/></rect></clipPath>
+    <clipPath id="c5"><rect x="30" y="184" width="0" height="26"><animate attributeName="width" from="0" to="820" dur=".9s" begin="4.6s" fill="freeze" calcMode="discrete" keyTimes="0.0;0.025;0.05;0.075;0.1;0.125;0.15;0.175;0.2;0.225;0.25;0.275;0.3;0.325;0.35;0.375;0.4;0.425;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;0.825;0.85;0.875;0.9;0.925;0.95;0.975;1.0" values="0.0;20.5;41.0;61.5;82.0;102.5;123.0;143.5;164.0;184.5;205.0;225.5;246.0;266.5;287.0;307.5;328.0;348.5;369.0;389.5;410.0;430.5;451.0;471.5;492.0;512.5;533.0;553.5;574.0;594.5;615.0;635.5;656.0;676.5;697.0;717.5;738.0;758.5;779.0;799.5;820.0"/></rect></clipPath>
+    <clipPath id="c6"><rect x="30" y="214" width="0" height="26"><animate attributeName="width" from="0" to="820" dur=".9s" begin="5.7s" fill="freeze" calcMode="discrete" keyTimes="0.0;0.025;0.05;0.075;0.1;0.125;0.15;0.175;0.2;0.225;0.25;0.275;0.3;0.325;0.35;0.375;0.4;0.425;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;0.825;0.85;0.875;0.9;0.925;0.95;0.975;1.0" values="0.0;20.5;41.0;61.5;82.0;102.5;123.0;143.5;164.0;184.5;205.0;225.5;246.0;266.5;287.0;307.5;328.0;348.5;369.0;389.5;410.0;430.5;451.0;471.5;492.0;512.5;533.0;553.5;574.0;594.5;615.0;635.5;656.0;676.5;697.0;717.5;738.0;758.5;779.0;799.5;820.0"/></rect></clipPath>
+    <clipPath id="c7"><rect x="30" y="254" width="0" height="26"><animate attributeName="width" from="0" to="820" dur=".9s" begin="6.8s" fill="freeze" calcMode="discrete" keyTimes="0.0;0.025;0.05;0.075;0.1;0.125;0.15;0.175;0.2;0.225;0.25;0.275;0.3;0.325;0.35;0.375;0.4;0.425;0.45;0.475;0.5;0.525;0.55;0.575;0.6;0.625;0.65;0.675;0.7;0.725;0.75;0.775;0.8;0.825;0.85;0.875;0.9;0.925;0.95;0.975;1.0" values="0.0;20.5;41.0;61.5;82.0;102.5;123.0;143.5;164.0;184.5;205.0;225.5;246.0;266.5;287.0;307.5;328.0;348.5;369.0;389.5;410.0;430.5;451.0;471.5;492.0;512.5;533.0;553.5;574.0;594.5;615.0;635.5;656.0;676.5;697.0;717.5;738.0;758.5;779.0;799.5;820.0"/></rect></clipPath>
+  </defs>
+
+  <rect width="900" height="340" rx="16" fill="#0d1416"/>
+  <rect x=".5" y=".5" width="899" height="339" rx="16" fill="none" stroke="#e2f0ee" stroke-opacity=".12"/>
+  <path d="M0 16a16 16 0 0 1 16-16h868a16 16 0 0 1 16 16v26H0z" fill="#121b1e"/>
+  <circle cx="24" cy="21" r="6" fill="#ff5f57"/><circle cx="44" cy="21" r="6" fill="#febc2e"/><circle cx="64" cy="21" r="6" fill="#28c840"/>
+  <text x="450" y="26" text-anchor="middle" class="m" style="font-size:12px">aryan@sap-labs: ~/career — boot --profile</text>
+
+  <g clip-path="url(#c1)"><text x="30" y="82"><tspan class="ok">[ OK ]</tspan><tspan class="c"> Deep-learning research ............. </tspan><tspan class="v">paper published</tspan></text></g>
+  <g clip-path="url(#c2)"><text x="30" y="112"><tspan class="ok">[ OK ]</tspan><tspan class="c"> Encrypted FUSE filesystem in C ..... </tspan><tspan class="v">AES-256 · Argon2id</tspan></text></g>
+  <g clip-path="url(#c3)"><text x="30" y="142"><tspan class="ok">[ OK ]</tspan><tspan class="c"> AWS · GCP · SAP BTP provisioned .... </tspan><tspan class="v">Terraform</tspan></text></g>
+  <g clip-path="url(#c4)"><text x="30" y="172"><tspan class="ok">[ OK ]</tspan><tspan class="c"> k8s pods + Redis pub/sub ........... </tspan><tspan class="v">1,000+ live players</tspan></text></g>
+  <g clip-path="url(#c5)"><text x="30" y="202"><tspan class="ok">[ OK ]</tspan><tspan class="c"> 6 parallel LangGraph agents ........ </tspan><tspan class="v">CREW online</tspan></text></g>
+  <g clip-path="url(#c6)"><text x="30" y="232"><tspan class="ok">[ OK ]</tspan><tspan class="c"> Teaching RAG &amp; Claude Code ........ </tspan><tspan class="v">teams enabled</tspan></text></g>
+  <g clip-path="url(#c7)"><text x="30" y="272"><tspan class="w">[ .. ]</tspan><tspan class="c"> Next deployment: </tspan><tspan class="p">embedded with customers</tspan></text></g>
+
+  <g class="l" style="animation-delay:7.4s">
+    <rect x="470" y="262" width="380" height="12" rx="6" fill="#e2f0ee" fill-opacity=".08"/>
+    <rect class="bar" x="470" y="262" width="380" height="12" rx="6" fill="#5fe0c0"/>
+  </g>
+  <g class="l" style="animation-delay:7.8s">
+    <text x="30" y="312"><tspan class="p">❯</tspan><tspan class="m"> _</tspan></text>
+    <rect class="caret" x="62" y="298" width="9" height="18" fill="#5fe0c0"/>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h { font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+    .t { font-size: 13px; fill: #e8f1ef; }
+    .s { font-size: 11px; fill: #9db0ad; }
+    .pulse { animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { to { transform: scale(2.6); opacity: 0; } }
+    .shim { animation: shim 2.6s ease-in-out infinite; }
+    @keyframes shim { from { transform: translateX(-120px); } to { transform: translateX(300px); } }
+    .eq rect { animation: eq 1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+    @keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#a48bff" stop-opacity="0"/><stop offset=".5" stop-color="#a48bff" stop-opacity=".9"/><stop offset="1" stop-color="#a48bff" stop-opacity="0"/></linearGradient>
+    <clipPath id="b1"><rect x="560" y="76" width="300" height="6" rx="3"/></clipPath>
+    <clipPath id="b2"><rect x="560" y="126" width="300" height="6" rx="3"/></clipPath>
+    <clipPath id="b3"><rect x="560" y="176" width="300" height="6" rx="3"/></clipPath>
+    <clipPath id="b4"><rect x="560" y="226" width="300" height="6" rx="3"/></clipPath>
+  </defs>
+
+  <rect width="900" height="300" rx="18" fill="#090e10"/>
+  <rect x=".5" y=".5" width="899" height="299" rx="18" fill="none" stroke="#e2f0ee" stroke-opacity=".12"/>
+  <line x1="510" y1="28" x2="510" y2="272" stroke="#e2f0ee" stroke-opacity=".1"/>
+
+  <!-- live -->
+  <text x="30" y="44" class="h" fill="#5fe0c0">● LIVE NOW</text>
+  <g class="eq" fill="#5fe0c0" opacity=".8">
+    <rect x="452" y="30" width="4" height="16" rx="2"/>
+    <rect x="460" y="30" width="4" height="16" rx="2" style="animation-delay:.2s"/>
+    <rect x="468" y="30" width="4" height="16" rx="2" style="animation-delay:.4s"/>
+    <rect x="476" y="30" width="4" height="16" rx="2" style="animation-delay:.6s"/>
+  </g>
+
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.143;1" dur="0.7s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.143;1" dur="0.7s" fill="freeze"/>
+    <circle cx="38" cy="86" r="5" fill="#5fe0c0"/><circle class="pulse" cx="38" cy="86" r="5" fill="#5fe0c0"/>
+    <text x="56" y="90" class="t">Teaching RAG &amp; Claude Code at SAP</text>
+    <text x="56" y="108" class="s">Scholar Training · Academy for Cloud Delivery</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.333;1" dur="0.9s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.333;1" dur="0.9s" fill="freeze"/>
+    <circle cx="38" cy="146" r="5" fill="#5fe0c0"/><circle class="pulse" cx="38" cy="146" r="5" fill="#5fe0c0" style="animation-delay:.4s"/>
+    <text x="56" y="150" class="t">Shipping Invent for Customers on SAP BTP</text>
+    <text x="56" y="168" class="s">core developer · agentic AI on a tight timeline</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.455;1" dur="1.1s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.455;1" dur="1.1s" fill="freeze"/>
+    <circle cx="38" cy="206" r="5" fill="#5fe0c0"/><circle class="pulse" cx="38" cy="206" r="5" fill="#5fe0c0" style="animation-delay:.8s"/>
+    <text x="56" y="210" class="t">Growing CREW: smarter routing, sharper evals</text>
+    <text x="56" y="228" class="s">LangGraph · ChromaDB · Mem0</text>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.538;1" dur="1.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.538;1" dur="1.3s" fill="freeze"/>
+    <circle cx="38" cy="260" r="5" fill="#f5c36b"/><circle class="pulse" cx="38" cy="260" r="5" fill="#f5c36b" style="animation-delay:1.2s"/>
+    <text x="56" y="264" class="t" style="fill:#f5c36b">Next: beside customers, agents in their production</text>
+  </g>
+
+  <!-- leveling up -->
+  <text x="560" y="44" class="h" fill="#a48bff">◆ LEVELLING UP</text>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.25;1" dur="0.8s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.25;1" dur="0.8s" fill="freeze"/>
+    <text x="560" y="68" class="t">M.Tech Software Engineering · BITS</text>
+    <rect x="560" y="76" width="300" height="6" rx="3" fill="#e2f0ee" fill-opacity=".08"/>
+    <g clip-path="url(#b1)"><rect class="shim" x="560" y="76" width="120" height="6" fill="url(#sh)"/></g>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.4;1" dur="1.0s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.4;1" dur="1.0s" fill="freeze"/>
+    <text x="560" y="118" class="t">AWS Solutions Architect · Assoc → Pro</text>
+    <rect x="560" y="126" width="300" height="6" rx="3" fill="#e2f0ee" fill-opacity=".08"/>
+    <g clip-path="url(#b2)"><rect class="shim" style="animation-delay:.5s" x="560" y="126" width="120" height="6" fill="url(#sh)"/></g>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.5;1" dur="1.2s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.5;1" dur="1.2s" fill="freeze"/>
+    <text x="560" y="168" class="t">CKA · CKAD · Terraform Associate</text>
+    <rect x="560" y="176" width="300" height="6" rx="3" fill="#e2f0ee" fill-opacity=".08"/>
+    <g clip-path="url(#b3)"><rect class="shim" style="animation-delay:1s" x="560" y="176" width="120" height="6" fill="url(#sh)"/></g>
+  </g>
+  <g><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.571;1" dur="1.4s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0" keyTimes="0;0.571;1" dur="1.4s" fill="freeze"/>
+    <text x="560" y="218" class="t">Claude Certified Architect · Foundations</text>
+    <rect x="560" y="226" width="300" height="6" rx="3" fill="#e2f0ee" fill-opacity=".08"/>
+    <g clip-path="url(#b4)"><rect class="shim" style="animation-delay:1.5s" x="560" y="226" width="120" height="6" fill="url(#sh)"/></g>
+  </g>
+  <text x="560" y="264" class="s">in progress · loading…</text>
+</svg>
