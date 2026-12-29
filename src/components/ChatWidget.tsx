@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiArrowUp, FiChevronDown } from "react-icons/fi";
 import ReactMarkdown from "react-markdown";
 import { answer } from "../lib/chatKnowledge";
-import { Visi, createVisi, type VisiStore } from "visi-react";
+import { Visi } from "visi-react";
+import { getVisi } from "../lib/visi";
 import { useTheme } from "../context/theme-context";
 
 type Message = { role: "user" | "assistant"; content: string; follow?: string[] };
@@ -53,33 +54,6 @@ function MdBubble({ content, animate }: { content: string; animate: boolean }) {
   );
 }
 
-let sharedVisi: VisiStore | null = null;
-function getVisi() {
-  if (!sharedVisi) {
-    sharedVisi = createVisi({
-      figure: "visitor",
-      restingMood: "calm",
-      colours: {
-        // mint / violet (Aurora) palette per feeling, listed top of head → bottom of body
-        feelings: {
-          neutral: ["#dcfaf2", "#5fe0c0", "#0f2a26"],
-          calm: ["#e0fbf4", "#6ee6c8", "#10302a"],
-          warm: ["#ece6ff", "#a48bff", "#241c46"],
-          curious: ["#dcf6f8", "#5fd0e0", "#0f2a30"],
-          delighted: ["#efe9ff", "#b29dff", "#2b2050"],
-          unsure: ["#dde6e4", "#8aa39e", "#1c2624"],
-          startled: ["#e6fff8", "#8ff0d6", "#123630"],
-          angry: ["#f6dde8", "#e0609a", "#3d1a2a"],
-          deflated: ["#d5dedc", "#7b8f8b", "#1b2321"],
-          docile: ["#e6eeec", "#a3c2bb", "#232f2c"],
-          disdainful: ["#dddcea", "#8a84b0", "#22202f"],
-        },
-      },
-    });
-  }
-  return sharedVisi;
-}
-
 export default function ChatWidget() {
   const { theme } = useTheme();
   const [visi] = useState(getVisi);
@@ -107,6 +81,7 @@ export default function ChatWidget() {
     scrollToBottom();
   }, [messages, loading, scrollToBottom]);
 
+  const mounted = useRef(false);
   useEffect(() => {
     if (open) {
       visi.listen();
@@ -116,20 +91,14 @@ export default function ChatWidget() {
       const id = window.setTimeout(() => inputRef.current?.focus(), 300);
       return () => window.clearTimeout(id);
     }
+    // skip the first run: the preloader owns Visi's form and mood until it lands here
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
     visi.idle();
     setStatus("Online");
   }, [open, visi]);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onOpen = () => setOpen(true);
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("chat:open", onOpen);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("chat:open", onOpen);
-    };
-  }, []);
 
   useEffect(() => () => window.clearTimeout(idleTimer.current), []);
 
@@ -174,6 +143,25 @@ export default function ChatWidget() {
     },
     [messages, loading, visi],
   );
+
+  const sendRef = useRef(send);
+  sendRef.current = send;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // `chat:open` may carry { question } to ask straight away (used by the About section)
+    const onOpen = (e: Event) => {
+      setOpen(true);
+      const q = (e as CustomEvent<{ question?: string } | undefined>).detail?.question;
+      if (q) window.setTimeout(() => sendRef.current(q), 350);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("chat:open", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("chat:open", onOpen);
+    };
+  }, []);
 
   const onInput = (v: string) => {
     setInput(v);

@@ -7,18 +7,23 @@ import { gsap } from "./smooth";
 
 const STEPS = 48;
 
+/** Height of a rising surface at `k` (0–1 across the screen); `level` is its resting height in px from the top. */
+export function surfaceAt(k: number, level: number, t: number, amp: number) {
+  return (
+    level +
+    amp *
+      (Math.sin(k * Math.PI * 2 * 1.1 + t) * 0.6 +
+        Math.sin(k * Math.PI * 2 * 2.6 - t * 1.6) * 0.28 +
+        Math.sin(k * Math.PI * 2 * 4.9 + t * 2.4) * 0.12)
+  );
+}
+
 /** Liquid filling a vessel from the bottom; `level` is the surface height in px from the top. */
 export function risePath(w: number, h: number, level: number, t: number, amp: number) {
   let d = `M0 ${h} `;
   for (let i = 0; i <= STEPS; i++) {
     const x = (i / STEPS) * w;
-    const k = x / w;
-    const y =
-      level +
-      amp *
-        (Math.sin(k * Math.PI * 2 * 1.1 + t) * 0.6 +
-          Math.sin(k * Math.PI * 2 * 2.6 - t * 1.6) * 0.28 +
-          Math.sin(k * Math.PI * 2 * 4.9 + t * 2.4) * 0.12);
+    const y = surfaceAt(x / w, level, t, amp);
     d += `L${x.toFixed(1)} ${y.toFixed(1)} `;
   }
   return d + `L${w} ${h} Z`;

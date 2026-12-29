@@ -1,0 +1,18 @@
+diff --git a/node_modules/visi-react/dist/core/shader/shader.js b/node_modules/visi-react/dist/core/shader/shader.js
+index bc25d12..d5732c6 100644
+--- a/node_modules/visi-react/dist/core/shader/shader.js
++++ b/node_modules/visi-react/dist/core/shader/shader.js
+@@ -287,10 +287,12 @@ vec4 bodyLayer(vec2 p, vec3 headAt, vec3 pivot, float soft, float needles, float
+     float fat = 0.08 * sin(3.1416 * smoothstep(0.1, 1.0, rise));
+     if (fat > 0.0) bd = smin(bd, length(off - vec2(0.04 * sin(7.0 * uBall), fat - reach)) - fat, 0.06);
+   }
++  // Close the body with a rounded base so the whole figure shows, instead of a bust that fades out.
++  bd = smax(bd, (top - 0.41) - bp.y, 0.09);
+   // The soft edge lies inside the outline, so the figure fades out by the line.
+   float bodyAlpha = 1.0 - smoothstep(-soft, soft * 0.25, bd);
+   // The bust fades out at the bottom. The fade goes as the rim comes up through it, and the rim is its bottom edge from then on.
+-  float fade = smoothstep(top - 0.45, top - 0.23, p.y);
++  float fade = 1.0;
+   bodyAlpha *= mix(fade, 1.0, 1.0 - smoothstep(reach0 - 0.32, reach0 - 0.08, mix(reach0, 0.0, rise))) * (1.0 - smoothstep(0.85, 1.0, rise));
+   // The body's colours are pushed along the way the feeling flows and round its middle.
+   {

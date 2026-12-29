@@ -26,7 +26,8 @@ export default function usePreloadProgress(minDurationMs = 1800) {
     }
 
     const tick = (now: number) => {
-      const elapsed = now - start;
+      // rAF timestamps can trail the performance.now() taken at mount
+      const elapsed = Math.max(0, now - start);
       const cap = readyRef.current ? 100 : 92;
       const target = Math.min(cap, (elapsed / minDurationMs) * 100);
       simulated += (target - simulated) * 0.15;

@@ -455,52 +455,52 @@ export const aboutMeData = {
   description_JA: "私についてのコードスニペット",
   paragraphs_DE: [
     {
-      title: "Erst verstehen, dann benutzen",
-      description: "Vom verschlüsselten Dateisystem in C bis zu gehärteten Pods auf Kyma gehe ich eine Ebene tiefer als die Doku eines Tools, damit ich es auch um 2 Uhr nachts debuggen kann.",
+      title: "Erst das Problem, dann der Stack",
+      description: "Ich fange bei den Menschen an, die das Problem spüren, und bei dem, was „fertig“ für sie bedeutet. Die Tools kommen danach, und braucht das Problem ein neues, arbeite ich bis Freitag produktiv damit.",
       icon: hardwareicon,
     },
     {
-      title: "Ich lehre, was ich ausliefere",
-      description: "Im AI Learning Enablement Team von SAP mache ich aus dem, was ich baue, Sessions zu RAG, Joule und Claude Code, damit ganze Teams es nutzen können und nicht nur ich.",
+      title: "Lernen mit Absicht",
+      description: "DevOps, KI, Security, Cloud: Ich nehme mir jeden Tag Zeit, eine Ebene tiefer zu gehen. Gerade sind das ein M.Tech an der BITS Pilani und Zertifizierungen in AWS, Kubernetes und Terraform.",
       icon: travelicon,
     },
     {
       title: "Abseits der Tastatur",
-      description: "Musik, Gaming, Reisen und eine stetig wachsende Liste neugieriger Dinge, die ich als Nächstes lernen will. Daraus kommen die meisten neuen Ideen.",
+      description: "Musik, Gaming, Reisen und eine stetig wachsende Liste neugieriger Dinge, die ich als Nächstes lernen will. Die meisten neuen Ideen kommen mir abseits des Bildschirms.",
       icon: caricon,
     },
   ],
   paragraphs_EN: [
     {
-      title: "I understand it before I use it",
-      description: "From writing an encrypted filesystem in C to hardening pods on Kyma, I go one layer deeper than a tool's docs, so I can still debug it at 2am.",
+      title: "Problem first, stack second",
+      description: "I start with the people who feel the pain and what ‘done’ means to them. The tools come after, and if the problem needs a new one, I'll be productive with it by Friday.",
       icon: hardwareicon,
     },
     {
-      title: "I teach what I ship",
-      description: "On SAP's AI Learning Enablement team I turn what I build into sessions on RAG, Joule and Claude Code, so whole teams can use it, not just me.",
+      title: "Learning on purpose",
+      description: "DevOps, AI, security, cloud: I make time every day to go a layer deeper. Right now that's an M.Tech at BITS Pilani and certifications in AWS, Kubernetes and Terraform.",
       icon: travelicon,
     },
     {
       title: "Off the keyboard",
-      description: "Music, gaming, travel and a running list of curious things to learn next. That's where most of the new ideas come from.",
+      description: "Music, gaming, travel and a running list of curious things to learn next. Most of my new ideas turn up away from the screen.",
       icon: caricon,
     },
   ],
   paragraphs_JA: [
     {
-      title: "使う前に理解する",
-      description: "C言語の暗号化ファイルシステムからKyma上のPod堅牢化まで、ツールのドキュメントより一段深く理解し、深夜2時でもデバッグできるようにしています。",
+      title: "課題が先、技術は後",
+      description: "まず課題を抱える人たちと、彼らにとっての「完成」から始めます。ツールはその後。課題が新しいツールを必要とするなら、金曜までには使いこなします。",
       icon: hardwareicon,
     },
     {
-      title: "出荷したものを教える",
-      description: "SAPのAIラーニング推進チームでは、自分が作ったものをRAG・Joule・Claude Codeのセッションにし、自分だけでなくチーム全体が使えるようにしています。",
+      title: "意図して学び続ける",
+      description: "DevOps、AI、セキュリティ、クラウド。毎日時間をとって一段深く学んでいます。今はBITS PilaniでのM.Techと、AWS・Kubernetes・Terraformの認定資格に取り組んでいます。",
       icon: travelicon,
     },
     {
       title: "キーボードを離れて",
-      description: "音楽、ゲーム、旅行、そして次に学びたい好奇心のリスト。新しいアイデアの多くはそこから生まれます。",
+      description: "音楽、ゲーム、旅行、そして次に学びたい好奇心のリスト。新しいアイデアの多くは画面を離れたときに生まれます。",
       icon: caricon,
     },
   ],
