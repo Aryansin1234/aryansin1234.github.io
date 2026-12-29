@@ -349,7 +349,7 @@ pie showData
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=aryansin1234&theme=tokyonight" width="32%" />
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=aryansin1234&theme=tokyonight&utcOffset=5.5" width="32%" />
 
-<img src="https://github-trophies.vercel.app/?username=aryansin1234&theme=tokyonight&no-frame=true&no-bg=true&column=-1&margin-w=8" width="100%" />
+<img src="https://github-trophies.vercel.app/?username=aryansin1234&theme=tokyonight&no-frame=true&no-bg=true&column=7&row=1&margin-w=8" width="100%" />
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=aryansin1234&theme=tokyo-night&hide_border=true&bg_color=090e10&color=5fe0c0&line=a48bff&point=ffffff&area=true&area_color=13624f" width="100%" />
 
