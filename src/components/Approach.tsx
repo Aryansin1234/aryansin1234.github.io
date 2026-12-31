@@ -166,9 +166,9 @@ const Approach: React.FC = () => {
           aside={
             <p>
               {t({
-                en: "Forward deployed means owning the outcome, not the ticket. This is how I take an ambiguous problem to a system people depend on.",
-                de: "Forward Deployed heißt: Verantwortung für das Ergebnis, nicht für das Ticket. So bringe ich ein unklares Problem zu einem System, auf das sich Menschen verlassen.",
-                ja: "フォワードデプロイドとは、チケットではなく成果を担うこと。曖昧な課題を人々が頼るシステムへ導く方法です。",
+                en: "I own the outcome, not the ticket. This is how I take an ambiguous problem to a system people depend on.",
+                de: "Ich übernehme Verantwortung für das Ergebnis, nicht für das Ticket. So bringe ich ein unklares Problem zu einem System, auf das sich Menschen verlassen.",
+                ja: "チケットではなく成果を担う。曖昧な課題を人々が頼るシステムへ導く方法です。",
               })}
             </p>
           }

@@ -11,6 +11,7 @@ import { slugify } from "../assets/lib/slug";
 import { useLanguage } from "../context/language-context";
 import { gsap, ScrollTrigger, useSmoothScroll } from "../lib/smooth";
 import { useReveal } from "../components/ui/primitives";
+import { usePageTitle } from "../lib/title";
 
 const CHAPTERS = [
   { id: "overview", en: "Overview", de: "Überblick", ja: "概要" },
@@ -46,6 +47,7 @@ const CaseStudy: React.FC = () => {
   const lang = (s: CaseStudySection) => (language === "DE" ? s.de : s.en);
 
   useReveal(ref, [slug, language]);
+  usePageTitle(project ? project.title.split(" — ")[0] : t({ en: "Project not found", de: "Projekt nicht gefunden", ja: "プロジェクトが見つかりません" }));
 
   /* Next/previous swaps the slug without a route remount, so re-measure here too */
   useEffect(() => {

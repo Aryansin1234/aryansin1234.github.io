@@ -351,7 +351,7 @@ const Preloader: React.FC = () => {
     <>
       <span className="pl-corner pl-tl mono">Aryan Singh</span>
       <span className="pl-corner pl-tr mono">Portfolio ©2026</span>
-      <span className="pl-corner pl-bl mono">Forward Deployed · Agentic AI</span>
+      <span className="pl-corner pl-bl mono">Agentic AI · Cloud</span>
       <span className="pl-corner pl-br mono">Bengaluru, IN</span>
       <p className="pl-status mono">
         <span className="pl-dot" />

@@ -8,6 +8,11 @@ export const META: Record<string, { kind: string; line: { en: string; de: string
     line: { en: "Multi-agent AI coding platform", de: "Multi-Agenten-Coding-Plattform", ja: "マルチエージェントAIコーディング基盤" },
     facts: ["6 specialised agents, in parallel", "8–12k token budget, cosine-ranked", "Human-in-the-loop gate"],
   },
+  "Systems Notebook": {
+    kind: "Learning · Open source",
+    line: { en: "Interactive system design and agentic AI notebook", de: "Interaktives Notizbuch für System Design und agentische KI", ja: "システム設計とエージェントAIのインタラクティブノート" },
+    facts: ["185 topics across 13 domains", "Playable request walkthroughs", "Offline-first PWA"],
+  },
   FuseVault: {
     kind: "Systems · Security",
     line: { en: "Encrypted FUSE filesystem in C", de: "Verschlüsseltes FUSE-Dateisystem in C", ja: "C製の暗号化FUSEファイルシステム" },
@@ -32,7 +37,7 @@ export const META: Record<string, { kind: string; line: { en: string; de: string
 /* Some projects ship to a marketplace instead of a live URL */
 export const marketplaceOf = (p: Project) => ("marketplaceurl" in p ? (p.marketplaceurl as string) : "");
 
-export const ORDER = ["CREW", "FuseVault", "InkDown", "Neuro Detect", "Dev Sphere"];
+export const ORDER = ["CREW", "Systems Notebook", "FuseVault", "InkDown", "Neuro Detect", "Dev Sphere"];
 export const keyOf = (p: Project) => ORDER.find((o) => p.title.startsWith(o)) ?? p.title;
 export const projects = [...projectsData].sort((a, b) => ORDER.indexOf(keyOf(a)) - ORDER.indexOf(keyOf(b)));
 

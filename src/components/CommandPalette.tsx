@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiArrowUpRight, FiCopy, FiCornerDownLeft, FiFileText, FiGlobe, FiMessageCircle, FiMoon, FiSearch, FiSun } from "react-icons/fi";
+import { FiArrowUpRight, FiBriefcase, FiCopy, FiCornerDownLeft, FiFileText, FiGlobe, FiMessageCircle, FiMoon, FiSearch, FiSun } from "react-icons/fi";
 import { navLinks, sideBarLeftSocials, sideBarRightMail } from "../assets/lib/data";
 import { META, keyOf, projects } from "../assets/lib/projectMeta";
 import { slugify } from "../assets/lib/slug";
@@ -38,7 +38,7 @@ const SECTION_DETAIL: Record<string, string> = {
   "#home": "Back to the top: the fluid-ink hero.",
   "#about": "Who Aryan is, the numbers, and three working principles.",
   "#approach": "Embed, prototype, productionize, scale and hand off.",
-  "#work": "CREW, FuseVault, InkDown, Neuro Detect and more.",
+  "#work": "CREW, Systems Notebook, FuseVault, InkDown and more.",
   "#experience": "Two STAR Scholar roles at SAP Labs India, education and research.",
   "#stack": "The tools across agentic AI, cloud and data, and where they shipped.",
   "#certifications": "AWS, Kubernetes, Terraform and Claude certifications in progress.",
@@ -76,7 +76,6 @@ const CommandPalette: React.FC = () => {
   const navigate = useNavigate();
   const { t, toggleLanguage, language } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -153,6 +152,16 @@ const CommandPalette: React.FC = () => {
         keywords: "chatbot assistant help question",
         icon: FiMessageCircle,
         run: () => window.dispatchEvent(new Event("chat:open")),
+      },
+      {
+        id: "hire",
+        group: "do",
+        label: t({ en: "Hiring pack", de: "Recruiting-Paket", ja: "採用資料" }),
+        tag: t({ en: "One page", de: "One-Pager", ja: "1枚" }),
+        detail: t({ en: "Experience, top projects, skills and contact on one printable page.", de: "Erfahrung, Top-Projekte, Skills und Kontakt auf einer druckbaren Seite.", ja: "経験・主要プロジェクト・スキル・連絡先を1枚に。" }),
+        keywords: "hire recruiter job cv resume one pager print pdf",
+        icon: FiBriefcase,
+        run: () => navigate("/hire"),
       },
       {
         id: "resume",

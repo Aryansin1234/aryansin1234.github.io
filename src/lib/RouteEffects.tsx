@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { ScrollTrigger, useSmoothScroll } from "./smooth";
+import { trackEvent, trackPage } from "./analytics";
 
 /*
  * Keeps scroll-driven animation correct across client-side navigation.
@@ -48,6 +49,26 @@ export default function RouteEffects() {
       ro.disconnect();
     };
   }, [lenis]);
+
+  // Visit stats: a page view per route, plus résumé, email and outbound link clicks
+  useEffect(() => {
+    // after the page's own effects have set its title
+    const id = window.setTimeout(() => trackPage(pathname), 0);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a) return;
+      const href = a.getAttribute("href") ?? "";
+      if (/\.pdf$/i.test(href)) trackEvent("resume-open");
+      else if (href.startsWith("mailto:")) trackEvent("email-click");
+      else if (a.host && a.host !== location.host) trackEvent(`outbound/${a.host.replace(/^www\./, "")}`);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   return null;
 }

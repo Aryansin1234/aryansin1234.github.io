@@ -117,4 +117,26 @@ export const caseStudyData: Record<string, CaseStudy> = {
       { en: "No agent-written code reaches GitHub without an explicit human approval step.", de: "Kein agentengenerierter Code erreicht GitHub ohne einen expliziten menschlichen Freigabeschritt." },
     ],
   },
+  "systems-notebook": {
+    problem: {
+      en: "Most system design notes are static boxes and arrows: they show the components but not how a request actually moves, and they rarely cover the follow-up questions interviewers ask or the newer world of LLM and agentic systems.",
+      de: "Die meisten System-Design-Notizen sind statische Kästen und Pfeile: Sie zeigen die Komponenten, aber nicht, wie ein Request tatsächlich durchläuft, und decken selten die Folgefragen in Interviews oder die neuere Welt der LLM- und Agentensysteme ab.",
+    },
+    approach: [
+      { en: "Write every topic as one MDX file, so adding or editing a topic is a single file that shows up automatically.", de: "Jedes Thema als eine MDX-Datei schreiben, sodass ein neues oder geändertes Thema nur eine Datei ist, die automatisch erscheint." },
+      { en: "Give each topic live, theme-aware Mermaid diagrams plus a playable walkthrough that animates the request hop by hop.", de: "Jedem Thema live gerenderte, theme-bewusste Mermaid-Diagramme geben, dazu einen abspielbaren Walkthrough, der den Request Hop für Hop animiert." },
+      { en: "Turn the core trade-offs into simulators you can break: load balancer, hash ring, token bucket, CAP, cache eviction and sharding.", de: "Die zentralen Trade-offs in Simulatoren verwandeln, die man kaputt machen kann: Load Balancer, Hash Ring, Token Bucket, CAP, Cache-Eviction und Sharding." },
+      { en: "Ship it as an offline-first PWA with progress, saved topics and notes stored only in the browser, so no account is ever needed.", de: "Als offline-fähige PWA ausliefern, mit Fortschritt, gespeicherten Themen und Notizen nur im Browser, sodass nie ein Konto nötig ist." },
+    ],
+    architecture: [
+      { en: "Content layer — 185 MDX topics across 13 domains, with reusable components (Callout, QA, Compare, ProsCons, KeyNumbers, Walkthrough).", de: "Content-Schicht — 185 MDX-Themen in 13 Bereichen, mit wiederverwendbaren Komponenten (Callout, QA, Compare, ProsCons, KeyNumbers, Walkthrough)." },
+      { en: "App layer — React 19 and Vite 8 with hash routing, so it runs on any static host; Cmd/Ctrl + K command palette and a radial quick-settings dial.", de: "App-Schicht — React 19 und Vite 8 mit Hash-Routing, sodass es auf jedem statischen Host läuft; Cmd/Ctrl + K Command Palette und ein radiales Quick-Settings-Menü." },
+      { en: "Reading layer — 11 fonts including OpenDyslexic, focus mode and a reading ruler, all tuned per reader.", de: "Lese-Schicht — 11 Schriften inklusive OpenDyslexic, Fokusmodus und Leselineal, individuell einstellbar." },
+      { en: "Delivery — vite-plugin-pwa (Workbox) for full offline use, built and published to GitHub Pages by GitHub Actions on every push.", de: "Delivery — vite-plugin-pwa (Workbox) für vollständige Offline-Nutzung, bei jedem Push per GitHub Actions gebaut und auf GitHub Pages veröffentlicht." },
+    ],
+    impact: [
+      { en: "185 topics, 11 learning paths and a flashcard drill built from every interview question, in one place.", de: "185 Themen, 11 Lernpfade und ein Karteikarten-Drill aus allen Interviewfragen, an einem Ort." },
+      { en: "Works fully offline and installs on iPhone, Android and desktop, with nothing leaving the reader's browser.", de: "Funktioniert vollständig offline und lässt sich auf iPhone, Android und Desktop installieren, ohne dass etwas den Browser verlässt." },
+    ],
+  },
 };

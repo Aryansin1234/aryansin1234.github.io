@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiArrowUpRight, FiCheck, FiCopy, FiSend, FiRotateCcw } from "react-icons/fi";
+import { FiArrowUpRight, FiBriefcase, FiCheck, FiCopy, FiSend, FiRotateCcw } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { contactData, sideBarLeftSocials, sideBarRightMail, toastMessages } from "../assets/lib/data";
@@ -13,7 +14,7 @@ const MAX_MESSAGE = 1200;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const TOPICS = [
-  { id: "fde", en: "Hiring · Forward Deployed role", de: "Recruiting · Forward-Deployed-Rolle", ja: "採用 · FDE職" },
+  { id: "hire", en: "Hiring · Full-time role", de: "Recruiting · Festanstellung", ja: "採用 · 正社員" },
   { id: "agent", en: "Build an agent", de: "Einen Agenten bauen", ja: "エージェント開発" },
   { id: "platform", en: "Platform & infra", de: "Plattform & Infra", ja: "基盤 & インフラ" },
   { id: "hi", en: "Just saying hi", de: "Einfach Hallo", ja: "ご挨拶" },
@@ -219,7 +220,7 @@ const Contact: React.FC = () => {
               </div>
               <div className="cstatus-cell">
                 <span className="mono cstatus-k">{t({ en: "Open to", de: "Offen für", ja: "募集" })}</span>
-                <span className="cstatus-v">FDE · 2026</span>
+                <span className="cstatus-v">New roles · 2026</span>
               </div>
             </div>
 
@@ -234,6 +235,23 @@ const Contact: React.FC = () => {
                 </li>
               ))}
             </ul>
+
+            <Link to="/hire" className="chire" data-reveal>
+              <span className="chire-ico">
+                <FiBriefcase />
+              </span>
+              <span className="chire-text">
+                <strong>{t({ en: "Hiring? Get the one-page pack", de: "Recruiting? Zum One-Pager", ja: "採用担当の方へ：1枚資料" })}</strong>
+                <span>
+                  {t({
+                    en: "Experience, top projects, skills and contact on one printable page.",
+                    de: "Erfahrung, Top-Projekte, Skills und Kontakt auf einer druckbaren Seite.",
+                    ja: "経験・主要プロジェクト・スキル・連絡先を印刷できる1枚に。",
+                  })}
+                </span>
+              </span>
+              <FiArrowUpRight className="chire-arrow" />
+            </Link>
           </div>
 
           {/* Right: brief builder */}

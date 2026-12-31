@@ -36,15 +36,15 @@ const INTENTS: Intent[] = [
   {
     id: "about",
     keys: ["who is aryan", "who are you", "about aryan", "about him", "introduce", "summary", "overview", "tell me about aryan", "~background", "himself", "~profile"],
-    answer: `**Aryan Singh** is a **Forward Deployed Engineer** focused on **agentic AI**, with a DevOps and cloud-native background. He's a **STAR Scholar at SAP Labs India** in Bengaluru, on the AI Learning Enablement team.
+    answer: `**Aryan Singh** is an **agentic AI and cloud engineer**, an all-rounder who works across the stack and loves picking up whatever's new in tech. He's a **STAR Scholar at SAP Labs India** in Bengaluru, on the AI Learning Enablement team.
 
 He builds at the point where cloud infrastructure meets multi-agent systems:
 - **Agents:** LangChain / LangGraph orchestration, RAG, LLM systems
 - **Platform:** AWS, GCP, SAP BTP (Cloud Foundry, Kyma), Kubernetes, CI/CD
 - **Depth:** from an encrypted filesystem written in C to Kubernetes-native security hardening
 
-He's **open to Forward Deployed roles in 2026**.`,
-    follow: ["What has Aryan shipped at SAP?", "Why is he a fit for Forward Deployed roles?", "How can I contact him?"],
+He's **open to new roles in 2026**.`,
+    follow: ["What has Aryan shipped at SAP?", "What makes Aryan stand out?", "How can I contact him?"],
   },
   {
     id: "sap",
@@ -117,10 +117,11 @@ He demoed it at **d-com 2026**.`,
     keys: ["~projects", "~project", "portfolio", "~built", "~build", "work samples", "side project", "github repos", "what has he made"],
     answer: `Aryan's main projects:
 1. **CREW:** self-hosted multi-agent coding platform (LangGraph, 6 parallel agents)
-2. **FuseVault:** encrypted FUSE filesystem written from scratch in **C**
-3. **InkDown:** open-source Markdown → PDF / Word / EPUB / slides engine, also a **VS Code extension**
-4. **Neuro Detect:** published brain-tumour detection CNN, deployed on **AWS** with **Terraform**
-5. **Dev Sphere:** the previous version of this portfolio
+2. **Systems Notebook:** interactive, offline-first system design and agentic AI notebook (185 topics, live simulators)
+3. **FuseVault:** encrypted FUSE filesystem written from scratch in **C**
+4. **InkDown:** open-source Markdown → PDF / Word / EPUB / slides engine, also a **VS Code extension**
+5. **Neuro Detect:** published brain-tumour detection CNN, deployed on **AWS** with **Terraform**
+6. **Dev Sphere:** the previous version of this portfolio
 
 Each one has a case study in the **Work** section.`,
     follow: ["Tell me about the CREW agent platform", "What is FuseVault?", "What is InkDown?"],
@@ -135,7 +136,21 @@ Each one has a case study in the **Work** section.`,
 - A **human-in-the-loop gate** before anything is pushed to GitHub
 
 **Stack:** Python, FastAPI, LangGraph, ChromaDB, Claude, Next.js, Mem0.`,
-    follow: ["What is FuseVault?", "What's his agentic AI stack?", "Why is he a fit for Forward Deployed roles?"],
+    follow: ["What is FuseVault?", "What's his agentic AI stack?", "What makes Aryan stand out?"],
+  },
+  {
+    id: "systemsnotebook",
+    keys: ["systems notebook", "system notebook", "notebook", "system design", "hld", "lld", "interview prep", "simulator"],
+    answer: `**Systems Notebook** is an interactive, **offline-first notebook** for system design, AI and agentic systems, HLD, LLD, deployment and interview prep:
+- **185 topics** across **13 domains**, each with live **Mermaid** diagrams and a playable hop-by-hop request walkthrough
+- **11 learning paths** and a flashcard drill built from every interview question
+- Live simulators: load balancer, hash ring, token bucket, CAP, cache eviction, sharding
+- Installable **PWA**; progress and notes stay in your browser
+
+**Stack:** React 19, Vite 8, MDX, Mermaid, vite-plugin-pwa, GitHub Actions → GitHub Pages.
+- [Live site](https://aryansin1234.github.io/systems-notebook/)
+- [GitHub](${LINKS.github}/systems-notebook)`,
+    follow: ["Tell me about the CREW agent platform", "What is InkDown?", "What projects has he built?"],
   },
   {
     id: "fusevault",
@@ -178,13 +193,14 @@ Source: [GitHub](${LINKS.github}/Brain-Tumor-Detection-Application)`,
     follow: ["What is Neuro Detect?", "What's his education?", "What projects has he built?"],
   },
   {
-    id: "fde",
-    keys: ["forward deployed", "fde", "~fit", "why hire", "hire him", "why should", "good fit", "strengths", "strength", "what makes him", "stand out", "unique"],
-    answer: `Why Aryan fits **Forward Deployed** work:
+    id: "fit",
+    keys: ["forward deployed", "fde", "all rounder", "all-rounder", "generalist", "passionate", "~fit", "why hire", "hire him", "why should", "good fit", "strengths", "strength", "what makes him", "stand out", "unique"],
+    answer: `What makes Aryan stand out:
 - **He ships end to end.** At SAP he's taken platforms from architecture to deployment (Vibeathon on Kyma, Techingo at 1,000+ concurrent users).
 - **He covers both layers.** Agent systems (LangGraph, RAG, multi-agent orchestration) *and* the platform they run on (Kubernetes, Istio, SSO, CI/CD).
 - **He's customer-facing.** He presents and trains regularly: Scholar Training, Academy for Cloud Delivery, AI Roadshow, Invent for Scholars.
 - **He goes deep.** He wrote an encrypted filesystem in C and does security hardening, not just glue code.
+- **He chases what's next.** From LLM agents to new cloud tooling, he picks up trending tech early and ships something real with it.
 
 His approach in four moves: **Embed → Prototype → Productionize → Scale & hand off.**`,
     follow: ["How does he approach a new problem?", "What has Aryan shipped at SAP?", "How can I contact him?"],
@@ -197,7 +213,7 @@ His approach in four moves: **Embed → Prototype → Productionize → Scale & 
 2. **Prototype:** get a working agent in front of users in days, not weeks.
 3. **Productionize:** harden it: Kubernetes, SSO, audit logs, evals and monitoring.
 4. **Scale & hand off:** document, train the team and make sure it runs without him.`,
-    follow: ["Why is he a fit for Forward Deployed roles?", "What's his agentic AI stack?", "How can I contact him?"],
+    follow: ["What makes Aryan stand out?", "What's his agentic AI stack?", "How can I contact him?"],
   },
   {
     id: "stack",
@@ -280,15 +296,15 @@ He also **teaches** this: RAG and Claude Code sessions at SAP.`,
 - **GitHub:** [Aryansin1234](${LINKS.github})
 
 You can also send a brief through the **Contact** form at the bottom of the page. He usually replies **within 24 hours**.`,
-    follow: ["Is he open to new roles?", "Where is he based?", "Why is he a fit for Forward Deployed roles?"],
+    follow: ["Is he open to new roles?", "Where is he based?", "What makes Aryan stand out?"],
   },
   {
     id: "availability",
     keys: ["available", "availability", "open to", "looking for", "hiring", "opportunities", "opportunity", "~roles", "~role", "job offer", "~join", "notice period", "relocate", "relocation", "remote", "freelance"],
-    answer: `Yes. Aryan is **open to Forward Deployed roles in 2026**, especially work that combines **agentic AI** with production **cloud / platform** engineering.
+    answer: `Yes. Aryan is **open to new roles in 2026**, especially work that combines **agentic AI** with production **cloud / platform** engineering, or anything new and exciting in tech.
 
 The best next step is to email him at [${LINKS.email}](mailto:${LINKS.email}) or use the **Contact** form with a quick brief. For specifics like start dates or location, he'll answer directly.`,
-    follow: ["How can I contact him?", "Where is he based?", "Why is he a fit for Forward Deployed roles?"],
+    follow: ["How can I contact him?", "Where is he based?", "What makes Aryan stand out?"],
   },
   {
     id: "location",
@@ -340,7 +356,7 @@ The previous version, **Dev Sphere**, used React, Tailwind, Framer Motion and Em
 const FALLBACK: Reply = {
   content: `I don't have an answer for that one. I only know what's on Aryan's portfolio. I can tell you about:
 - his **work at SAP** (Vibeathon, AgentX, Techingo, AI enablement)
-- his **projects** (CREW, FuseVault, InkDown, Neuro Detect)
+- his **projects** (CREW, Systems Notebook, FuseVault, InkDown, Neuro Detect)
 - his **stack**, **education**, **certifications** and **research paper**
 - how to **contact** him
 

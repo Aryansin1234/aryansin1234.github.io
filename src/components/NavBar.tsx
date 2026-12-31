@@ -184,7 +184,7 @@ const NavBar: React.FC = () => {
             <span className="nav-name" ref={nameRef}>
               Aryan Singh
             </span>
-            <span className="nav-role mono">Forward Deployed Engineer</span>
+            <span className="nav-role mono">Agentic AI & Cloud Engineer</span>
           </button>
         </div>
 
@@ -322,14 +322,24 @@ const NavBar: React.FC = () => {
               </span>
               <p>
                 {t({
-                  en: "STAR Scholar at SAP Labs India, AI Learning Enablement. Open to Forward Deployed roles in 2026.",
-                  de: "STAR Scholar bei SAP Labs India, AI Learning Enablement. Offen für Forward-Deployed-Rollen 2026.",
-                  ja: "SAP Labs India STARスカラー（AIラーニング推進）。2026年のフォワードデプロイド職を募集中。",
+                  en: "STAR Scholar at SAP Labs India, AI Learning Enablement. Open to new roles in 2026.",
+                  de: "STAR Scholar bei SAP Labs India, AI Learning Enablement. Offen für neue Rollen 2026.",
+                  ja: "SAP Labs India STARスカラー（AIラーニング推進）。2026年の新しい機会を募集中。",
                 })}
               </p>
               <a className="menu-mail" href={sideBarRightMail.link}>
                 {sideBarRightMail.text}
               </a>
+              <button
+                className="menu-hire"
+                onClick={() => {
+                  setMenuOpen(false);
+                  navigate("/hire");
+                }}
+              >
+                <span>{t({ en: "Hiring? Get the one-page pack", de: "Recruiting? Zum One-Pager", ja: "採用担当の方へ：1枚資料" })}</span>
+                <FiArrowUpRight />
+              </button>
             </div>
             <ul className="menu-socials">
               {sideBarLeftSocials.map((s) => (

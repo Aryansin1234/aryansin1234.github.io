@@ -69,9 +69,9 @@ const Hero: React.FC = () => {
           <p className="hero-kicker hero-in">
             <span className="hero-kicker-dot" />
             {t({
-              en: "Aryan Singh, Forward Deployed Engineer",
-              de: "Aryan Singh, Forward Deployed Engineer",
-              ja: "Aryan Singh · フォワードデプロイドエンジニア",
+              en: "Aryan Singh, Agentic AI & Cloud Engineer",
+              de: "Aryan Singh, Agentic AI & Cloud Engineer",
+              ja: "Aryan Singh · エージェントAI & クラウドエンジニア",
             })}
           </p>
           <WaveHeadline
@@ -120,7 +120,7 @@ const Hero: React.FC = () => {
 
         <div className="hero-foot hero-in">
           <span>
-            {t({ en: "Open to Forward Deployed roles in 2026", de: "Offen für Forward-Deployed-Rollen 2026", ja: "2026年のFDE職を募集中" })}
+            {t({ en: "Open to new roles in 2026", de: "Offen für neue Rollen 2026", ja: "2026年の新しい機会を募集中" })}
           </span>
           <span className="mono">Bengaluru {time} IST</span>
           <span className="hero-hint">{t({ en: "Move to stir the ink", de: "Bewegen, um die Tinte zu rühren", ja: "動かしてインクをかき混ぜる" })}</span>

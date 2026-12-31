@@ -61,7 +61,7 @@ const Marquee: React.FC = () => {
 
   return (
     <div className="marquee" ref={ref} aria-label="Focus areas">
-      <Row items={["Forward Deployed", "Agentic AI", "Multi-Agent Systems", "LangGraph", "Customer-Embedded", "Zero to Production"]} />
+      <Row items={["Agentic AI", "Multi-Agent Systems", "LangGraph", "Cloud & DevOps", "Full Stack", "Zero to Production"]} />
       <Row outline items={["Kubernetes", "SAP BTP", "Terraform", "Istio", "Observability", "Cloud Native", "Platform Engineering"]} />
     </div>
   );

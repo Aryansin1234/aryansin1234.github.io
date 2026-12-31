@@ -12,7 +12,7 @@ type Message = { role: "user" | "assistant"; content: string; follow?: string[] 
 const SUGGESTIONS = [
   "What has Aryan shipped at SAP?",
   "Tell me about the CREW agent platform",
-  "Why is he a fit for Forward Deployed roles?",
+  "What makes Aryan stand out?",
   "What's his cloud & DevOps stack?",
 ];
 

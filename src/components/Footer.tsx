@@ -5,6 +5,7 @@ import { navLinks, sideBarLeftSocials, sideBarRightMail } from "../assets/lib/da
 import { useLanguage } from "../context/language-context";
 import { gsap, useSmoothScroll } from "../lib/smooth";
 import { SplitWords } from "./ui/primitives";
+import FlowField from "./ui/FlowField";
 
 const NAME = "Aryan Singh";
 
@@ -127,13 +128,14 @@ const Footer: React.FC = () => {
   };
 
   const ctaWords = t({ en: "Got something worth *shipping?*", de: "Etwas, das es wert ist, *ausgeliefert* zu werden?", ja: "*出荷*する価値のあるもの、ありますか？" });
-  const ringText = "LET'S TALK · OPEN TO FORWARD DEPLOYED ROLES · 2026 · ";
+  const ringText = "LET'S TALK · AGENTIC AI · CLOUD · OPEN TO NEW ROLES · ";
 
   return (
     <footer className="footer" ref={ref}>
       <div className="wrap">
         {/* CTA band */}
         <div className="foot-cta">
+          <FlowField className="foot-flow" />
           <h2 className="foot-cta-title">
             <SplitWords text={ctaWords} />
           </h2>
@@ -201,6 +203,11 @@ const Footer: React.FC = () => {
                 <a className="foot-link" href="/Aryan%20Singh%20Resume.pdf" target="_blank" rel="noreferrer">
                   {t({ en: "Résumé", de: "Lebenslauf", ja: "履歴書" })} <FiArrowUpRight className="foot-link-arrow" />
                 </a>
+              </li>
+              <li>
+                <button className="foot-link" onClick={() => navigate("/hire")}>
+                  {t({ en: "Hiring pack", de: "Recruiting-Paket", ja: "採用資料" })} <FiArrowUpRight className="foot-link-arrow" />
+                </button>
               </li>
             </ul>
           </div>

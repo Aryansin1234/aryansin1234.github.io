@@ -8,6 +8,7 @@ import DevSphere from "../../assets/img/Dev Sphere.jpeg";
 import fusevaultimage from "../../assets/img/Fusevault.png";
 import inkdownimage from "../../assets/img/InkDown.png";
 import crewcover from "../../assets/img/crew-cover.svg";
+import systemsnotebookimage from "../../assets/img/systems-notebook.jpg";
 import nextjsiconwhite from "../../assets/icons/nextjsiconwhite.svg";
 import profilepicture from "../img/profile.jpg";
 import caricon from "../../assets/icons/car-icon.svg";
@@ -67,9 +68,9 @@ export const headerIntroData = {
     ja: "こんにちは、Aryanです",
   },
   subtitle: {
-    de: "Forward Deployed Engineer · Agentic AI",
-    en: "Forward Deployed Engineer · Agentic AI",
-    ja: "フォワードデプロイドエンジニア · エージェントAI",
+    de: "Agentic AI & Cloud Engineer",
+    en: "Agentic AI & Cloud Engineer",
+    ja: "エージェントAI & クラウドエンジニア",
   },
   description: {
     de: "Ich bin Aryan Singh, STAR Scholar bei SAP Labs India und M.Tech-Student (Software Engineering) an der BITS Pilani. Ich baue Produktionssysteme an der Schnittstelle von Cloud-Infrastruktur und Agentic AI – mit Praxis in Multi-Cloud (AWS, GCP, SAP BTP Cloud Foundry & Kyma), Kubernetes und CI/CD sowie wachsender Tiefe in LangGraph-Multi-Agenten-Orchestrierung, RAG und LLM-Systemen. Heute im AI Learning Enablement Team, wo ich Teams RAG, Joule und Claude Code näherbringe und die Tools dahinter baue. Ich gehe über oberflächliche Tool-Nutzung hinaus – vom verschlüsselten Dateisystem in C bis zur Kubernetes-nativen Sicherheitshärtung.",
@@ -244,6 +245,33 @@ export const projectsData = [
       second: "secondary-btn",
       icon: "white",
       projectcolor: "#9daaf2",
+    },
+  },
+  {
+    title: "Systems Notebook",
+    description:
+      "Ein interaktives, offline-fähiges Notizbuch für System Design, KI- und agentische Systeme, HLD, LLD, Deployment und Interview-Vorbereitung: 185 Themen in 13 Bereichen, jeweils mit Live-Mermaid-Diagrammen, abspielbaren Schritt-für-Schritt-Request-Walkthroughs, Vergleichstabellen und echten Interview-Folgefragen. Dazu 11 Lernpfade, ein Karteikarten-Drill und Live-Simulatoren (Load Balancer, Hash Ring, Token Bucket, CAP, Cache-Eviction, Sharding), installierbar als PWA.",
+    description_EN:
+      "An interactive, offline-first notebook for system design, AI and agentic systems, HLD, LLD, deployment and interview prep: 185 topics across 13 domains, each with live Mermaid diagrams, playable hop-by-hop request walkthroughs, comparison tables and the follow-up questions interviewers actually ask. Adds 11 learning paths, a flashcard drill and live simulators (load balancer, hash ring, token bucket, CAP, cache eviction, sharding), all installable as a PWA.",
+    description_JA:
+      "システム設計、AI・エージェントシステム、HLD、LLD、デプロイ、面接対策のためのインタラクティブでオフラインファーストなノートブック。13分野185トピックそれぞれに、ライブMermaid図、ホップごとに再生できるリクエストのウォークスルー、比較表、実際の面接で聞かれるフォローアップ質問を収録。11の学習パス、フラッシュカード、ライブシミュレーター（ロードバランサー、ハッシュリング、トークンバケット、CAP、キャッシュ追い出し、シャーディング）も備え、PWAとしてインストール可能。",
+    technologies: [
+      { name: "React", icon: reacticon },
+      { name: "Vitejs", icon: vitejsicon },
+      { name: "JavaScript", icon: javascripticon },
+      { name: "NodeJS", icon: nodejsicon },
+      { name: "GitHub Actions", icon: githubiconwhite },
+    ],
+    image: systemsnotebookimage,
+    deploymenturl: "https://aryansin1234.github.io/systems-notebook/",
+    githuburl: "https://github.com/Aryansin1234/systems-notebook",
+    githubicon: FiGithub,
+    deploymenticon: FiLink,
+    colors: {
+      main: "main-btn",
+      second: "secondary-btn",
+      icon: "white",
+      projectcolor: "#F26B3A",
     },
   },
 ] as const;

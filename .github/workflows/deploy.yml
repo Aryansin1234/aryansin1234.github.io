@@ -35,6 +35,8 @@ jobs:
           VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
           VITE_CONTACT_EMAIL: ${{ secrets.VITE_CONTACT_EMAIL }}
+          # GoatCounter site code for visit stats (Settings > Secrets and variables > Actions > Variables); empty = off
+          VITE_GOATCOUNTER: ${{ vars.VITE_GOATCOUNTER }}
 
       # SPA fallback: deep links like /projects/crew-… are served the app shell
       - run: cp dist/index.html dist/404.html

@@ -8,6 +8,7 @@ import { slugify } from "../assets/lib/slug";
 import { useLanguage } from "../context/language-context";
 import { gsap } from "../lib/smooth";
 import { SectionHead, useReveal } from "./ui/primitives";
+import GitHubActivity from "./GitHubActivity";
 
 const Work: React.FC = () => {
   const { t, language } = useLanguage();
@@ -163,6 +164,8 @@ const Work: React.FC = () => {
             );
           })}
         </ul>
+
+        <GitHubActivity />
 
         <a className="wmore" href="https://github.com/Aryansin1234" target="_blank" rel="noreferrer" data-reveal>
           <span className="mono">({String(projects.length + 1).padStart(2, "0")})</span>

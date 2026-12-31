@@ -88,9 +88,9 @@ const Stack: React.FC = () => {
           aside={
             <p>
               {t({
-                en: "Forward deployed work rarely stays in one layer. Filter by layer; the dot marks tools I've shipped to production, and hovering a tool shows where.",
-                de: "Forward-Deployed-Arbeit bleibt selten in einer Schicht. Nach Schicht filtern; der Punkt markiert Tools, die ich in Produktion gebracht habe, beim Hovern steht, wo.",
-                ja: "フォワードデプロイドの仕事は一つの層に留まりません。層で絞り込めます。点は本番に投入したツールで、ホバーすると導入先が表示されます。",
+                en: "I don't stay in one layer, and I keep picking up whatever's new. Filter by layer; the dot marks tools I've shipped to production, and hovering a tool shows where.",
+                de: "Ich bleibe nicht in einer Schicht und lerne ständig Neues dazu. Nach Schicht filtern; der Punkt markiert Tools, die ich in Produktion gebracht habe, beim Hovern steht, wo.",
+                ja: "一つの層に留まらず、新しい技術を常に取り入れています。層で絞り込めます。点は本番に投入したツールで、ホバーすると導入先が表示されます。",
               })}
             </p>
           }
